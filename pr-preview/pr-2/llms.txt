@@ -1,0 +1,8 @@
+# Multilingual Functional Programming
+
+> Lecture notes on functional programming for CSCI 201, in Racket and R, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027
+
+## Pages
+
+- [Multilingual Functional Programming](https://morrison-lab.github.io/fp/index.llms.md)
+- [Functional Programming](https://morrison-lab.github.io/fp/chapters/functional-programming.llms.md)
