@@ -12,7 +12,8 @@ with examples in Racket and R.
 It has no notes yet.
 :::
 
-`filter` keeps the elements of a list that pass a test; @exm-map-filter introduces it beside `map`.
+`filter` keeps the elements of a list that pass a test;
+@exm-map-filter introduces it beside `map`.
 
 
 # References {.unnumbered}

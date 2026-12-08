@@ -12,7 +12,8 @@ with examples in Racket and R.
 It has no notes yet.
 :::
 
-Racket's `list` and R's `list` hold values of any type in order; `filter`, `map` and `reduce` take them as input.
+Racket's `list` and R's `list` hold values of any type in order;
+`filter`, `map` and `reduce` take them as input.
 
 
 # References {.unnumbered}

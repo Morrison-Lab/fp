@@ -20,7 +20,8 @@ format:
 
 This page follows section "Writing Functions in R" of chapter 2, "Functions in R", of @mailund2023functional.
 Its examples and exercises were written for this course, not taken from the book.
-The book has no section on cases; `if` and `cond` are here because a function definition needs them early.
+The book has no section on cases;
+`if` and `cond` are here because a function definition needs them early.
 :::
 
 # Expressions {#sec-racket-expressions}
