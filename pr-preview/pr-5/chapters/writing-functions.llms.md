@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-08 15:44:25 (PST)
+Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
@@ -16,7 +16,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Operation first)** Racket writes $7 - 2$ as `(- 7 2)`, with the operation first and the parentheses around the whole expression. Guess what each Racket expression returns:
+> **Exercise 1 (Operation first)** Racket writes $7 - 2$ as `(- 7 2)`, with the operation first and the parentheses around the whole expression. Predict what each Racket expression returns:
 >
 > 1.  `(* (+ 1 2) (- 10 4))`
 > 2.  `(- 20 (* 3 (+ 1 1)))`
@@ -104,7 +104,19 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Defining a function in Racket)** The Racket definition
+> **Definition 2 (Function in a program, procedure)** A **function** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **procedure** or a **subroutine**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+>
+> A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
+>
+> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect), such as printing or changing a variable;
+> - its value can depend on more than its arguments, such as the time of day or a variable outside it;
+> - it can run forever, or stop with an error, and return no value.
+>
+> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.
+
+> **NOTE:**
+>
+> **Definition 3 (Defining a function in Racket)** The Racket definition
 >
 > ``` racket
 > (define (f x1 ... xn)
@@ -115,7 +127,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 2](#def-racket-define) evaluates `(h 5)` in four steps:
+> **Example 1 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 3](#def-racket-define) evaluates `(h 5)` in four steps:
 >
 > ``` text
 > (h 5)
@@ -126,6 +138,10 @@ Last modified: 2026-12-08 15:44:25 (PST)
 > ```
 >
 > The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+
+> **NOTE:**
+>
+> *Remark 2* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as `print` or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level. So which code runs depends on the class of the argument, not only on the function’s name.
 
 > **NOTE:**
 >
@@ -188,7 +204,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 >         [else 12]))
 > ```
 >
-> Each line in square brackets pairs a test with a value. Guess what `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` return.
+> Each line in square brackets pairs a test with a value. Work out what `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` return.
 
 > **NOTE:**
 >
@@ -231,11 +247,11 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them, and `and`, `or` and `not` combine them: `(and (< 1 2) (< 3 2))` returns `#f`.
+> **Definition 4 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them, and `and`, `or` and `not` combine them: `(and (< 1 2) (< 3 2))` returns `#f`.
 
 > **NOTE:**
 >
-> **Definition 4 (`if` and `cond`)** The expression `(if test a b)` evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
+> **Definition 5 (`if` and `cond`)** The expression `(if test a b)` evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 >
 > The expression
 >
@@ -256,7 +272,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
-> \end{cases}$$ has two cases, so one `if` ([Definition 4](#def-if-cond)) is enough:
+> \end{cases}$$ has two cases, so one `if` ([Definition 5](#def-if-cond)) is enough:
 >
 > ``` racket
 > (define (absolute x)
@@ -279,12 +295,17 @@ Last modified: 2026-12-08 15:44:25 (PST)
 # Definitions on this page
 
 - [Definition 1 (Racket expression, prefix notation)](#def-racket-expression)
-- [Definition 2 (Defining a function in Racket)](#def-racket-define)
-- [Definition 3 (True and false in Racket)](#def-booleans)
-- [Definition 4 (`if` and `cond`)](#def-if-cond)
+- [Definition 2 (Function in a program, procedure)](#def-program-function)
+- [Definition 3 (Defining a function in Racket)](#def-racket-define)
+- [Definition 4 (True and false in Racket)](#def-booleans)
+- [Definition 5 (`if` and `cond`)](#def-if-cond)
 
 # References
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+
+Wikipedia contributors. 2026a. *Function (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Function_(computer_programming)>.
+
+Wikipedia contributors. 2026b. *Method (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Method_(computer_programming)>.
 
 Back to top

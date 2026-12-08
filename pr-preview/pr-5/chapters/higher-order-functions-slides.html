@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 15:44:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 15:52:56 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -363,7 +363,7 @@ take from earlier pages. -->
 <span id="cb1-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-three x<span class="op">)</span></span>
 <span id="cb1-5"><a aria-label="5"></a>  <span class="op">(+</span> x <span class="dv">3</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Guess what <code>(twice add-three 10)</code> returns.</p>
+<p>Work out what <code>(twice add-three 10)</code> returns.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>As <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a> says, replacing <code>f</code> and <code>x</code> in the body <code>(f (f x))</code> turns <code>(twice add-three 10)</code> into <code>(add-three (add-three 10))</code>, which is <code>(add-three 13)</code>, which returns 16.</p>
@@ -374,7 +374,7 @@ take from earlier pages. -->
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-twice-h" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, guess what <code>(twice h 4)</code> returns, with <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, work out what <code>(twice h 4)</code> returns, with <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice-h" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
@@ -385,7 +385,7 @@ take from earlier pages. -->
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-twice-nested" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (A call to <code>twice</code> as an argument)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, guess what <code>(twice add-three (twice add-three 0))</code> returns.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A call to <code>twice</code> as an argument)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, work out what <code>(twice add-three (twice add-three 0))</code> returns.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice-nested" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>In <code>(twice add-three (twice add-three 0))</code>, the inner call <code>(twice add-three 0)</code> returns 6, so the whole <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> is <code>(twice add-three 6)</code>, which returns 12.</p>

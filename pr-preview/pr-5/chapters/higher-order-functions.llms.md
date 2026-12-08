@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 15:44:25 (PST)
+Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
@@ -24,7 +24,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 >   (+ x 3))
 > ```
 >
-> Guess what `(twice add-three 10)` returns.
+> Work out what `(twice add-three 10)` returns.
 
 > **NOTE:**
 >
@@ -39,7 +39,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Applying a function twice)** Continuing from [Exercise 1](#exr-twice), guess what `(twice h 4)` returns, with `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code).
+> **Exercise 2 (Applying a function twice)** Continuing from [Exercise 1](#exr-twice), work out what `(twice h 4)` returns, with `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code).
 
 > **NOTE:**
 >
@@ -54,7 +54,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (A call to `twice` as an argument)** Continuing from [Exercise 1](#exr-twice), guess what `(twice add-three (twice add-three 0))` returns.
+> **Exercise 3 (A call to `twice` as an argument)** Continuing from [Exercise 1](#exr-twice), work out what `(twice add-three (twice add-three 0))` returns.
 
 > **NOTE:**
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 15:44:25 (PST)
+Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
@@ -21,7 +21,7 @@ Last modified: 2026-12-08 15:44:25 (PST)
 >   (map (lambda (x) (list x y)) L))
 > ```
 >
-> Guess what each expression returns:
+> Predict what each expression returns:
 >
 > 1.  `((lambda (x) (* x x)) 7)`
 > 2.  `(map (lambda (x) (* 2 x)) (list 1 2 3))`
