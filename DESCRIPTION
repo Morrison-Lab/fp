@@ -20,7 +20,14 @@ Suggests:
     rmarkdown,
     spelling,
     usethis,
-    devtools
+    devtools,
+    downlit,
+    ggplot2,
+    htmltools,
+    plotly,
+    reticulate,
+    tibble,
+    xml2
 VignetteBuilder: knitr
 Imports: 
     dplyr
