@@ -1,10 +1,8 @@
-# Quarto Website Template
+# Multilingual Functional Programming
 
-> A template for creating websites with Quarto
+> Lecture notes on functional programming for CSCI 201, in Racket and R, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027
 
 ## Pages
 
-- [Quarto Website Template](https://morrison-lab.github.io/qwt/index.llms.md)
-- [Chapter 2: Advanced Topics](https://morrison-lab.github.io/qwt/chapters/chapter2.llms.md)
-- [Chapter 1: Introduction](https://morrison-lab.github.io/qwt/chapters/chapter1.llms.md)
-- [Theorem Examples](https://morrison-lab.github.io/qwt/chapters/theorem-examples.llms.md)
+- [Multilingual Functional Programming](https://morrison-lab.github.io/fp/index.llms.md)
+- [Functional Programming](https://morrison-lab.github.io/fp/chapters/functional-programming.llms.md)
