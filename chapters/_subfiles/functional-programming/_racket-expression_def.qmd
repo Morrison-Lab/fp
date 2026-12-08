@@ -5,7 +5,7 @@ A **Racket expression** (@def-expression) is one of:
 
 - a constant, such as the number `7`;
 - a name, such as `x` or `+`;
-- an **application** `(f e1 ... en)`:
+- an application `(f e1 ... en)`:
   an expression `f` for an operation or function, followed by its operands `e1`, ..., `en`,
   which are expressions too, all inside one pair of parentheses.
 

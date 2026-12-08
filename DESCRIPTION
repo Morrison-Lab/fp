@@ -1,16 +1,18 @@
-Package: qwt
-Title: Quarto Website Template
+Package: fp
+Title: Multilingual Functional Programming
 Version: 0.1.0
 Authors@R: 
-    person("Your Name", email = "your.email@example.com", role = c("aut", "cre"))
-Description: A template for creating websites with Quarto. Includes support for
-    multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
+    person("Ezra", "Morrison", email = "d.ezra.morrison@gmail.com", role = c("aut", "cre"))
+Description: Lecture notes on functional programming for CSCI 201, in Racket
+    and R, as taught by Ezra Morrison at Western Washington University.
+    Includes support for multiple output formats including HTML, DOCX,
+    RevealJS slides, and PDF handouts.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-URL: https://github.com/Morrison-Lab/qwt
-BugReports: https://github.com/Morrison-Lab/qwt/issues
+URL: https://github.com/Morrison-Lab/fp
+BugReports: https://github.com/Morrison-Lab/fp/issues
 Depends: 
     R (>= 4.1.0)
 Suggests:
@@ -18,7 +20,14 @@ Suggests:
     rmarkdown,
     spelling,
     usethis,
-    devtools
+    devtools,
+    downlit,
+    ggplot2,
+    htmltools,
+    plotly,
+    reticulate,
+    tibble,
+    xml2
 VignetteBuilder: knitr
 Imports: 
     dplyr
