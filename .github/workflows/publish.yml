@@ -28,6 +28,8 @@ jobs:
         any::rmarkdown
         any::tibble
       tinytex: true
+      # Racket runs the pages' racket chunks (tools/racket-engine.R, mcs#131).
+      apt-packages: racket
       # One bare `quarto render` of every declared format, as before.
       formats: ''
       timezone: America/Los_Angeles
