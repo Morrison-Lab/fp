@@ -1,0 +1,41 @@
+# Closures
+
+Code
+
+Published
+
+Last modified: 2026-12-08 13:11:16 (PST)
+
+> **NOTE:**
+>
+> This page follows section “Closures” of chapter 4, “Scope and Closures”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book.
+
+> **NOTE:**
+>
+> **Example 1 (A function that returns a function)** The function `adder` takes a number `d` and returns a function:
+>
+> ``` racket
+> (define (adder d)
+>   (lambda (x) (+ x d)))
+> ```
+>
+> `(adder 3)` returns the function $x \mapsto x + 3$, which still knows that `d` is 3 after `adder` has returned. So `adder` is a higher-order function ([Definition: Higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order)), and its value can be used anywhere a function can:
+>
+> - applied to an argument;
+> - passed to `twice` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice);
+> - passed to `map` from [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter).
+>
+> ``` racket
+> ((adder 3) 4)
+> ; 7
+> (twice (adder 3) 10)
+> ; 16
+> (map (adder 1) (list 5 7 9))
+> ; '(6 8 10)
+> ```
+
+# References
+
+Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+
+Back to top
