@@ -6,7 +6,14 @@ is a [function in a program](#def-program-function) that belongs to a class of o
 In R, calling a generic function such as `print` or `summary` on an object
 runs the method for that object's class:
 `summary` of a numeric vector reports its quartiles and mean,
-while `summary` of a factor counts the elements at each level.
+while `summary` of a factor counts the elements at each level:
+
+```{r}
+#| code-fold: false
+summary(c(2, 4, 4, 5, 10))
+summary(factor(c("cat", "dog", "cat")))
+```
+
 So which code runs depends on the class of the argument, not only on the function's name.
 
 :::
