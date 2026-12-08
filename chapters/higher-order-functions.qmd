@@ -63,23 +63,13 @@ take from earlier pages. -->
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/functions/_operator_def.qmd >}}
+Mathematics has its own names for two kinds of higher-order function,
+defined in *Math for Computer Science*:
 
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_exm.qmd >}}
+- an operator (@def-operator) takes functions to functions,
+  such as the derivative (@exm-operator);
+- a functional (@def-functional) takes functions to numbers,
+  such as evaluation and integration (@exm-functional).
 
 
 # References {.unnumbered}

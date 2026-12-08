@@ -21,7 +21,7 @@ Racket writes the composition of `f` and `g` as `(compose f g)`;
 examples in Racket and R are still to come.
 :::
 
-{{< include ../mcs/_subfiles/functions/_composition_def.qmd >}}
+*Math for Computer Science* defines the composition of two functions (@def-composition).
 
 
 # References {.unnumbered}

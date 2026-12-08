@@ -34,39 +34,13 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/functions/_function_def.qmd >}}
+This page uses these definitions from *Math for Computer Science*:
 
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_function_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_denotes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_exm.qmd >}}
+- function (@def-function);
+- argument (@def-argument);
+- value (@def-value);
+- expression (@def-expression);
+- denotes (@def-denotes).
 
 {{< slidebreak >}}
 
@@ -94,31 +68,12 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_def.qmd >}}
+The exercises below ask whether a piece of notation is an expression or an algorithm.
+They use these definitions and this remark from *Math for Computer Science*:
 
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_computes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm-scope_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_function-expression-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_exm.qmd >}}
+- algorithm (@def-algorithm);
+- computes (@def-computes);
+- how functions, expressions and algorithms relate (@rem-function-expression-algorithm).
 
 {{< slidebreak >}}
 

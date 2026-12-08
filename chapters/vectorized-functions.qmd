@@ -19,15 +19,10 @@ This page follows section "Vectorized Functions" of chapter 2, "Functions in R",
 Its examples and exercises were written for this course, not taken from the book.
 :::
 
-{{< include ../mcs/_subfiles/functions/_elementwise-function_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_elementwise-function_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_elementwise-function-notation_rem.qmd >}}
+A vectorized function applies a function to each element of a vector.
+*Math for Computer Science* defines this elementwise application (@def-elementwise-function),
+with an example (@exm-elementwise-function)
+and a remark on its notation (@rem-elementwise-function-notation).
 
 
 # References {.unnumbered}
