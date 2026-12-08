@@ -9,16 +9,15 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Multilingual Functional Programming – Functional Programming</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Multilingual Functional Programming – Functional Programming</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -122,12 +121,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -215,7 +214,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -227,8 +226,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -257,7 +255,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -322,10 +320,8 @@
       init();
     }
   })();
-  </script>
-  <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
-  <meta name="rainbow-parens" data-math="true" data-code="*">
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
 <!-- gha-preview-page-banner:start -->
@@ -339,21 +335,16 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Functional Programming</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Functional Programming</h1>
   <p class="subtitle">Expressions, functions and cases in Racket</p>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 00:19:36 (PST)</p>
-</section>
-<section class="slide level2">
-
-<!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
+  <p class="date">Last modified: 2026-12-08 00:33:41 (PST)</p>
+</section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
-The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
-<div class="callout callout-note callout-titled callout-style-simple">
+The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -363,25 +354,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </div>
 <div class="callout-content">
 <p>Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; this chapter, its examples and its exercises are new.</p>
-<p>The definition of an expression is on the <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html">expressions and algorithms</a> page, and those of a function, an argument and a value are on the <a href="https://morrison-lab.github.io/mcs/functions.html">functions</a> page. The other data science notes link to both pages.</p>
 </div>
 </div>
 </div>
-</section>
-<section>
-<section id="sec-racket-expressions" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> Expressions</h1>
+</section><section><section id="sec-racket-expressions" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Expressions</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="rem-running-racket" class="proof remark">
+</section><section class="slide level2"><div id="rem-running-racket" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-evaluate-nested" class="theorem exercise">
+</section><section class="slide level2 scrollable"><div id="exr-evaluate-nested" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Operation first)</strong></span> Racket writes <span class="math inline">\(7 - 2\)</span> as <code>(- 7 2)</code>, with the operation first and the parentheses around the whole expression. Guess what each Racket expression returns:</p>
 <ol type="1">
 <li><code>(* (+ 1 2) (- 10 4))</code></li>
@@ -390,15 +372,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 </ol>
 <p>Then write <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> in Racket.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-evaluate-nested" class="proof solution">
+</section><section class="slide level2 scrollable"><div id="sol-evaluate-nested" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Work from the innermost parentheses outward.</p>
 <ol type="1">
-<li><code>(+ 1 2)</code> is 3 and <code>(- 10 4)</code> is 6, so the expression is <code>(* 3 6)</code>, which returns 18.</li>
-<li><code>(+ 1 1)</code> is 2, so <code>(* 3 (+ 1 1))</code> is 6, and <code>(- 20 6)</code> returns 14.</li>
-<li><code>+</code> can take any number of operands, and adds them all, so the expression returns 10.</li>
+<li>
+<code>(+ 1 2)</code> is 3 and <code>(- 10 4)</code> is 6, so the expression is <code>(* 3 6)</code>, which returns 18.</li>
+<li>
+<code>(+ 1 1)</code> is 2, so <code>(* 3 (+ 1 1))</code> is 6, and <code>(- 20 6)</code> returns 14.</li>
+<li>
+<code>+</code> can take any number of operands, and adds them all, so the expression returns 10.</li>
 </ol>
 <p>The expression <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> subtracts 1 from the product of <span class="math inline">\(2 + 3\)</span> and 4, so in Racket it is <code>(- (* (+ 2 3) 4) 1)</code>, which returns 19.</p>
 <p>Racket returns the same values:</p>
@@ -413,57 +395,56 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <span id="cb1-8"><a aria-label="8"></a><span class="co">; 19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Function, map, mapping, transformation)</strong></span> A <strong>function</strong> <span class="math inline">\(f\)</span> from a set <span class="math inline">\(A\)</span> to a set <span class="math inline">\(B\)</span>, <span class="citation" data-cites="wikipedia_function_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> written <span class="math inline">\(f : A \to B\)</span>, assigns to each element <span class="math inline">\(a \in A\)</span> exactly one element <span class="math inline">\(f(a) \in B\)</span>.</p>
+</section><section class="slide level2"><div id="def-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Function, map, mapping, transformation)</strong></span> A <strong>function</strong> <span class="math inline">\(f\)</span> from a set <span class="math inline">\(A\)</span> to a set <span class="math inline">\(B\)</span>, <span class="citation" data-cites="wikipedia_function_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> written <span class="math inline">\(f : A \to B\)</span>, assigns to each element <span class="math inline">\(a \in A\)</span> exactly one element <span class="math inline">\(f(a) \in B\)</span>.</p>
 <p>A function is also called a <strong>map</strong> (or <strong>mapping</strong>) or a <strong>transformation</strong>; on this site the three words mean the same thing, although some authors reserve “transformation” for a function from a set to itself.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Expression)</strong></span> An <strong>expression</strong> <span class="citation" data-cites="wikipedia_expression_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.</p>
+</section><section class="slide level2"><div id="exm-function" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Doubling a die roll)</strong></span> The rule <span class="math inline">\(f(a) = 2a\)</span> defines a function <span class="math inline">\(f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}\)</span>, because it assigns exactly one real number to each possible roll; for example, <span class="math inline">\(f(3) = 6\)</span>. A rule that assigned both <span class="math inline">\(2\)</span> and <span class="math inline">\(-2\)</span> to the roll <span class="math inline">\(1\)</span> would not be a function, because a function assigns exactly one value to each element.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-denotes" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Denotes)</strong></span> An <a href="#/def-expression">expression</a> <strong>denotes</strong> a <a href="#/def-function">function</a> when evaluating the expression at each <a href="#/def-argument">input</a> of the function, with the expression’s variables taking that input, gives the function’s <a href="#/def-value">value</a> at that input.</p>
+</section><section class="slide level2"><div id="def-argument" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Argument, input)</strong></span> An <strong>argument</strong> (or <strong>input</strong>) of a <a href="#/def-function">function</a> <span class="math inline">\(f : A \to B\)</span> is an element <span class="math inline">\(a \in A\)</span> that <span class="math inline">\(f\)</span> is applied to.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-racket-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Racket expression, prefix notation)</strong></span> A <strong>Racket expression</strong> (<a href="#/def-expression" class="quarto-xref">Definition&nbsp;2</a>) is one of:</p>
+</section><section class="slide level2"><div id="exm-argument" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Arguments of doubling a die roll)</strong></span> For the function <span class="math inline">\(f(a) = 2a\)</span> in <a href="#/exm-function" class="quarto-xref">Example&nbsp;1</a>, the roll <span class="math inline">\(3\)</span> is an argument of <span class="math inline">\(f\)</span>, because <span class="math inline">\(f\)</span> can be applied to it. The number <span class="math inline">\(7\)</span> is not an argument of <span class="math inline">\(f\)</span>, because it is not an element of <span class="math inline">\({\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-value" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Value, output)</strong></span> The <strong>value</strong> (or <strong>output</strong>) of a <a href="#/def-function">function</a> <span class="math inline">\(f : A \to B\)</span> at an <a href="#/def-argument">argument</a> <span class="math inline">\(a \in A\)</span> is the element <span class="math inline">\(f(a) \in B\)</span> that <span class="math inline">\(f\)</span> assigns to <span class="math inline">\(a\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-value" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Values of doubling a die roll)</strong></span> For the function <span class="math inline">\(f(a) = 2a\)</span> in <a href="#/exm-function" class="quarto-xref">Example&nbsp;1</a>, the value of <span class="math inline">\(f\)</span> at the argument <span class="math inline">\(3\)</span> is <span class="math inline">\(f(3) = 6\)</span>, and the value at the argument <span class="math inline">\(5\)</span> is <span class="math inline">\(f(5) = 10\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-expression" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Expression)</strong></span> An <strong>expression</strong> <span class="citation" data-cites="wikipedia_expression_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.</p>
+</div>
+</section><section class="slide level2"><div id="def-denotes" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Denotes)</strong></span> An <a href="#/def-expression">expression</a> <strong>denotes</strong> a <a href="#/def-function">function</a> when evaluating the expression at each <a href="#/def-argument">input</a> of the function, with the expression’s variables taking that input, gives the function’s <a href="#/def-value">value</a> at that input.</p>
+</div>
+</section><section class="slide level2"><div id="exm-expression" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Two expressions for one function)</strong></span> The <a href="#/def-expression">expressions</a> <span class="math inline">\(a x^2 + b x + c\)</span> and <span class="math inline">\((a x + b)\,x + c\)</span> <a href="#/def-denotes">denote</a> the same <a href="#/def-function">function</a> of <span class="math inline">\(x\)</span> for any fixed <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, because they give the same value at every <span class="math inline">\(x\)</span>.</p>
+<p>Precedence parses <span class="math inline">\(a x^2 + b x + c\)</span> as a sum of three terms: the power <span class="math inline">\(x^2\)</span> is applied first, then <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x^2\)</span> and <span class="math inline">\(b\)</span> multiplies <span class="math inline">\(x\)</span>, and the three products are added. The parentheses in <span class="math inline">\((a x + b)\,x + c\)</span> force a different tree: <span class="math inline">\(a\)</span> multiplies <span class="math inline">\(x\)</span>, <span class="math inline">\(b\)</span> is added, the sum multiplies <span class="math inline">\(x\)</span>, and <span class="math inline">\(c\)</span> is added.</p>
+</div>
+</section><section class="slide level2"><div id="def-racket-expression" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Racket expression, prefix notation)</strong></span> A <strong>Racket expression</strong> (<a href="#/def-expression" class="quarto-xref">Definition&nbsp;4</a>) is one of:</p>
 <ul>
 <li>a constant, such as the number <code>7</code>;</li>
 <li>a name, such as <code>x</code> or <code>+</code>;</li>
-<li>an <strong>application</strong> <code>(f e1 ... en)</code>: an expression <code>f</code> for an operation or function, followed by its operands <code>e1</code>, …, <code>en</code>, which are expressions too, all inside one pair of parentheses.</li>
+<li>an application <code>(f e1 ... en)</code>: an expression <code>f</code> for an operation or function, followed by its operands <code>e1</code>, …, <code>en</code>, which are expressions too, all inside one pair of parentheses.</li>
 </ul>
 <p>Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: <code>(* (+ 2 3) 4)</code> adds first, and <code>(+ 2 (* 3 4))</code> multiplies first.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-evaluation" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (How Racket evaluates an application). </span>To <strong>evaluate</strong> an application <code>(f e1 ... en)</code> (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;4</a>), Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
+</section><section class="slide level2"><div id="rem-evaluation" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (How Racket evaluates an application). </span>To <strong>evaluate</strong> an application <code>(f e1 ... en)</code> (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;6</a>), Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a aria-label="1"></a>(* (+ 1 2) (- 10 4))</span>
 <span id="cb2-2"><a aria-label="2"></a>= (* 3 (- 10 4))</span>
 <span id="cb2-3"><a aria-label="3"></a>= (* 3 6)</span>
 <span id="cb2-4"><a aria-label="4"></a>= 18</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Each <code>=</code> replaces one application by its value, and the evaluation ends with a value, which cannot be simplified further.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-racket-functions" class="title-slide slide level1 center" data-number="2">
-<h1><span class="header-section-number">2</span> Functions</h1>
+</section></section><section><section id="sec-racket-functions" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Functions</h1>
 
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-formula-from-code" class="theorem exercise">
+</section><section class="slide level2 scrollable"><div id="exr-formula-from-code" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Reading a definition)</strong></span> This Racket code defines a function named <code>h</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>h x<span class="op">)</span></span>
@@ -475,14 +456,13 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <li>What does <code>(h (h 3))</code> return?</li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-formula-from-code" class="proof solution">
+</section><section class="slide level2 scrollable"><div id="sol-formula-from-code" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <ol type="1">
-<li><span class="math inline">\(h(x) = x^2 - 2x\)</span>, since <code>(* x x)</code> is <span class="math inline">\(x^2\)</span> and <code>(* 2 x)</code> is <span class="math inline">\(2x\)</span>.</li>
-<li><span class="math inline">\(h(5) = 25 - 10 = 15\)</span>, so <code>(h 5)</code> returns 15.</li>
+<li>
+<span class="math inline">\(h(x) = x^2 - 2x\)</span>, since <code>(* x x)</code> is <span class="math inline">\(x^2\)</span> and <code>(* 2 x)</code> is <span class="math inline">\(2x\)</span>.</li>
+<li>
+<span class="math inline">\(h(5) = 25 - 10 = 15\)</span>, so <code>(h 5)</code> returns 15.</li>
 <li>Racket first evaluates the argument <code>(h 3)</code>, which is <span class="math inline">\(9 - 6 = 3\)</span>, and then applies <code>h</code> to it, so <code>(h (h 3))</code> is <code>(h 3)</code> again and returns 3.</li>
 </ol>
 <p>Racket returns the same values:</p>
@@ -493,32 +473,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <span id="cb4-4"><a aria-label="4"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-argument" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Argument, input)</strong></span> An <strong>argument</strong> (or <strong>input</strong>) of a <a href="#/def-function">function</a> <span class="math inline">\(f : A \to B\)</span> is an element <span class="math inline">\(a \in A\)</span> that <span class="math inline">\(f\)</span> is applied to.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="def-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Value, output)</strong></span> The <strong>value</strong> (or <strong>output</strong>) of a <a href="#/def-function">function</a> <span class="math inline">\(f : A \to B\)</span> at an <a href="#/def-argument">argument</a> <span class="math inline">\(a \in A\)</span> is the element <span class="math inline">\(f(a) \in B\)</span> that <span class="math inline">\(f\)</span> assigns to <span class="math inline">\(a\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="def-racket-define" class="theorem definition">
+</section><section class="slide level2"><div id="def-racket-define" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Defining a function in Racket)</strong></span> The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
 <span id="cb5-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="#/def-argument" class="quarto-xref">Definition&nbsp;5</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="#/def-value" class="quarto-xref">Definition&nbsp;6</a>) of <code>f</code> at those arguments.</p>
+<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="#/def-argument" class="quarto-xref">Definition&nbsp;2</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="#/def-value" class="quarto-xref">Definition&nbsp;3</a>) of <code>f</code> at those arguments.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-racket-substitution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Replacing a parameter by its argument)</strong></span> With <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>, <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a> evaluates <code>(h 5)</code> in four steps:</p>
+</section><section class="slide level2"><div id="exm-racket-substitution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Replacing a parameter by its argument)</strong></span> With <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>, <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a> evaluates <code>(h 5)</code> in four steps:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>(h 5)</span>
 <span id="cb6-2"><a aria-label="2"></a>= (- (* 5 5) (* 2 5))</span>
 <span id="cb6-3"><a aria-label="3"></a>= (- 25 (* 2 5))</span>
@@ -527,58 +489,156 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. -->
 <p>The first step replaces <code>x</code> by 5 in the body of <code>h</code>, just as computing <span class="math inline">\(h(5)\)</span> replaces <span class="math inline">\(x\)</span> by 5 in <span class="math inline">\(x^2 - 2x\)</span>. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;2</a>).</p>
 <!-- no-figure: the evaluation steps are the display -->
 </div>
-</section></section>
-<section>
-<section id="sec-racket-cases" class="title-slide slide level1 center" data-number="3">
-<h1><span class="header-section-number">3</span> Cases</h1>
-
-</section>
-<section class="slide level2">
-
-<div id="exr-ticket-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+</section><section class="slide level2"><div id="def-algorithm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Algorithm)</strong></span> An <strong>algorithm</strong> <span class="citation" data-cites="wikipedia_algorithm">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.</p>
+</div>
+</section><section class="slide level2"><div id="def-computes" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Computes)</strong></span> An <a href="#/def-algorithm">algorithm</a> <strong>computes</strong> a <a href="#/def-function">function</a> when, for each <a href="#/def-argument">input</a>, it returns the function’s <a href="#/def-value">value</a> at that input.</p>
+</div>
+</section><section class="slide level2"><div id="exm-algorithm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Two algorithms for one function)</strong></span> Take the <a href="#/def-function">function</a> that <a href="#/exm-expression" class="quarto-xref">Example&nbsp;4</a> writes two ways. Evaluating the tree of <span class="math inline">\(a x^2 + b x + c\)</span>, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, takes three multiplications and two additions. Evaluating the tree of Horner’s form <span class="math inline">\((a x + b)\,x + c\)</span> takes two multiplications and two additions. We evaluate both forms at <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = -3\)</span>, <span class="math inline">\(c = 5\)</span> and <span class="math inline">\(x = 1.5\)</span>, in R and in Python, and give each intermediate quantity a name. (The code calls <span class="math inline">\(c\)</span> <code>c0</code>, because <code>c</code> is a built-in function in R.) The two <a href="#/def-algorithm">algorithms</a> <a href="#/def-computes">compute</a> the same function, so the two <a href="#/def-value">values</a> must agree.</p>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content">
+<div id="tabset-1-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
-<span id="cb7-3"><a aria-label="3"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
-<span id="cb7-4"><a aria-label="4"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>a <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb7-2"><a aria-label="2"></a>b <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">3</span></span>
+<span id="cb7-3"><a aria-label="3"></a>c0 <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb7-4"><a aria-label="4"></a>x <span class="ot">&lt;-</span> <span class="fl">1.5</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
+<span id="cb7-6"><a aria-label="6"></a>square_term <span class="ot">&lt;-</span> a <span class="sc">*</span> x <span class="sc">*</span> x</span>
+<span id="cb7-7"><a aria-label="7"></a>linear_term <span class="ot">&lt;-</span> b <span class="sc">*</span> x</span>
+<span id="cb7-8"><a aria-label="8"></a>expanded <span class="ot">&lt;-</span> square_term <span class="sc">+</span> linear_term <span class="sc">+</span> c0</span>
+<span id="cb7-9"><a aria-label="9"></a><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
+<span id="cb7-10"><a aria-label="10"></a>inner <span class="ot">&lt;-</span> a <span class="sc">*</span> x <span class="sc">+</span> b</span>
+<span id="cb7-11"><a aria-label="11"></a>horner <span class="ot">&lt;-</span> inner <span class="sc">*</span> x <span class="sc">+</span> c0</span>
+<span id="cb7-12"><a aria-label="12"></a><span class="fu">c</span>(square_term, linear_term, expanded)</span>
+<span id="cb7-13"><a aria-label="13"></a><span class="co">#&gt; [1]  4.5 -4.5  5.0</span></span>
+<span id="cb7-14"><a aria-label="14"></a><span class="fu">c</span>(inner, horner)</span>
+<span id="cb7-15"><a aria-label="15"></a><span class="co">#&gt; [1] 0 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>a <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb8-2"><a aria-label="2"></a>b <span class="op">=</span> <span class="op">-</span><span class="dv">3</span></span>
+<span id="cb8-3"><a aria-label="3"></a>c0 <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb8-4"><a aria-label="4"></a>x <span class="op">=</span> <span class="fl">1.5</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co"># Expanded form: 3 multiplications, 2 additions</span></span>
+<span id="cb8-6"><a aria-label="6"></a>square_term <span class="op">=</span> a <span class="op">*</span> x <span class="op">*</span> x</span>
+<span id="cb8-7"><a aria-label="7"></a>linear_term <span class="op">=</span> b <span class="op">*</span> x</span>
+<span id="cb8-8"><a aria-label="8"></a>expanded <span class="op">=</span> square_term <span class="op">+</span> linear_term <span class="op">+</span> c0</span>
+<span id="cb8-9"><a aria-label="9"></a><span class="co"># Horner's form: 2 multiplications, 2 additions</span></span>
+<span id="cb8-10"><a aria-label="10"></a>inner <span class="op">=</span> a <span class="op">*</span> x <span class="op">+</span> b</span>
+<span id="cb8-11"><a aria-label="11"></a>horner <span class="op">=</span> inner <span class="op">*</span> x <span class="op">+</span> c0</span>
+<span id="cb8-12"><a aria-label="12"></a><span class="bu">print</span>(square_term, linear_term, expanded)</span>
+<span id="cb8-13"><a aria-label="13"></a><span class="co">#&gt; 4.5 -4.5 5.0</span></span>
+<span id="cb8-14"><a aria-label="14"></a><span class="bu">print</span>(inner, horner)</span>
+<span id="cb8-15"><a aria-label="15"></a><span class="co">#&gt; 0.0 5.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>The expanded form adds 4.5, -4.5 and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same <a href="#/def-value">value</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-algorithm-scope" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Procedures that are not algorithms here). </span>By the definition of an <a href="#/def-algorithm">algorithm</a>, every algorithm <a href="#/def-computes">computes</a> some <a href="#/def-function">function</a>. That holds because an algorithm has unambiguous steps and halts on every valid <a href="#/def-argument">input</a>. A procedure that makes random choices can return different <a href="#/def-value">values</a> for the same input. A procedure that never halts returns no <a href="#/def-value">value</a> for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them <a href="#/def-algorithm">algorithms</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-function-expression-algorithm" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (How functions, expressions and algorithms relate). </span>The three ideas fit together this way:</p>
+<ul>
+<li>A <a href="#/def-function">function</a> is the input-output relationship.</li>
+<li>An <a href="#/def-expression">expression</a> <a href="#/def-denotes">denotes</a> a function, and many expressions denote the same one.</li>
+<li>An <a href="#/def-algorithm">algorithm</a> <a href="#/def-computes">computes</a> a function, and many algorithms compute the same one.</li>
+</ul>
+<p>An expression is not an algorithm, because it does not say what to do, or in what order. Given values for its variables, evaluating its parse tree from the leaves up is one algorithm for the function it denotes, and a different expression for the same function gives a different tree and a different algorithm.</p>
+</div>
+</section><section class="slide level2"><div id="rem-no-known-algorithm" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Values with no known algorithm). </span>Some functions have no known finite algorithm for their exact values, and <a href="#/def-expression">expressions</a> that <a href="#/def-denotes">denote</a> them, such as a limit, a supremum, an integral with no closed form, or an <span class="math inline">\(\arg \min\)</span> over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.</p>
+</div>
+</section><section class="slide level2"><div id="exm-no-known-algorithm" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A minimizer with no known formula)</strong></span> The minimizer <span class="math inline">\(\arg \min_{x \in \mathbb{R}} \mathopen{}\left(x - \cos x\right)\mathclose{}^2\)</span> is well defined, because <span class="math inline">\(x - \cos x\)</span> is strictly increasing and equals zero at one point, yet that point has no known closed-form expression, so no known finite list of arithmetic steps returns it exactly. An algorithm such as bisection approximates it as closely as we like.</p>
+</div>
+</section><section class="slide level2"><div id="exr-expression-or-algorithm" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm?)</strong></span> How do a <a href="#/def-function">function</a>, an <a href="#/def-expression">expression</a> and an <a href="#/def-algorithm">algorithm</a> differ?</p>
+</div>
+</section><section class="slide level2"><div id="sol-expression-or-algorithm" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>A <a href="#/def-function">function</a> is the input-output relationship. An <a href="#/def-expression">expression</a> is a string of symbols that <a href="#/def-denotes">denotes</a> a function, and many <a href="#/def-expression">expressions</a> denote the same one. An <a href="#/def-algorithm">algorithm</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence">finite</a> list of steps that <a href="#/def-computes">computes</a> a function, and many <a href="#/def-algorithm">algorithms</a> compute the same one.</p>
+</div>
+</section><section class="slide level2"><div id="exr-expression-or-algorithm-part2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p>Which of the three does <span class="math inline">\(a x^2 + b x + c\)</span> name: a <a href="#/def-function">function</a>, an <a href="#/def-expression">expression</a> or an <a href="#/def-algorithm">algorithm</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-expression-or-algorithm-part2" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>It is an <a href="#/def-expression">expression</a>: it names a <a href="#/def-function">function</a>, and it is not an <a href="#/def-algorithm">algorithm</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-expression-or-algorithm-part3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p>Does the <a href="#/def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> tell you which arithmetic steps to carry out?</p>
+</div>
+</section><section class="slide level2"><div id="sol-expression-or-algorithm-part3" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>Not by itself. The <a href="#/def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span> are known, evaluating its <a href="https://morrison-lab.github.io/mcs/chapters/trees.html#def-parse-tree">parse tree</a> from the leaves up is an <a href="#/def-algorithm">algorithm</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-expression-or-algorithm-part4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p>What do the rules of precedence (PEMDAS) contribute to the <a href="#/def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-expression-or-algorithm-part4" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(a x^2 + b x + c\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(a\)</span>, and that grouping is a <a href="https://morrison-lab.github.io/mcs/chapters/trees.html#def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="#/def-expression">expression</a>, not a step in an <a href="#/def-algorithm">algorithm</a> that evaluates it.</p>
+</div>
+</section><section class="slide level2"><div id="exr-expression-or-algorithm-part5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Is an expression an algorithm? (part 5))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p>Write a second <a href="#/def-expression">expression</a> that <a href="#/def-denotes">denotes</a> the same <a href="#/def-function">function</a> as <span class="math inline">\(a x^2 + b x + c\)</span> and needs fewer multiplications.</p>
+</div>
+</section><section class="slide level2"><div id="sol-expression-or-algorithm-part5" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span><span class="math inline">\((a x + b)\,x + c\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="#/def-expression">expressions</a> denote the same <a href="#/def-function">function</a> and describe different <a href="#/def-algorithm">algorithms</a>.</p>
+</div>
+</section></section><section><section id="sec-racket-cases" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Cases</h1>
+
+</section><section class="slide level2"><div id="exr-ticket-price" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
+<span id="cb9-3"><a aria-label="3"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
+<span id="cb9-4"><a aria-label="4"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Each line in square brackets pairs a test with a value. Guess what <code>(ticket-price 4)</code>, <code>(ticket-price 5)</code>, <code>(ticket-price 17)</code>, and <code>(ticket-price 70)</code> return.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-ticket-price" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
+</section><section class="slide level2"><div id="sol-ticket-price" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
 <ul>
-<li><code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
-<li><code>(ticket-price 5)</code> returns 8, since <span class="math inline">\(5 &lt; 5\)</span> is false but <span class="math inline">\(5 &lt; 18\)</span> is true.</li>
-<li><code>(ticket-price 17)</code> returns 8, since <span class="math inline">\(17 &lt; 18\)</span>.</li>
-<li><code>(ticket-price 70)</code> returns 12, since neither test is true, so the <code>else</code> line applies.</li>
+<li>
+<code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
+<li>
+<code>(ticket-price 5)</code> returns 8, since <span class="math inline">\(5 &lt; 5\)</span> is false but <span class="math inline">\(5 &lt; 18\)</span> is true.</li>
+<li>
+<code>(ticket-price 17)</code> returns 8, since <span class="math inline">\(17 &lt; 18\)</span>.</li>
+<li>
+<code>(ticket-price 70)</code> returns 12, since neither test is true, so the <code>else</code> line applies.</li>
 </ul>
 <p>Racket returns the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="co">; 0</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="co">; 8</span></span>
-<span id="cb8-5"><a aria-label="5"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
-<span id="cb8-6"><a aria-label="6"></a><span class="co">; 8</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
-<span id="cb8-8"><a aria-label="8"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">; 0</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb10-4"><a aria-label="4"></a><span class="co">; 8</span></span>
+<span id="cb10-5"><a aria-label="5"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="co">; 8</span></span>
+<span id="cb10-7"><a aria-label="7"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-ticket-price-cases" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;3</a>, write <code>ticket-price</code> as a mathematical <a href="#/def-function">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
+</section><section class="slide level2"><div id="exr-ticket-price-cases" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;8</a>, write <code>ticket-price</code> as a mathematical <a href="#/def-function">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-ticket-price-cases" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
+</section><section class="slide level2"><div id="sol-ticket-price-cases" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
 <p><span class="math display">\[
 p(a) =
 \begin{cases}
@@ -587,222 +647,217 @@ p(a) =
 12 &amp; \text{if } a \ge 18.
 \end{cases}
 \]</span></p>
-<p>The <a href="#/def-function">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
+<p>The <a href="#/def-function">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;8</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-booleans" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <code>(&lt; 4 5)</code> or <code>(= 3 7)</code> returns one of them, and <code>and</code>, <code>or</code> and <code>not</code> combine them: <code>(and (&lt; 1 2) (&lt; 3 2))</code> returns <code>#f</code>.</p>
+</section><section class="slide level2"><div id="def-booleans" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <code>(&lt; 4 5)</code> or <code>(= 3 7)</code> returns one of them, and <code>and</code>, <code>or</code> and <code>not</code> combine them: <code>(and (&lt; 1 2) (&lt; 3 2))</code> returns <code>#f</code>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (<code>if</code> and <code>cond</code>)</strong></span> The expression <code>(if test a b)</code> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
+</section><section class="slide level2"><div id="def-if-cond" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (<code>if</code> and <code>cond</code>)</strong></span> The expression <code>(if test a b)</code> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
 <p>The expression</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
-<span id="cb9-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
-<span id="cb9-3"><a aria-label="3"></a>      ...</span>
-<span id="cb9-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
+<span id="cb11-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
+<span id="cb11-3"><a aria-label="3"></a>      ...</span>
+<span id="cb11-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <code>cond</code> applies only when every case before it fails.</p>
-<p><code>if</code> and <code>cond</code> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;4</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;2</a>), while <code>if</code> and <code>cond</code> evaluate only the tests they need and the one branch they return. <code>and</code>, <code>or</code> and <code>define</code> are not applications either.</p>
+<p><code>if</code> and <code>cond</code> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;6</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;2</a>), while <code>if</code> and <code>cond</code> evaluate only the tests they need and the one branch they return. <code>and</code>, <code>or</code> and <code>define</code> are not applications either.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-absolute-value" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Absolute value with <code>if</code>)</strong></span> The absolute value <span class="math display">\[
+</section><section class="slide level2"><div id="exm-absolute-value" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Absolute value with <code>if</code>)</strong></span> The absolute value <span class="math display">\[
 \mathopen{}\left|x\right|\mathclose{} =
 \begin{cases}
 -x &amp; \text{if } x &lt; 0, \\
 x &amp; \text{otherwise}
 \end{cases}
-\]</span> has two cases, so one <code>if</code> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;9</a>) is enough:</p>
+\]</span> has two cases, so one <code>if</code> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;11</a>) is enough:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb10-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
-<span id="cb10-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb12-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
+<span id="cb12-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Applied to <span class="math inline">\(-7\)</span> and to <span class="math inline">\(2\)</span>, it returns their absolute values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="co">; 7</span></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb11-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="co">; 7</span></span>
+<span id="cb13-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Racket already has this function, under the name <code>abs</code>.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-pure-functions" class="title-slide slide level1 center" data-number="4">
-<h1><span class="header-section-number">4</span> Pure functions</h1>
+</section></section><section><section id="sec-pure-functions" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Pure functions</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="exr-next-id" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Same call, different answer)</strong></span> This Python code hands out ID numbers:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb12-2"><a aria-label="2"></a></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="kw">def</span> next_id():</span>
-<span id="cb12-4"><a aria-label="4"></a>    <span class="kw">global</span> count</span>
-<span id="cb12-5"><a aria-label="5"></a>    count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb12-6"><a aria-label="6"></a>    <span class="cf">return</span> count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><div id="exr-next-id" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (Same call, different answer)</strong></span> This Python code hands out ID numbers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb14-2"><a aria-label="2"></a></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="kw">def</span> next_id():</span>
+<span id="cb14-4"><a aria-label="4"></a>    <span class="kw">global</span> count</span>
+<span id="cb14-5"><a aria-label="5"></a>    count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb14-6"><a aria-label="6"></a>    <span class="cf">return</span> count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The program calls <code>next_id()</code> twice in a row. What does each call return?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-next-id" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>The first call changes <code>count</code> from 0 to 1 and returns 1. The second call changes <code>count</code> from 1 to 2 and returns 2.</p>
+</section><section class="slide level2"><div id="sol-next-id" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>The first call changes <code>count</code> from 0 to 1 and returns 1. The second call changes <code>count</code> from 1 to 2 and returns 2.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-next-id-function" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Is the ID counter a function?)</strong></span> Continuing from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;5</a>, is there a mathematical <a href="#/def-function">function</a> <span class="math inline">\(f\)</span> with no arguments whose value is what <code>next_id()</code> returns every time it is called?</p>
+</section><section class="slide level2"><div id="exr-next-id-function" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 11 (Is the ID counter a function?)</strong></span> Continuing from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;10</a>, is there a mathematical <a href="#/def-function">function</a> <span class="math inline">\(f\)</span> with no arguments whose value is what <code>next_id()</code> returns every time it is called?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-next-id-function" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;5</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
+</section><section class="slide level2"><div id="sol-next-id-function" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;10</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-side-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Side effect)</strong></span> A <strong>side effect</strong> of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;5</a> has a side effect: it changes <code>count</code>.</p>
+</section><section class="slide level2"><div id="def-side-effect" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Side effect)</strong></span> A <strong>side effect</strong> of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;10</a> has a side effect: it changes <code>count</code>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-pure-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Pure function)</strong></span> A function in a program is <strong>pure</strong> <span class="citation" data-cites="wikipedia_pure_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> if</p>
+</section><section class="slide level2"><div id="def-pure-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Pure function)</strong></span> A function in a program is <strong>pure</strong> <span class="citation" data-cites="wikipedia_pure_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026h</a>)</span> if</p>
 <ul>
 <li>it returns the same value whenever it is called with the same arguments, and</li>
-<li>it has no side effects (<a href="#/def-side-effect" class="quarto-xref">Definition&nbsp;10</a>).</li>
+<li>it has no side effects (<a href="#/def-side-effect" class="quarto-xref">Definition&nbsp;12</a>).</li>
 </ul>
 <p>A pure function computes a mathematical function (<a href="#/def-function" class="quarto-xref">Definition&nbsp;1</a>) of its arguments.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Functional programming)</strong></span> <strong>Functional programming</strong> <span class="citation" data-cites="wikipedia_functional_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026c</a>)</span> is a style of programming in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;11</a>), rather than by running statements that change variables.</p>
+</section><section class="slide level2"><div id="def-functional-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 14 (Functional programming)</strong></span> <strong>Functional programming</strong> <span class="citation" data-cites="wikipedia_functional_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026e</a>)</span> is a style of programming in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;13</a>), rather than by running statements that change variables.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-replace-by-value" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;11</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;1</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
-<p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;5</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
+</section><section class="slide level2"><div id="rem-replace-by-value" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;13</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;5</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
+<p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;10</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
 </div>
-</section></section>
-<section>
-<section id="sec-functions-as-values" class="title-slide slide level1 center" data-number="5">
-<h1><span class="header-section-number">5</span> Functions as values</h1>
+</section></section><section><section id="sec-functions-as-values" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Functions as values</h1>
 
-</section>
-<section class="slide level2">
-
-<div id="exr-twice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (A function as an argument)</strong></span> The function <code>twice</code> takes a function <code>f</code> and a value <code>x</code>:</p>
+</section><section class="slide level2"><div id="exr-twice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 12 (A function as an argument)</strong></span> The function <code>twice</code> takes a function <code>f</code> and a value <code>x</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>twice f x<span class="op">)</span></span>
-<span id="cb13-2"><a aria-label="2"></a>  <span class="op">(</span>f <span class="op">(</span>f x<span class="op">)))</span></span>
-<span id="cb13-3"><a aria-label="3"></a></span>
-<span id="cb13-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-three x<span class="op">)</span></span>
-<span id="cb13-5"><a aria-label="5"></a>  <span class="op">(+</span> x <span class="dv">3</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>twice f x<span class="op">)</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="op">(</span>f <span class="op">(</span>f x<span class="op">)))</span></span>
+<span id="cb15-3"><a aria-label="3"></a></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-three x<span class="op">)</span></span>
+<span id="cb15-5"><a aria-label="5"></a>  <span class="op">(+</span> x <span class="dv">3</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Guess what <code>(twice add-three 10)</code> returns.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-twice" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>As <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a> says, replacing <code>f</code> and <code>x</code> in the body <code>(f (f x))</code> turns <code>(twice add-three 10)</code> into <code>(add-three (add-three 10))</code>, which is <code>(add-three 13)</code>, which returns 16.</p>
+</section><section class="slide level2"><div id="sol-twice" class="proof solution">
+<p><span class="proof-title"><em>Solution 12</em>. </span>As <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a> says, replacing <code>f</code> and <code>x</code> in the body <code>(f (f x))</code> turns <code>(twice add-three 10)</code> into <code>(add-three (add-three 10))</code>, which is <code>(add-three 13)</code>, which returns 16.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a><span class="op">(</span>twice add-three <span class="dv">10</span><span class="op">)</span></span>
-<span id="cb14-2"><a aria-label="2"></a><span class="co">; 16</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span>twice add-three <span class="dv">10</span><span class="op">)</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="co">; 16</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-twice-h" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;7</a>, guess what <code>(twice h 4)</code> returns, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+</section><section class="slide level2"><div id="exr-twice-h" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 13 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;12</a>, guess what <code>(twice h 4)</code> returns, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-twice-h" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="#/def-function">function</a> <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
+</section><section class="slide level2"><div id="sol-twice-h" class="proof solution">
+<p><span class="proof-title"><em>Solution 13</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="#/def-function">function</a> <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span>twice h <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb15-2"><a aria-label="2"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span>twice h <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-twice-nested" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (A call to <code>twice</code> as an argument)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;7</a>, guess what <code>(twice add-three (twice add-three 0))</code> returns.</p>
+</section><section class="slide level2"><div id="exr-twice-nested" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 14 (A call to <code>twice</code> as an argument)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;12</a>, guess what <code>(twice add-three (twice add-three 0))</code> returns.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-twice-nested" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>In <code>(twice add-three (twice add-three 0))</code>, the inner call <code>(twice add-three 0)</code> returns 6, so the whole <a href="#/def-racket-expression">expression</a> is <code>(twice add-three 6)</code>, which returns 12.</p>
+</section><section class="slide level2"><div id="sol-twice-nested" class="proof solution">
+<p><span class="proof-title"><em>Solution 14</em>. </span>In <code>(twice add-three (twice add-three 0))</code>, the inner call <code>(twice add-three 0)</code> returns 6, so the whole <a href="#/def-racket-expression">expression</a> is <code>(twice add-three 6)</code>, which returns 12.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span>twice add-three <span class="op">(</span>twice add-three <span class="dv">0</span><span class="op">))</span></span>
-<span id="cb16-2"><a aria-label="2"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">(</span>twice add-three <span class="op">(</span>twice add-three <span class="dv">0</span><span class="op">))</span></span>
+<span id="cb18-2"><a aria-label="2"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-higher-order" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Higher-order function)</strong></span> A <strong>higher-order function</strong> <span class="citation" data-cites="wikipedia_higher_order_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> is a function that takes a function as an argument, or returns a function as its value. <code>twice</code> in <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;7</a> is a higher-order function.</p>
+</section><section class="slide level2"><div id="def-higher-order" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Higher-order function)</strong></span> A <strong>higher-order function</strong> <span class="citation" data-cites="wikipedia_higher_order_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026f</a>)</span> is a function that takes a function as an argument, or returns a function as its value. <code>twice</code> in <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;12</a> is a higher-order function.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-map-filter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (<code>map</code> and <code>filter</code>)</strong></span> Racket’s <code>(list 5 7 9)</code> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
-<span id="cb17-2"><a aria-label="2"></a><span class="co">; '(5 7 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><div id="def-operator" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Operator)</strong></span> An <strong>operator</strong> <span class="citation" data-cites="wikipedia_operator_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026g</a>)</span> is a <a href="#/def-function">function</a> whose <a href="#/def-argument">arguments</a> and <a href="#/def-value">values</a> are both functions or both vectors.</p>
 </div>
-<p>Two built-in higher-order functions (<a href="#/def-higher-order" class="quarto-xref">Definition&nbsp;13</a>) work on lists:</p>
+</section><section class="slide level2"><div id="exm-operator" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The derivative as an operator)</strong></span> Let <span class="math inline">\(D\)</span> send each differentiable function <span class="math inline">\(f : \mathbb{R}\to \mathbb{R}\)</span> to its derivative function <span class="math inline">\(D f = f'\)</span>. Then <span class="math inline">\(D\)</span> is an operator, because its arguments and its values are functions. For example, <span class="math inline">\(D\)</span> sends <span class="math inline">\(f(x) = x^2\)</span> to the function <span class="math inline">\((D f)(x) = 2x\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-operator" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (Other uses of “operator”). </span>Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the <a href="https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-operator">linear operator</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-functional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Functional)</strong></span> A <strong>functional</strong> <span class="citation" data-cites="wikipedia_functional_mathematics">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026d</a>)</span> is a <a href="#/def-function">function</a> whose <a href="#/def-argument">arguments</a> are functions or vectors and whose <a href="#/def-value">values</a> are real numbers.</p>
+</div>
+</section><section class="slide level2"><div id="exm-functional" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Evaluation, integration and expectation as functionals)</strong></span> &nbsp;</p>
 <ul>
-<li><code>(map f L)</code> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results.</li>
-<li><code>(filter p L)</code> returns the list of the elements <code>x</code> of <code>L</code> for which <code>(p x)</code> is true.</li>
+<li>Evaluation at <span class="math inline">\(0\)</span> sends each function <span class="math inline">\(f : \mathbb{R}\to \mathbb{R}\)</span> to the number <span class="math inline">\(f(0)\)</span>.</li>
+<li>The definite integral sends each continuous function <span class="math inline">\(f : [0, 1] \to \mathbb{R}\)</span> to the number <span class="math inline">\(\int_0^1 f(x)\,dx\)</span>. For <span class="math inline">\(f(x) = x^2\)</span>, the value is <span class="math inline">\(\frac{1}{3}\)</span>.</li>
+<li>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> sends each random variable, which is a function, to a real number, its population mean.</li>
+<li>Summing the entries sends each vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n\)</span> to the number <span class="math inline">\(\sum_{i=1}^n x_i\)</span>.</li>
 </ul>
-<p>Applied to <code>add-three</code> from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;7</a> and to Racket’s test <code>even?</code>, they return:</p>
+<p>Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in <a href="#/exm-operator" class="quarto-xref">Example&nbsp;9</a> is not a functional, because its values are functions, not numbers.</p>
+</div>
+</section><section class="slide level2"><div id="def-elementwise-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Elementwise application of a function to a vector)</strong></span> Let <span class="math inline">\(f : A \to B\)</span> be a function (<a href="#/def-function">definition</a>), and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2, \ldots, x_n\right)\mathclose{}}^{\top}\)</span> be a vector whose entries all lie in <span class="math inline">\(A\)</span>. The <strong>elementwise application</strong> of <span class="math inline">\(f\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, written <span class="math inline">\(f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, is the vector of the values of <span class="math inline">\(f\)</span> at the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span class="math display">\[
+f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(f(x_1), f(x_2), \ldots, f(x_n)\right)\mathclose{}}^{\top}.
+\]</span></p>
+<p>It is a function <span class="math inline">\(f^{\odot} : A^n \to B^n\)</span>, where <span class="math inline">\(A^n\)</span> is the <span class="math inline">\(n\)</span>-fold Cartesian product of <span class="math inline">\(A\)</span> with itself (<a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-cartesian-product">definition</a>).</p>
+</div>
+</section><section class="slide level2"><div id="exm-elementwise-function" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The exponential and logistic functions applied to a vector)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}\)</span>. With <span class="math inline">\(\operatorname{exp}(t) = e^t\)</span> and the logistic function <span class="math inline">\(\operatorname{expit}(t) = \frac{1}{1 + e^{-t}}\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\mathopen{}\left(e^{-1}, e^{0}, e^{2}\right)\mathclose{}}^{\top}, \\
+\operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\mathopen{}\left(\operatorname{expit}(-1), \operatorname{expit}(0), \operatorname{expit}(2)\right)\mathclose{}}^{\top}.
+\end{aligned}
+\]</span></p>
+<p>The code evaluates both, using R’s <code><a href="https://rdrr.io/r/base/Log.html">exp()</a></code> and <code><a href="https://rdrr.io/r/stats/Logistic.html">plogis()</a></code>, which apply to a vector entry by entry.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> add-three <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
-<span id="cb18-2"><a aria-label="2"></a><span class="co">; '(8 10 12)</span></span>
-<span id="cb18-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">6</span> <span class="dv">7</span> <span class="dv">8</span><span class="op">))</span></span>
-<span id="cb18-4"><a aria-label="4"></a><span class="co">; '(6 8)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb19-2"><a aria-label="2"></a>exp_x <span class="ot">&lt;-</span> <span class="fu">exp</span>(x)</span>
+<span id="cb19-3"><a aria-label="3"></a>expit_x <span class="ot">&lt;-</span> <span class="fu">plogis</span>(x)</span>
+<span id="cb19-4"><a aria-label="4"></a>exp_x</span>
+<span id="cb19-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.3678794 1.0000000 7.3890561</span></span>
+<span id="cb19-6"><a aria-label="6"></a>expit_x</span>
+<span id="cb19-7"><a aria-label="7"></a><span class="co">#&gt; [1] 0.2689414 0.5000000 0.8807971</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>So <span class="math inline">\(\operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx\)</span> (0.3679, 1, 7.3891) and <span class="math inline">\(\operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx\)</span> (0.2689, 0.5, 0.8808). Each entry of the output depends only on the entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in the same position.</p>
+</div>
+</section><section class="slide level2"><div id="rem-elementwise-function-notation" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Notation and software for elementwise application). </span></p>
+<ul>
+<li>The superscript <span class="math inline">\(\odot\)</span> keeps <span class="math inline">\(f^{\odot}\)</span> apart from <span class="math inline">\(f\)</span> itself. Where a function <span class="math inline">\(f\)</span> takes a whole vector as its argument, as in the multivariable calculus of <a href="https://morrison-lab.github.io/mds/vector-calculus.html">vector calculus</a>, <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> means <span class="math inline">\(f\)</span> evaluated at the vector, which is generally not the vector of its values at the entries.</li>
+<li>If <span class="math inline">\(f\)</span> has parameters, as in <span class="math inline">\(f_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, the same parameters are used at every entry.</li>
+<li>Software usually applies a scalar function to a vector this way, without a special symbol: R and NumPy evaluate <code>exp(x)</code> entry by entry. The matrix exponential of a square matrix is a different function from <span class="math inline">\(\operatorname{exp}^{\odot}\)</span>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-map-filter" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (<code>map</code> and <code>filter</code>)</strong></span> Racket’s <code>(list 5 7 9)</code> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
+<span id="cb20-2"><a aria-label="2"></a><span class="co">; '(5 7 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Two built-in higher-order functions (<a href="#/def-higher-order" class="quarto-xref">Definition&nbsp;15</a>) work on lists:</p>
+<ul>
+<li>
+<code>(map f L)</code> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results.</li>
+<li>
+<code>(filter p L)</code> returns the list of the elements <code>x</code> of <code>L</code> for which <code>(p x)</code> is true.</li>
+</ul>
+<p>Applied to <code>add-three</code> from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;12</a> and to Racket’s test <code>even?</code>, they return:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb21-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> add-three <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
+<span id="cb21-2"><a aria-label="2"></a><span class="co">; '(8 10 12)</span></span>
+<span id="cb21-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">6</span> <span class="dv">7</span> <span class="dv">8</span><span class="op">))</span></span>
+<span id="cb21-4"><a aria-label="4"></a><span class="co">; '(6 8)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Neither one changes <code>L</code>; each returns a new list.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-spread" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Applying a function to a list)</strong></span> <code>(apply f L)</code> applies the function <code>f</code> to the elements of the list <code>L</code> as its arguments, so <code>(apply + (list 2 7 6))</code> is the same as <code>(+ 2 7 6)</code>:</p>
+</section><section class="slide level2 scrollable"><div id="exr-spread" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 15 (Applying a function to a list)</strong></span> <code>(apply f L)</code> applies the function <code>f</code> to the elements of the list <code>L</code> as its arguments, so <code>(apply + (list 2 7 6))</code> is the same as <code>(+ 2 7 6)</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb19-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="op">+</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">2</span> <span class="dv">7</span> <span class="dv">6</span><span class="op">))</span></span>
-<span id="cb19-2"><a aria-label="2"></a><span class="co">; 15</span></span>
-<span id="cb19-3"><a aria-label="3"></a><span class="op">(+</span> <span class="dv">2</span> <span class="dv">7</span> <span class="dv">6</span><span class="op">)</span></span>
-<span id="cb19-4"><a aria-label="4"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb22-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="op">+</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">2</span> <span class="dv">7</span> <span class="dv">6</span><span class="op">))</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="co">; 15</span></span>
+<span id="cb22-3"><a aria-label="3"></a><span class="op">(+</span> <span class="dv">2</span> <span class="dv">7</span> <span class="dv">6</span><span class="op">)</span></span>
+<span id="cb22-4"><a aria-label="4"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="1">
 <li>Guess what <code>(apply max (list 3 9 2))</code> returns.</li>
@@ -810,42 +865,36 @@ x &amp; \text{otherwise}
 <li>Guess what <code>(spread (list 4 -1 7 2))</code> returns.</li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-spread" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span></p>
+</section><section class="slide level2 scrollable"><div id="sol-spread" class="proof solution">
+<p><span class="proof-title"><em>Solution 15</em>. </span></p>
 <ol type="1">
 <li><p><code>(apply max (list 3 9 2))</code> is <code>(max 3 9 2)</code>, which returns 9.</p></li>
-<li><p>One answer:</p>
+<li>
+<p>One answer:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>spread L<span class="op">)</span></span>
-<span id="cb20-2"><a aria-label="2"></a>  <span class="op">(-</span> <span class="op">(</span><span class="kw">apply</span> <span class="kw">max</span> L<span class="op">)</span> <span class="op">(</span><span class="kw">apply</span> <span class="kw">min</span> L<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb23-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>spread L<span class="op">)</span></span>
+<span id="cb23-2"><a aria-label="2"></a>  <span class="op">(-</span> <span class="op">(</span><span class="kw">apply</span> <span class="kw">max</span> L<span class="op">)</span> <span class="op">(</span><span class="kw">apply</span> <span class="kw">min</span> L<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
 <li><p>The largest element is 7 and the smallest is <span class="math inline">\(-1\)</span>, so <code>(spread (list 4 -1 7 2))</code> returns <span class="math inline">\(7 - (-1) = 8\)</span>.</p></li>
 </ol>
 <p><code>spread</code> needs no recursion: <code>max</code> and <code>min</code> already take any number of arguments, and <code>apply</code> hands each of them the whole list.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb21-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="kw">max</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">9</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb21-2"><a aria-label="2"></a><span class="co">; 9</span></span>
-<span id="cb21-3"><a aria-label="3"></a><span class="op">(</span>spread <span class="op">(</span><span class="kw">list</span> <span class="dv">4</span> -<span class="dv">1</span> <span class="dv">7</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb21-4"><a aria-label="4"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb24-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="kw">max</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">9</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb24-2"><a aria-label="2"></a><span class="co">; 9</span></span>
+<span id="cb24-3"><a aria-label="3"></a><span class="op">(</span>spread <span class="op">(</span><span class="kw">list</span> <span class="dv">4</span> -<span class="dv">1</span> <span class="dv">7</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb24-4"><a aria-label="4"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section></section>
-<section>
-<section id="sec-lambda-let" class="title-slide slide level1 center" data-number="6">
-<h1><span class="header-section-number">6</span> Anonymous functions and local names</h1>
+</section></section><section><section id="sec-lambda-let" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Anonymous functions and local names</h1>
 
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-pair-with" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (A function with no name)</strong></span> The function <code>pair-with</code> takes a list <code>L</code> and a value <code>y</code>:</p>
+</section><section class="slide level2 scrollable"><div id="exr-pair-with" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 16 (A function with no name)</strong></span> The function <code>pair-with</code> takes a list <code>L</code> and a value <code>y</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb22-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>pair-with L y<span class="op">)</span></span>
-<span id="cb22-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(</span><span class="kw">list</span> x y<span class="op">))</span> L<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb25-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>pair-with L y<span class="op">)</span></span>
+<span id="cb25-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(</span><span class="kw">list</span> x y<span class="op">))</span> L<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Guess what each expression returns:</p>
 <ol type="1">
@@ -854,119 +903,102 @@ x &amp; \text{otherwise}
 <li><code>(pair-with (list 1 2 3) "a")</code></li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-pair-with" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span><code>(lambda (x) (* x x))</code> is the function that squares its argument, written in place without a name.</p>
+</section><section class="slide level2 scrollable"><div id="sol-pair-with" class="proof solution">
+<p><span class="proof-title"><em>Solution 16</em>. </span><code>(lambda (x) (* x x))</code> is the function that squares its argument, written in place without a name.</p>
 <ol type="1">
 <li>Applying it to 7 returns 49.</li>
-<li><code>map</code> (<a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;3</a>) applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
+<li>
+<code>map</code> (<a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;12</a>) applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
 <li>In the body of <code>pair-with</code>, <code>y</code> is <code>"a"</code>, so <code>map</code> applies the function <span class="math inline">\(x \mapsto (x, \text{"a"})\)</span> to each element, and returns <code>'((1 "a") (2 "a") (3 "a"))</code>.</li>
 </ol>
 <p>Racket returns the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb23-1"><a aria-label="1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
-<span id="cb23-2"><a aria-label="2"></a><span class="co">; 49</span></span>
-<span id="cb23-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
-<span id="cb23-4"><a aria-label="4"></a><span class="co">; '(2 4 6)</span></span>
-<span id="cb23-5"><a aria-label="5"></a><span class="op">(</span>pair-with <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="st">"a"</span><span class="op">)</span></span>
-<span id="cb23-6"><a aria-label="6"></a><span class="co">; '((1 "a") (2 "a") (3 "a"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb26-1"><a aria-label="1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
+<span id="cb26-2"><a aria-label="2"></a><span class="co">; 49</span></span>
+<span id="cb26-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
+<span id="cb26-4"><a aria-label="4"></a><span class="co">; '(2 4 6)</span></span>
+<span id="cb26-5"><a aria-label="5"></a><span class="op">(</span>pair-with <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="st">"a"</span><span class="op">)</span></span>
+<span id="cb26-6"><a aria-label="6"></a><span class="co">; '((1 "a") (2 "a") (3 "a"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-lambda" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (<code>lambda</code>)</strong></span> The Racket expression</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb24-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x1 ... xn<span class="op">)</span></span>
-<span id="cb24-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>is a <strong><code>lambda</code> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a>. The function has no name. The body may use any name defined where the <code>lambda</code> expression appears, as the body of the <code>lambda</code> in <code>pair-with</code> (<a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;11</a>) uses <code>y</code>.</p>
+</section><section class="slide level2"><div id="def-lambda" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (<code>lambda</code>)</strong></span> The Racket expression</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb27-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x1 ... xn<span class="op">)</span></span>
+<span id="cb27-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>is a <strong><code>lambda</code> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;7</a>. The function has no name. The body may use any name defined where the <code>lambda</code> expression appears, as the body of the <code>lambda</code> in <code>pair-with</code> (<a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;16</a>) uses <code>y</code>.</p>
 <p>The definition <code>(define (f x) body)</code> is shorthand for <code>(define f (lambda (x) body))</code>: it gives the name <code>f</code> to the function the <code>lambda</code> expression makes.</p>
-<p><em>Video:</em> Jerry Cain uses <code>lambda</code> with <code>map</code> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<div class="videos">
+<p>Jerry Cain uses <code>lambda</code> with <code>map</code> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-lambda-calculus" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;1</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;11</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-lambda-calculus" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="#/exm-racket-substitution" class="quarto-xref">Example&nbsp;5</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;16</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-adder" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (A function that returns a function)</strong></span> The function <code>adder</code> takes a number <code>d</code> and returns a function:</p>
+</section><section class="slide level2"><div id="exm-adder" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (A function that returns a function)</strong></span> The function <code>adder</code> takes a number <code>d</code> and returns a function:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb25-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>adder d<span class="op">)</span></span>
-<span id="cb25-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(+</span> x d<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb28-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>adder d<span class="op">)</span></span>
+<span id="cb28-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(+</span> x d<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>(adder 3)</code> returns the function <span class="math inline">\(x \mapsto x + 3\)</span>, which still knows that <code>d</code> is 3 after <code>adder</code> has returned. So <code>adder</code> is a higher-order function (<a href="#/def-higher-order" class="quarto-xref">Definition&nbsp;13</a>), and its value can be used anywhere a function can:</p>
+<p><code>(adder 3)</code> returns the function <span class="math inline">\(x \mapsto x + 3\)</span>, which still knows that <code>d</code> is 3 after <code>adder</code> has returned. So <code>adder</code> is a higher-order function (<a href="#/def-higher-order" class="quarto-xref">Definition&nbsp;15</a>), and its value can be used anywhere a function can:</p>
 <ul>
 <li>applied to an argument;</li>
-<li>passed to <code>twice</code> from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;7</a>;</li>
-<li>passed to <code>map</code> from <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;3</a>.</li>
+<li>passed to <code>twice</code> from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;12</a>;</li>
+<li>passed to <code>map</code> from <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;12</a>.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb26-1"><a aria-label="1"></a><span class="op">((</span>adder <span class="dv">3</span><span class="op">)</span> <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb26-2"><a aria-label="2"></a><span class="co">; 7</span></span>
-<span id="cb26-3"><a aria-label="3"></a><span class="op">(</span>twice <span class="op">(</span>adder <span class="dv">3</span><span class="op">)</span> <span class="dv">10</span><span class="op">)</span></span>
-<span id="cb26-4"><a aria-label="4"></a><span class="co">; 16</span></span>
-<span id="cb26-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>adder <span class="dv">1</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
-<span id="cb26-6"><a aria-label="6"></a><span class="co">; '(6 8 10)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb29-1"><a aria-label="1"></a><span class="op">((</span>adder <span class="dv">3</span><span class="op">)</span> <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb29-2"><a aria-label="2"></a><span class="co">; 7</span></span>
+<span id="cb29-3"><a aria-label="3"></a><span class="op">(</span>twice <span class="op">(</span>adder <span class="dv">3</span><span class="op">)</span> <span class="dv">10</span><span class="op">)</span></span>
+<span id="cb29-4"><a aria-label="4"></a><span class="co">; 16</span></span>
+<span id="cb29-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>adder <span class="dv">1</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
+<span id="cb29-6"><a aria-label="6"></a><span class="co">; '(6 8 10)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-let" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (<code>let</code>)</strong></span> The Racket expression</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb27-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">let</span> <span class="op">([</span>name1 e1<span class="op">]</span></span>
-<span id="cb27-2"><a aria-label="2"></a>      ...</span>
-<span id="cb27-3"><a aria-label="3"></a>      <span class="op">[</span>namen en<span class="op">])</span></span>
-<span id="cb27-4"><a aria-label="4"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><div id="def-let" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20 (<code>let</code>)</strong></span> The Racket expression</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb30-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">let</span> <span class="op">([</span>name1 e1<span class="op">]</span></span>
+<span id="cb30-2"><a aria-label="2"></a>      ...</span>
+<span id="cb30-3"><a aria-label="3"></a>      <span class="op">[</span>namen en<span class="op">])</span></span>
+<span id="cb30-4"><a aria-label="4"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>evaluates <code>e1</code>, …, <code>en</code>, gives each value its name, and returns the value of <code>body</code>, which can use those names. The names last only inside <code>body</code>.</p>
-<p>A <code>let</code> expression is shorthand for applying a <code>lambda</code> expression (<a href="#/def-lambda" class="quarto-xref">Definition&nbsp;14</a>): it has the same value as <code>((lambda (name1 ... namen) body) e1 ... en)</code>. So <code>(let ([s (+ 1 2)]) (* s s))</code> and <code>((lambda (s) (* s s)) (+ 1 2))</code> both return 9.</p>
-<p><em>Video:</em> Cain uses <code>let</code> to save a result that would otherwise be computed twice, and shows how <code>let</code> becomes a <code>lambda</code>, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<p>A <code>let</code> expression is shorthand for applying a <code>lambda</code> expression (<a href="#/def-lambda" class="quarto-xref">Definition&nbsp;19</a>): it has the same value as <code>((lambda (name1 ... namen) body) e1 ... en)</code>. So <code>(let ([s (+ 1 2)]) (* s s))</code> and <code>((lambda (s) (* s s)) (+ 1 2))</code> both return 9.</p>
+<div class="videos">
+<p>Cain uses <code>let</code> to save a result that would otherwise be computed twice, and shows how <code>let</code> becomes a <code>lambda</code>, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-quadratic-roots" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Naming a value used twice)</strong></span> The solutions of <span class="math inline">\(a x^2 + b x + c = 0\)</span> with <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b^2 - 4ac \ge 0\)</span> are <span class="math display">\[
+</div>
+</section><section class="slide level2"><div id="exm-quadratic-roots" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Naming a value used twice)</strong></span> The solutions of <span class="math inline">\(a x^2 + b x + c = 0\)</span> with <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b^2 - 4ac \ge 0\)</span> are <span class="math display">\[
 x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.
 \]</span> Both solutions use <span class="math inline">\(s\)</span>, so a <code>let</code> names it and computes it once:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb28-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>roots a b c<span class="op">)</span></span>
-<span id="cb28-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">let</span> <span class="op">([</span>s <span class="op">(</span><span class="kw">sqrt</span> <span class="op">(-</span> <span class="op">(*</span> b b<span class="op">)</span> <span class="op">(*</span> <span class="dv">4</span> a c<span class="op">)))])</span></span>
-<span id="cb28-3"><a aria-label="3"></a>    <span class="op">(</span><span class="kw">list</span> <span class="op">(/</span> <span class="op">(+</span> <span class="op">(-</span> b<span class="op">)</span> s<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> a<span class="op">))</span></span>
-<span id="cb28-4"><a aria-label="4"></a>          <span class="op">(/</span> <span class="op">(-</span> <span class="op">(-</span> b<span class="op">)</span> s<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> a<span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb31-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>roots a b c<span class="op">)</span></span>
+<span id="cb31-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">let</span> <span class="op">([</span>s <span class="op">(</span><span class="kw">sqrt</span> <span class="op">(-</span> <span class="op">(*</span> b b<span class="op">)</span> <span class="op">(*</span> <span class="dv">4</span> a c<span class="op">)))])</span></span>
+<span id="cb31-3"><a aria-label="3"></a>    <span class="op">(</span><span class="kw">list</span> <span class="op">(/</span> <span class="op">(+</span> <span class="op">(-</span> b<span class="op">)</span> s<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> a<span class="op">))</span></span>
+<span id="cb31-4"><a aria-label="4"></a>          <span class="op">(/</span> <span class="op">(-</span> <span class="op">(-</span> b<span class="op">)</span> s<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> a<span class="op">)))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Since <span class="math inline">\(x^2 - 3x + 2 = (x - 1)(x - 2)\)</span>, the roots of <span class="math inline">\(x^2 - 3x + 2\)</span> are 2 and 1:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb29-1"><a aria-label="1"></a><span class="op">(</span>roots <span class="dv">1</span> -<span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb29-2"><a aria-label="2"></a><span class="co">; '(2 1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb32-1"><a aria-label="1"></a><span class="op">(</span>roots <span class="dv">1</span> -<span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb32-2"><a aria-label="2"></a><span class="co">; '(2 1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>let</code> does not change a variable: inside the body, <code>s</code> stands for one value, as a name does in algebra. So <code>roots</code> is a pure function (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;11</a>).</p>
+<p><code>let</code> does not change a variable: inside the body, <code>s</code> stands for one value, as a name does in algebra. So <code>roots</code> is a pure function (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;13</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-scheme-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
+</section><section class="slide level2"><div id="rem-scheme-racket" class="proof remark">
+<p><span class="proof-title"><em>Remark 10</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
 <ul>
 <li>Scheme’s <code>car</code> and <code>cdr</code> return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names <code>first</code> and <code>rest</code>.</li>
 <li>A Scheme file needs no first line. A Racket file starts with <code>#lang racket</code>.</li>
 <li>Racket writes the cases of a <code>cond</code> in square brackets, <code>[test a]</code>, where Scheme uses parentheses. Racket accepts both.</li>
 <li>CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.</li>
 </ul>
-<p><em>Video:</em> Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<div class="videos">
+<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-functional-further-reading" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Further reading). </span></p>
+</div>
+</section><section class="slide level2"><div id="rem-functional-further-reading" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (Further reading). </span></p>
 <ul>
 <li>Jerry Cain’s CS 107 handouts on Scheme, on the <a href="https://see.stanford.edu/Course/CS107">course page</a>, work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span> cover the same ground.</li>
 <li>Will Crichton’s CS 242 notes on <a href="https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics">functional basics</a> and <a href="https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types">algebraic data types</a> build functional programs on types, in the language OCaml <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</li>
@@ -974,22 +1006,18 @@ x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.
 <li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
 <li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
 <li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a>, free online, teaches recursion, higher-order procedures, <code>lambda</code> and lists in Scheme, in its first two chapters.</li>
-<li><a href="https://dcic-world.org/"><em>A Data-Centric Introduction to Computing</em></a>, by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.</li>
-<li><a href="https://bootstrapworld.org/curricula/">Bootstrap</a>, a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC, teaches functions with contracts, examples and the design recipe of <em>How to Design Programs</em>. Its data science lessons, such as <a href="https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science">defining functions on table rows</a>, are a gentle warm-up in Pyret.</li>
+<li>
+<a href="https://dcic-world.org/"><em>A Data-Centric Introduction to Computing</em></a>, by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.</li>
+<li>
+<a href="https://bootstrapworld.org/curricula/">Bootstrap</a>, a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC, teaches functions with contracts, examples and the design recipe of <em>How to Design Programs</em>. Its data science lessons, such as <a href="https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science">defining functions on table rows</a>, are a gentle warm-up in Pyret.</li>
 <li>Charles Geyer’s <a href="https://www.stat.umn.edu/geyer/8054/notes/functional.html#:~:text=A%20blog%20post,4.3.3%20Argument%20evaluation">notes on functional programming in R</a>, for a statistics course at the University of Minnesota, cover functions as objects and argument evaluation.</li>
 <li>The R Core Team’s manual <em>R Language Definition</em> describes <a href="https://rstudio.github.io/r-manuals/r-lang/Functions.html">argument evaluation</a>, the lazy evaluation of the arguments of an R function, in its section on functions.</li>
 <li>Thomas Mailund’s <a href="https://link.springer.com/book/10.1007/978-1-4842-9487-1"><em>Functional Programming in R 4</em></a> (Apress) applies functional programming to statistical programming in R.</li>
 </ul>
 </div>
-</section></section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-aniva2025cs99" class="csl-entry" role="listitem">
 Aniva, Leni, and Abdalrhman Mohamed. 2025. <em><span>CS</span> 99: Functional Programming and Theorem Proving in <span>Lean</span> 4</em>. Stanford University. <a href="https://web.stanford.edu/class/cs99/">https://web.stanford.edu/class/cs99/</a>.
 </div>
@@ -999,20 +1027,29 @@ Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107<
 <div id="ref-crichton2019cs242" class="csl-entry" role="listitem">
 Crichton, Will. 2019. <em><span>CS</span> 242: Programming Languages, Fall 2019</em>. Stanford University. <a href="https://stanford-cs242.github.io/f19/">https://stanford-cs242.github.io/f19/</a>.
 </div>
+<div id="ref-wikipedia_algorithm" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026a. <em>Algorithm — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Algorithm">https://en.wikipedia.org/wiki/Algorithm</a>.
+</div>
 <div id="ref-wikipedia_expression_mathematics" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026a. <em>Expression (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Expression_(mathematics)">https://en.wikipedia.org/wiki/Expression_(mathematics)</a>.
+Wikipedia contributors. 2026b. <em>Expression (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Expression_(mathematics)">https://en.wikipedia.org/wiki/Expression_(mathematics)</a>.
 </div>
 <div id="ref-wikipedia_function_mathematics" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026b. <em>Function (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Function_(mathematics)">https://en.wikipedia.org/wiki/Function_(mathematics)</a>.
+Wikipedia contributors. 2026c. <em>Function (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Function_(mathematics)">https://en.wikipedia.org/wiki/Function_(mathematics)</a>.
+</div>
+<div id="ref-wikipedia_functional_mathematics" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026d. <em>Functional (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Functional_(mathematics)">https://en.wikipedia.org/wiki/Functional_(mathematics)</a>.
 </div>
 <div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026c. <em>Functional Programming — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a>.
+Wikipedia contributors. 2026e. <em>Functional Programming — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a>.
 </div>
 <div id="ref-wikipedia_higher_order_function" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026d. <em>Higher-Order Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Higher-order_function">https://en.wikipedia.org/wiki/Higher-order_function</a>.
+Wikipedia contributors. 2026f. <em>Higher-Order Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Higher-order_function">https://en.wikipedia.org/wiki/Higher-order_function</a>.
+</div>
+<div id="ref-wikipedia_operator_mathematics" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026g. <em>Operator (Mathematics) — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Operator_(mathematics)">https://en.wikipedia.org/wiki/Operator_(mathematics)</a>.
 </div>
 <div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026e. <em>Pure Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a>.
+Wikipedia contributors. 2026h. <em>Pure Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a>.
 </div>
 </div>
 
@@ -1089,9 +1126,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 window.addEventListener("load", alignEquationAnchorsWithDefault);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1205,33 +1240,15 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1422,8 +1439,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1654,6 +1670,6 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         }
       });
       </script>
-    
+
 
 </body></html>

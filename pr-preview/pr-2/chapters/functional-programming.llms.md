@@ -6,13 +6,11 @@ Expressions, functions and cases in Racket
 
 Published
 
-Last modified: 2026-12-08 00:19:36 (PST)
+Last modified: 2026-12-08 00:33:41 (PST)
 
 > **NOTE:**
 >
 > Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; this chapter, its examples and its exercises are new.
->
-> The definition of an expression is on the [expressions and algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html) page, and those of a function, an argument and a value are on the [functions](https://morrison-lab.github.io/mcs/functions.html) page. The other data science notes link to both pages.
 
 # 1 Expressions
 
@@ -55,31 +53,57 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Function, map, mapping, transformation)** A **function** $f$ from a set $A$ to a set $B$, ([Wikipedia contributors 2026b](#ref-wikipedia_function_mathematics)) written $f : A \to B$, assigns to each element $a \in A$ exactly one element $f(a) \in B$.
+> **Definition 1 (Function, map, mapping, transformation)** A **function** $f$ from a set $A$ to a set $B$, ([Wikipedia contributors 2026c](#ref-wikipedia_function_mathematics)) written $f : A \to B$, assigns to each element $a \in A$ exactly one element $f(a) \in B$.
 >
 > A function is also called a **map** (or **mapping**) or a **transformation**; on this site the three words mean the same thing, although some authors reserve “transformation” for a function from a set to itself.
 
 > **NOTE:**
 >
-> **Definition 2 (Expression)** An **expression** ([Wikipedia contributors 2026a](#ref-wikipedia_expression_mathematics)) is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.
+> **Example 1 (Doubling a die roll)** The rule $f(a) = 2a$ defines a function $f : {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} \to \mathbb{R}$, because it assigns exactly one real number to each possible roll; for example, $f(3) = 6$. A rule that assigned both $2$ and $-2$ to the roll $1$ would not be a function, because a function assigns exactly one value to each element.
 
 > **NOTE:**
 >
-> **Definition 3 (Denotes)** An [expression](#def-expression) **denotes** a [function](#def-function) when evaluating the expression at each [input](#def-argument) of the function, with the expression’s variables taking that input, gives the function’s [value](#def-value) at that input.
+> **Definition 2 (Argument, input)** An **argument** (or **input**) of a [function](#def-function) $f : A \to B$ is an element $a \in A$ that $f$ is applied to.
 
 > **NOTE:**
 >
-> **Definition 4 (Racket expression, prefix notation)** A **Racket expression** ([Definition 2](#def-expression)) is one of:
+> **Example 2 (Arguments of doubling a die roll)** For the function $f(a) = 2a$ in [Example 1](#exm-function), the roll $3$ is an argument of $f$, because $f$ can be applied to it. The number $7$ is not an argument of $f$, because it is not an element of ${\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Definition 3 (Value, output)** The **value** (or **output**) of a [function](#def-function) $f : A \to B$ at an [argument](#def-argument) $a \in A$ is the element $f(a) \in B$ that $f$ assigns to $a$.
+
+> **NOTE:**
+>
+> **Example 3 (Values of doubling a die roll)** For the function $f(a) = 2a$ in [Example 1](#exm-function), the value of $f$ at the argument $3$ is $f(3) = 6$, and the value at the argument $5$ is $f(5) = 10$.
+
+> **NOTE:**
+>
+> **Definition 4 (Expression)** An **expression** ([Wikipedia contributors 2026b](#ref-wikipedia_expression_mathematics)) is a string of symbols, built from constants, variables, operations and function names according to the rules of the notation.
+
+> **NOTE:**
+>
+> **Definition 5 (Denotes)** An [expression](#def-expression) **denotes** a [function](#def-function) when evaluating the expression at each [input](#def-argument) of the function, with the expression’s variables taking that input, gives the function’s [value](#def-value) at that input.
+
+> **NOTE:**
+>
+> **Example 4 (Two expressions for one function)** The [expressions](#def-expression) $a x^2 + b x + c$ and $(a x + b)\,x + c$ [denote](#def-denotes) the same [function](#def-function) of $x$ for any fixed $a$, $b$ and $c$, because they give the same value at every $x$.
+>
+> Precedence parses $a x^2 + b x + c$ as a sum of three terms: the power $x^2$ is applied first, then $a$ multiplies $x^2$ and $b$ multiplies $x$, and the three products are added. The parentheses in $(a x + b)\,x + c$ force a different tree: $a$ multiplies $x$, $b$ is added, the sum multiplies $x$, and $c$ is added.
+
+> **NOTE:**
+>
+> **Definition 6 (Racket expression, prefix notation)** A **Racket expression** ([Definition 4](#def-expression)) is one of:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or `+`;
-> - an **application** `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
+> - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
 >
 > Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: `(* (+ 2 3) 4)` adds first, and `(+ 2 (* 3 4))` multiplies first.
 
 > **NOTE:**
 >
-> *Remark 2* (How Racket evaluates an application). To **evaluate** an application `(f e1 ... en)` ([Definition 4](#def-racket-expression)), Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
+> *Remark 2* (How Racket evaluates an application). To **evaluate** an application `(f e1 ... en)` ([Definition 6](#def-racket-expression)), Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
 >
 > ``` text
 > (* (+ 1 2) (- 10 4))
@@ -124,14 +148,6 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Argument, input)** An **argument** (or **input**) of a [function](#def-function) $f : A \to B$ is an element $a \in A$ that $f$ is applied to.
-
-> **NOTE:**
->
-> **Definition 6 (Value, output)** The **value** (or **output**) of a [function](#def-function) $f : A \to B$ at an [argument](#def-argument) $a \in A$ is the element $f(a) \in B$ that $f$ assigns to $a$.
-
-> **NOTE:**
->
 > **Definition 7 (Defining a function in Racket)** The Racket definition
 >
 > ``` racket
@@ -139,11 +155,11 @@ Last modified: 2026-12-08 00:19:36 (PST)
 >   body)
 > ```
 >
-> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 5](#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 6](#def-value)) of `f` at those arguments.
+> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2](#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3](#def-value)) of `f` at those arguments.
 
 > **NOTE:**
 >
-> **Example 1 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 7](#def-racket-define) evaluates `(h 5)` in four steps:
+> **Example 5 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 7](#def-racket-define) evaluates `(h 5)` in four steps:
 >
 > ``` text
 > (h 5)
@@ -155,11 +171,135 @@ Last modified: 2026-12-08 00:19:36 (PST)
 >
 > The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 2](#rem-evaluation)).
 
+> **NOTE:**
+>
+> **Definition 8 (Algorithm)** An **algorithm** ([Wikipedia contributors 2026a](#ref-wikipedia_algorithm)) is a finite list of unambiguous steps that, applied to any valid input, halts and returns an output.
+
+> **NOTE:**
+>
+> **Definition 9 (Computes)** An [algorithm](#def-algorithm) **computes** a [function](#def-function) when, for each [input](#def-argument), it returns the function’s [value](#def-value) at that input.
+
+> **NOTE:**
+>
+> **Example 6 (Two algorithms for one function)** Take the [function](#def-function) that [Example 4](#exm-expression) writes two ways. Evaluating the tree of $a x^2 + b x + c$, with $x^2$ computed as $x \cdot x$, takes three multiplications and two additions. Evaluating the tree of Horner’s form $(a x + b)\,x + c$ takes two multiplications and two additions. We evaluate both forms at $a = 2$, $b = -3$, $c = 5$ and $x = 1.5$, in R and in Python, and give each intermediate quantity a name. (The code calls $c$ `c0`, because `c` is a built-in function in R.) The two [algorithms](#def-algorithm) [compute](#def-computes) the same function, so the two [values](#def-value) must agree.
+>
+> ## R
+>
+> ``` downlit
+> a <- 2
+> b <- -3
+> c0 <- 5
+> x <- 1.5
+> # Expanded form: 3 multiplications, 2 additions
+> square_term <- a * x * x
+> linear_term <- b * x
+> expanded <- square_term + linear_term + c0
+> # Horner's form: 2 multiplications, 2 additions
+> inner <- a * x + b
+> horner <- inner * x + c0
+> c(square_term, linear_term, expanded)
+> #> [1]  4.5 -4.5  5.0
+> c(inner, horner)
+> #> [1] 0 5
+> ```
+>
+> ## Python
+>
+> ``` python
+> a = 2
+> b = -3
+> c0 = 5
+> x = 1.5
+> # Expanded form: 3 multiplications, 2 additions
+> square_term = a * x * x
+> linear_term = b * x
+> expanded = square_term + linear_term + c0
+> # Horner's form: 2 multiplications, 2 additions
+> inner = a * x + b
+> horner = inner * x + c0
+> print(square_term, linear_term, expanded)
+> #> 4.5 -4.5 5.0
+> print(inner, horner)
+> #> 0.0 5.0
+> ```
+>
+> The expanded form adds 4.5, -4.5 and 5 to reach 5. Horner’s form multiplies 0 by 1.5 and adds 5 to reach 5. Different steps give the same [value](#def-value).
+
+> **NOTE:**
+>
+> *Remark 3* (Procedures that are not algorithms here). By the definition of an [algorithm](#def-algorithm), every algorithm [computes](#def-computes) some [function](#def-function). That holds because an algorithm has unambiguous steps and halts on every valid [input](#def-argument). A procedure that makes random choices can return different [values](#def-value) for the same input. A procedure that never halts returns no [value](#def-value) for some inputs. Neither computes a function, and neither is an algorithm in this sense, although some texts call them [algorithms](#def-algorithm).
+
+> **NOTE:**
+>
+> *Remark 4* (How functions, expressions and algorithms relate). The three ideas fit together this way:
+>
+> - A [function](#def-function) is the input-output relationship.
+> - An [expression](#def-expression) [denotes](#def-denotes) a function, and many expressions denote the same one.
+> - An [algorithm](#def-algorithm) [computes](#def-computes) a function, and many algorithms compute the same one.
+>
+> An expression is not an algorithm, because it does not say what to do, or in what order. Given values for its variables, evaluating its parse tree from the leaves up is one algorithm for the function it denotes, and a different expression for the same function gives a different tree and a different algorithm.
+
+> **NOTE:**
+>
+> *Remark 5* (Values with no known algorithm). Some functions have no known finite algorithm for their exact values, and [expressions](#def-expression) that [denote](#def-denotes) them, such as a limit, a supremum, an integral with no closed form, or an $\arg \min$ over a set with no formula for the minimizer, cannot be evaluated by following their tree. Such a value can still be well defined and approximated by an algorithm.
+
+> **NOTE:**
+>
+> **Example 7 (A minimizer with no known formula)** The minimizer $\arg \min_{x \in \mathbb{R}} \mathopen{}\left(x - \cos x\right)\mathclose{}^2$ is well defined, because $x - \cos x$ is strictly increasing and equals zero at one point, yet that point has no known closed-form expression, so no known finite list of arithmetic steps returns it exactly. An algorithm such as bisection approximates it as closely as we like.
+
+> **NOTE:**
+>
+> **Exercise 3 (Is an expression an algorithm?)** How do a [function](#def-function), an [expression](#def-expression) and an [algorithm](#def-algorithm) differ?
+
+> **NOTE:**
+>
+> *Solution 3*. A [function](#def-function) is the input-output relationship. An [expression](#def-expression) is a string of symbols that [denotes](#def-denotes) a function, and many [expressions](#def-expression) denote the same one. An [algorithm](#def-algorithm) is a [finite](https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence) list of steps that [computes](#def-computes) a function, and many [algorithms](#def-algorithm) compute the same one.
+
+> **NOTE:**
+>
+> **Exercise 4 (Is an expression an algorithm? (part 2))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Which of the three does $a x^2 + b x + c$ name: a [function](#def-function), an [expression](#def-expression) or an [algorithm](#def-algorithm)?
+
+> **NOTE:**
+>
+> *Solution 4*. It is an [expression](#def-expression): it names a [function](#def-function), and it is not an [algorithm](#def-algorithm).
+
+> **NOTE:**
+>
+> **Exercise 5 (Is an expression an algorithm? (part 3))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Does the [expression](#def-expression) $a x^2 + b x + c$ tell you which arithmetic steps to carry out?
+
+> **NOTE:**
+>
+> *Solution 5*. Not by itself. The [expression](#def-expression) says *what* to compute, not *how* to compute it. Once $a$, $b$, $c$ and $x$ are known, evaluating its [parse tree](https://morrison-lab.github.io/mcs/chapters/trees.html#def-parse-tree) from the leaves up is an [algorithm](#def-algorithm).
+
+> **NOTE:**
+>
+> **Exercise 6 (Is an expression an algorithm? (part 4))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> What do the rules of precedence (PEMDAS) contribute to the [expression](#def-expression) $a x^2 + b x + c$?
+
+> **NOTE:**
+>
+> *Solution 6*. Precedence resolves how the symbols group: $a x^2 + b x + c$ groups into three parts added together, with $x^2$ evaluated before the multiplication by $a$, and that grouping is a [tree](https://morrison-lab.github.io/mcs/chapters/trees.html#def-parse-tree). Precedence is a rule for reading the [expression](#def-expression), not a step in an [algorithm](#def-algorithm) that evaluates it.
+
+> **NOTE:**
+>
+> **Exercise 7 (Is an expression an algorithm? (part 5))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Write a second [expression](#def-expression) that [denotes](#def-denotes) the same [function](#def-function) as $a x^2 + b x + c$ and needs fewer multiplications.
+
+> **NOTE:**
+>
+> *Solution 7*. $(a x + b)\,x + c$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](#def-expression) denote the same [function](#def-function) and describe different [algorithms](#def-algorithm).
+
 # 3 Cases
 
 > **NOTE:**
 >
-> **Exercise 3 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
+> **Exercise 8 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
 >
 > ``` racket
 > (define (ticket-price age)
@@ -172,7 +312,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 3*. Racket tries the tests in order and returns the value beside the first true one:
+> *Solution 8*. Racket tries the tests in order and returns the value beside the first true one:
 >
 > - `(ticket-price 4)` returns 0, since $4 < 5$.
 > - `(ticket-price 5)` returns 8, since $5 < 5$ is false but $5 < 18$ is true.
@@ -194,11 +334,11 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (The ticket price by cases)** Continuing from [Exercise 3](#exr-ticket-price), write `ticket-price` as a mathematical [function](#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
+> **Exercise 9 (The ticket price by cases)** Continuing from [Exercise 8](#exr-ticket-price), write `ticket-price` as a mathematical [function](#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
 
 > **NOTE:**
 >
-> *Solution 4*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
+> *Solution 9*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
 >
 > $$p(a) =
 > \begin{cases}
@@ -207,15 +347,15 @@ Last modified: 2026-12-08 00:19:36 (PST)
 > 12 & \text{if } a \ge 18.
 > \end{cases}$$
 >
-> The [function](#def-function) $p$ gives the values that Racket returns in [Solution 3](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
+> The [function](#def-function) $p$ gives the values that Racket returns in [Solution 8](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
 
 > **NOTE:**
 >
-> **Definition 8 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them, and `and`, `or` and `not` combine them: `(and (< 1 2) (< 3 2))` returns `#f`.
+> **Definition 10 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them, and `and`, `or` and `not` combine them: `(and (< 1 2) (< 3 2))` returns `#f`.
 
 > **NOTE:**
 >
-> **Definition 9 (`if` and `cond`)** The expression `(if test a b)` evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
+> **Definition 11 (`if` and `cond`)** The expression `(if test a b)` evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 >
 > The expression
 >
@@ -228,15 +368,15 @@ Last modified: 2026-12-08 00:19:36 (PST)
 >
 > evaluates the tests in order and returns the value of the expression beside the first true one, or the value of `an` if none is true. Like a function defined by cases in mathematics, each case of a `cond` applies only when every case before it fails.
 >
-> `if` and `cond` look like applications ([Definition 4](#def-racket-expression)), but they are not: an application evaluates all of its operands ([Remark 2](#rem-evaluation)), while `if` and `cond` evaluate only the tests they need and the one branch they return. `and`, `or` and `define` are not applications either.
+> `if` and `cond` look like applications ([Definition 6](#def-racket-expression)), but they are not: an application evaluates all of its operands ([Remark 2](#rem-evaluation)), while `if` and `cond` evaluate only the tests they need and the one branch they return. `and`, `or` and `define` are not applications either.
 
 > **NOTE:**
 >
-> **Example 2 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 8 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
-> \end{cases}$$ has two cases, so one `if` ([Definition 9](#def-if-cond)) is enough:
+> \end{cases}$$ has two cases, so one `if` ([Definition 11](#def-if-cond)) is enough:
 >
 > ``` racket
 > (define (absolute x)
@@ -260,7 +400,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Same call, different answer)** This Python code hands out ID numbers:
+> **Exercise 10 (Same call, different answer)** This Python code hands out ID numbers:
 >
 > ``` python
 > count = 0
@@ -275,44 +415,44 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. The first call changes `count` from 0 to 1 and returns 1. The second call changes `count` from 1 to 2 and returns 2.
+> *Solution 10*. The first call changes `count` from 0 to 1 and returns 1. The second call changes `count` from 1 to 2 and returns 2.
 
 > **NOTE:**
 >
-> **Exercise 6 (Is the ID counter a function?)** Continuing from [Exercise 5](#exr-next-id), is there a mathematical [function](#def-function) $f$ with no arguments whose value is what `next_id()` returns every time it is called?
+> **Exercise 11 (Is the ID counter a function?)** Continuing from [Exercise 10](#exr-next-id), is there a mathematical [function](#def-function) $f$ with no arguments whose value is what `next_id()` returns every time it is called?
 
 > **NOTE:**
 >
-> *Solution 6*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 5](#sol-next-id). What it returns depends on the variable `count`, which is not an argument and which each call changes.
+> *Solution 11*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 10](#sol-next-id). What it returns depends on the variable `count`, which is not an argument and which each call changes.
 
 > **NOTE:**
 >
-> **Definition 10 (Side effect)** A **side effect** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 5](#exr-next-id) has a side effect: it changes `count`.
+> **Definition 12 (Side effect)** A **side effect** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 10](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >
-> **Definition 11 (Pure function)** A function in a program is **pure** ([Wikipedia contributors 2026e](#ref-wikipedia_pure_function)) if
+> **Definition 13 (Pure function)** A function in a program is **pure** ([Wikipedia contributors 2026h](#ref-wikipedia_pure_function)) if
 >
 > - it returns the same value whenever it is called with the same arguments, and
-> - it has no side effects ([Definition 10](#def-side-effect)).
+> - it has no side effects ([Definition 12](#def-side-effect)).
 >
 > A pure function computes a mathematical function ([Definition 1](#def-function)) of its arguments.
 
 > **NOTE:**
 >
-> **Definition 12 (Functional programming)** **Functional programming** ([Wikipedia contributors 2026c](#ref-wikipedia_functional_programming)) is a style of programming in which a program is built by defining and applying pure functions ([Definition 11](#def-pure-function)), rather than by running statements that change variables.
+> **Definition 14 (Functional programming)** **Functional programming** ([Wikipedia contributors 2026e](#ref-wikipedia_functional_programming)) is a style of programming in which a program is built by defining and applying pure functions ([Definition 13](#def-pure-function)), rather than by running statements that change variables.
 
 > **NOTE:**
 >
-> *Remark 3* (Why this course uses functional programming). In a program built from pure functions ([Definition 11](#def-pure-function)), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution ([Example 1](#exm-racket-substitution)) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
+> *Remark 6* (Why this course uses functional programming). In a program built from pure functions ([Definition 13](#def-pure-function)), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution ([Example 5](#exm-racket-substitution)) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
 >
-> `next_id` in [Exercise 5](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with `set!`, but this course does not use it.
+> `next_id` in [Exercise 10](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with `set!`, but this course does not use it.
 
 # 5 Functions as values
 
 > **NOTE:**
 >
-> **Exercise 7 (A function as an argument)** The function `twice` takes a function `f` and a value `x`:
+> **Exercise 12 (A function as an argument)** The function `twice` takes a function `f` and a value `x`:
 >
 > ``` racket
 > (define (twice f x)
@@ -326,7 +466,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. As [Definition 7](#def-racket-define) says, replacing `f` and `x` in the body `(f (f x))` turns `(twice add-three 10)` into `(add-three (add-three 10))`, which is `(add-three 13)`, which returns 16.
+> *Solution 12*. As [Definition 7](#def-racket-define) says, replacing `f` and `x` in the body `(f (f x))` turns `(twice add-three 10)` into `(add-three (add-three 10))`, which is `(add-three 13)`, which returns 16.
 >
 > Racket returns the same value:
 >
@@ -337,11 +477,11 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Applying a function twice)** Continuing from [Exercise 7](#exr-twice), guess what `(twice h 4)` returns, with `h` from [Exercise 2](#exr-formula-from-code).
+> **Exercise 13 (Applying a function twice)** Continuing from [Exercise 12](#exr-twice), guess what `(twice h 4)` returns, with `h` from [Exercise 2](#exr-formula-from-code).
 
 > **NOTE:**
 >
-> *Solution 8*. Replacing `f` with `h` and `x` with 4 in the body `(f (f x))` gives `(h (h 4))`. The [function](#def-function) `h` from [Exercise 2](#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
+> *Solution 13*. Replacing `f` with `h` and `x` with 4 in the body `(f (f x))` gives `(h (h 4))`. The [function](#def-function) `h` from [Exercise 2](#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
 >
 > Racket returns the same value:
 >
@@ -352,11 +492,11 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (A call to `twice` as an argument)** Continuing from [Exercise 7](#exr-twice), guess what `(twice add-three (twice add-three 0))` returns.
+> **Exercise 14 (A call to `twice` as an argument)** Continuing from [Exercise 12](#exr-twice), guess what `(twice add-three (twice add-three 0))` returns.
 
 > **NOTE:**
 >
-> *Solution 9*. In `(twice add-three (twice add-three 0))`, the inner call `(twice add-three 0)` returns 6, so the whole [expression](#def-racket-expression) is `(twice add-three 6)`, which returns 12.
+> *Solution 14*. In `(twice add-three (twice add-three 0))`, the inner call `(twice add-three 0)` returns 6, so the whole [expression](#def-racket-expression) is `(twice add-three 6)`, which returns 12.
 >
 > Racket returns the same value:
 >
@@ -367,23 +507,89 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Higher-order function)** A **higher-order function** ([Wikipedia contributors 2026d](#ref-wikipedia_higher_order_function)) is a function that takes a function as an argument, or returns a function as its value. `twice` in [Exercise 7](#exr-twice) is a higher-order function.
+> **Definition 15 (Higher-order function)** A **higher-order function** ([Wikipedia contributors 2026f](#ref-wikipedia_higher_order_function)) is a function that takes a function as an argument, or returns a function as its value. `twice` in [Exercise 12](#exr-twice) is a higher-order function.
 
 > **NOTE:**
 >
-> **Example 3 (`map` and `filter`)** Racket’s `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
+> **Definition 16 (Operator)** An **operator** ([Wikipedia contributors 2026g](#ref-wikipedia_operator_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) and [values](#def-value) are both functions or both vectors.
+
+> **NOTE:**
+>
+> **Example 9 (The derivative as an operator)** Let $D$ send each differentiable function $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an operator, because its arguments and its values are functions. For example, $D$ sends $f(x) = x^2$ to the function $(D f)(x) = 2x$.
+
+> **NOTE:**
+>
+> *Remark 7* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-operator).
+
+> **NOTE:**
+>
+> **Definition 17 (Functional)** A **functional** ([Wikipedia contributors 2026d](#ref-wikipedia_functional_mathematics)) is a [function](#def-function) whose [arguments](#def-argument) are functions or vectors and whose [values](#def-value) are real numbers.
+
+> **NOTE:**
+>
+> **Example 10 (Evaluation, integration and expectation as functionals)**  
+>
+> - Evaluation at $0$ sends each function $f : \mathbb{R}\to \mathbb{R}$ to the number $f(0)$.
+> - The definite integral sends each continuous function $f : [0, 1] \to \mathbb{R}$ to the number $\int_0^1 f(x)\,dx$. For $f(x) = x^2$, the value is $\frac{1}{3}$.
+> - The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sends each random variable, which is a function, to a real number, its population mean.
+> - Summing the entries sends each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ to the number $\sum_{i=1}^n x_i$.
+>
+> Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in [Example 9](#exm-operator) is not a functional, because its values are functions, not numbers.
+
+> **NOTE:**
+>
+> **Definition 18 (Elementwise application of a function to a vector)** Let $f : A \to B$ be a function ([definition](#def-function)), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2, \ldots, x_n\right)\mathclose{}}^{\top}$ be a vector whose entries all lie in $A$. The **elementwise application** of $f$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, written $f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, is the vector of the values of $f$ at the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $$f^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(f(x_1), f(x_2), \ldots, f(x_n)\right)\mathclose{}}^{\top}.$$
+>
+> It is a function $f^{\odot} : A^n \to B^n$, where $A^n$ is the $n$-fold Cartesian product of $A$ with itself ([definition](https://morrison-lab.github.io/mcs/chapters/sets.html#def-cartesian-product)).
+
+> **NOTE:**
+>
+> **Example 11 (The exponential and logistic functions applied to a vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(-1, 0, 2\right)\mathclose{}}^{\top}$. With $\operatorname{exp}(t) = e^t$ and the logistic function $\operatorname{expit}(t) = \frac{1}{1 + e^{-t}}$,
+>
+> $$\begin{aligned}
+> \operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(e^{-1}, e^{0}, e^{2}\right)\mathclose{}}^{\top}, \\
+> \operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\mathopen{}\left(\operatorname{expit}(-1), \operatorname{expit}(0), \operatorname{expit}(2)\right)\mathclose{}}^{\top}.
+> \end{aligned}$$
+>
+> The code evaluates both, using R’s [`exp()`](https://rdrr.io/r/base/Log.html) and [`plogis()`](https://rdrr.io/r/stats/Logistic.html), which apply to a vector entry by entry.
+>
+> ``` downlit
+> x <- c(-1, 0, 2)
+> exp_x <- exp(x)
+> expit_x <- plogis(x)
+> exp_x
+> #> [1] 0.3678794 1.0000000 7.3890561
+> expit_x
+> #> [1] 0.2689414 0.5000000 0.8807971
+> ```
+>
+> So $\operatorname{exp}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.3679, 1, 7.3891) and $\operatorname{expit}^{\odot}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \approx$ (0.2689, 0.5, 0.8808). Each entry of the output depends only on the entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the same position.
+
+> **NOTE:**
+>
+> *Remark 8* (Notation and software for elementwise application).
+>
+> - The superscript $\odot$ keeps $f^{\odot}$ apart from $f$ itself. Where a function $f$ takes a whole vector as its argument, as in the multivariable calculus of [vector calculus](https://morrison-lab.github.io/mds/vector-calculus.html), $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ means $f$ evaluated at the vector, which is generally not the vector of its values at the entries.
+> - If $f$ has parameters, as in $f_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, the same parameters are used at every entry.
+> - Software usually applies a scalar function to a vector this way, without a special symbol: R and NumPy evaluate `exp(x)` entry by entry. The matrix exponential of a square matrix is a different function from $\operatorname{exp}^{\odot}$.
+
+> **NOTE:**
+>
+> **Example 12 (`map` and `filter`)** Racket’s `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
 >
 > ``` racket
 > (list 5 7 9)
 > ; '(5 7 9)
 > ```
 >
-> Two built-in higher-order functions ([Definition 13](#def-higher-order)) work on lists:
+> Two built-in higher-order functions ([Definition 15](#def-higher-order)) work on lists:
 >
 > - `(map f L)` applies `f` to each element of the list `L`, and returns the list of results.
 > - `(filter p L)` returns the list of the elements `x` of `L` for which `(p x)` is true.
 >
-> Applied to `add-three` from [Exercise 7](#exr-twice) and to Racket’s test `even?`, they return:
+> Applied to `add-three` from [Exercise 12](#exr-twice) and to Racket’s test `even?`, they return:
 >
 > ``` racket
 > (map add-three (list 5 7 9))
@@ -396,7 +602,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 10 (Applying a function to a list)** `(apply f L)` applies the function `f` to the elements of the list `L` as its arguments, so `(apply + (list 2 7 6))` is the same as `(+ 2 7 6)`:
+> **Exercise 15 (Applying a function to a list)** `(apply f L)` applies the function `f` to the elements of the list `L` as its arguments, so `(apply + (list 2 7 6))` is the same as `(+ 2 7 6)`:
 >
 > ``` racket
 > (apply + (list 2 7 6))
@@ -411,7 +617,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 10*.
+> *Solution 15*.
 >
 > 1.  `(apply max (list 3 9 2))` is `(max 3 9 2)`, which returns 9.
 >
@@ -439,7 +645,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Exercise 11 (A function with no name)** The function `pair-with` takes a list `L` and a value `y`:
+> **Exercise 16 (A function with no name)** The function `pair-with` takes a list `L` and a value `y`:
 >
 > ``` racket
 > (define (pair-with L y)
@@ -454,10 +660,10 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> *Solution 11*. `(lambda (x) (* x x))` is the function that squares its argument, written in place without a name.
+> *Solution 16*. `(lambda (x) (* x x))` is the function that squares its argument, written in place without a name.
 >
 > 1.  Applying it to 7 returns 49.
-> 2.  `map` ([Example 3](#exm-map-filter)) applies the doubling function to each element, and returns `'(2 4 6)`.
+> 2.  `map` ([Example 12](#exm-map-filter)) applies the doubling function to each element, and returns `'(2 4 6)`.
 > 3.  In the body of `pair-with`, `y` is `"a"`, so `map` applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
 >
 > Racket returns the same values:
@@ -473,39 +679,39 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (`lambda`)** The Racket expression
+> **Definition 19 (`lambda`)** The Racket expression
 >
 > ``` racket
 > (lambda (x1 ... xn)
 >   body)
 > ```
 >
-> is a **`lambda` expression**. Its value is the function with parameters `x1`, …, `xn` whose value at its arguments is the value of `body`, found as in [Definition 7](#def-racket-define). The function has no name. The body may use any name defined where the `lambda` expression appears, as the body of the `lambda` in `pair-with` ([Exercise 11](#exr-pair-with)) uses `y`.
+> is a **`lambda` expression**. Its value is the function with parameters `x1`, …, `xn` whose value at its arguments is the value of `body`, found as in [Definition 7](#def-racket-define). The function has no name. The body may use any name defined where the `lambda` expression appears, as the body of the `lambda` in `pair-with` ([Exercise 16](#exr-pair-with)) uses `y`.
 >
 > The definition `(define (f x) body)` is shorthand for `(define f (lambda (x) body))`: it gives the name `f` to the function the `lambda` expression makes.
 >
-> *Video:* Jerry Cain uses `lambda` with `map` in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+> Jerry Cain uses `lambda` with `map` in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
 
 > **NOTE:**
 >
-> *Remark 4* (Where the name comes from). The word `lambda` comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops ([Crichton 2019](#ref-crichton2019cs242)). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example 1](#exm-racket-substitution)). The function in [Exercise 11](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
+> *Remark 9* (Where the name comes from). The word `lambda` comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops ([Crichton 2019](#ref-crichton2019cs242)). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example 5](#exm-racket-substitution)). The function in [Exercise 16](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
 >
 > *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further ([Crichton 2019](#ref-crichton2019cs242)).
 
 > **NOTE:**
 >
-> **Example 4 (A function that returns a function)** The function `adder` takes a number `d` and returns a function:
+> **Example 13 (A function that returns a function)** The function `adder` takes a number `d` and returns a function:
 >
 > ``` racket
 > (define (adder d)
 >   (lambda (x) (+ x d)))
 > ```
 >
-> `(adder 3)` returns the function $x \mapsto x + 3$, which still knows that `d` is 3 after `adder` has returned. So `adder` is a higher-order function ([Definition 13](#def-higher-order)), and its value can be used anywhere a function can:
+> `(adder 3)` returns the function $x \mapsto x + 3$, which still knows that `d` is 3 after `adder` has returned. So `adder` is a higher-order function ([Definition 15](#def-higher-order)), and its value can be used anywhere a function can:
 >
 > - applied to an argument;
-> - passed to `twice` from [Exercise 7](#exr-twice);
-> - passed to `map` from [Example 3](#exm-map-filter).
+> - passed to `twice` from [Exercise 12](#exr-twice);
+> - passed to `map` from [Example 12](#exm-map-filter).
 >
 > ``` racket
 > ((adder 3) 4)
@@ -518,7 +724,7 @@ Last modified: 2026-12-08 00:19:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (`let`)** The Racket expression
+> **Definition 20 (`let`)** The Racket expression
 >
 > ``` racket
 > (let ([name1 e1]
@@ -529,13 +735,13 @@ Last modified: 2026-12-08 00:19:36 (PST)
 >
 > evaluates `e1`, …, `en`, gives each value its name, and returns the value of `body`, which can use those names. The names last only inside `body`.
 >
-> A `let` expression is shorthand for applying a `lambda` expression ([Definition 14](#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So `(let ([s (+ 1 2)]) (* s s))` and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
+> A `let` expression is shorthand for applying a `lambda` expression ([Definition 19](#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So `(let ([s (+ 1 2)]) (* s s))` and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
 >
-> *Video:* Cain uses `let` to save a result that would otherwise be computed twice, and shows how `let` becomes a `lambda`, in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+> Cain uses `let` to save a result that would otherwise be computed twice, and shows how `let` becomes a `lambda`, in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
 
 > **NOTE:**
 >
-> **Example 5 (Naming a value used twice)** The solutions of $a x^2 + b x + c = 0$ with $a \ne 0$ and $b^2 - 4ac \ge 0$ are $$x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.$$ Both solutions use $s$, so a `let` names it and computes it once:
+> **Example 14 (Naming a value used twice)** The solutions of $a x^2 + b x + c = 0$ with $a \ne 0$ and $b^2 - 4ac \ge 0$ are $$x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.$$ Both solutions use $s$, so a `let` names it and computes it once:
 >
 > ``` racket
 > (define (roots a b c)
@@ -551,22 +757,22 @@ Last modified: 2026-12-08 00:19:36 (PST)
 > ; '(2 1)
 > ```
 >
-> `let` does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a pure function ([Definition 11](#def-pure-function)).
+> `let` does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a pure function ([Definition 13](#def-pure-function)).
 
 > **NOTE:**
 >
-> *Remark 5* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch ([Cain 2008](#ref-cain2008cs107videos)). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
+> *Remark 10* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch ([Cain 2008](#ref-cain2008cs107videos)). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
 >
 > - Scheme’s `car` and `cdr` return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names `first` and `rest`.
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
 > - Racket writes the cases of a `cond` in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.
 >
-> *Video:* Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) ([Cain 2008](#ref-cain2008cs107videos)).
+> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) ([Cain 2008](#ref-cain2008cs107videos)).
 
 > **NOTE:**
 >
-> *Remark 6* (Further reading).
+> *Remark 11* (Further reading).
 >
 > - Jerry Cain’s CS 107 handouts on Scheme, on the [course page](https://see.stanford.edu/Course/CS107), work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 ([Cain 2008](#ref-cain2008cs107videos)) cover the same ground.
 > - Will Crichton’s CS 242 notes on [functional basics](https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics) and [algebraic data types](https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types) build functional programs on types, in the language OCaml ([Crichton 2019](#ref-crichton2019cs242)).
@@ -583,20 +789,25 @@ Last modified: 2026-12-08 00:19:36 (PST)
 # Definitions on this page
 
 - [Definition 1 (Function, map, mapping, transformation)](#def-function)
-- [Definition 2 (Expression)](#def-expression)
-- [Definition 3 (Denotes)](#def-denotes)
-- [Definition 4 (Racket expression, prefix notation)](#def-racket-expression)
-- [Definition 5 (Argument, input)](#def-argument)
-- [Definition 6 (Value, output)](#def-value)
+- [Definition 2 (Argument, input)](#def-argument)
+- [Definition 3 (Value, output)](#def-value)
+- [Definition 4 (Expression)](#def-expression)
+- [Definition 5 (Denotes)](#def-denotes)
+- [Definition 6 (Racket expression, prefix notation)](#def-racket-expression)
 - [Definition 7 (Defining a function in Racket)](#def-racket-define)
-- [Definition 8 (True and false in Racket)](#def-booleans)
-- [Definition 9 (`if` and `cond`)](#def-if-cond)
-- [Definition 10 (Side effect)](#def-side-effect)
-- [Definition 11 (Pure function)](#def-pure-function)
-- [Definition 12 (Functional programming)](#def-functional-programming)
-- [Definition 13 (Higher-order function)](#def-higher-order)
-- [Definition 14 (`lambda`)](#def-lambda)
-- [Definition 15 (`let`)](#def-let)
+- [Definition 8 (Algorithm)](#def-algorithm)
+- [Definition 9 (Computes)](#def-computes)
+- [Definition 10 (True and false in Racket)](#def-booleans)
+- [Definition 11 (`if` and `cond`)](#def-if-cond)
+- [Definition 12 (Side effect)](#def-side-effect)
+- [Definition 13 (Pure function)](#def-pure-function)
+- [Definition 14 (Functional programming)](#def-functional-programming)
+- [Definition 15 (Higher-order function)](#def-higher-order)
+- [Definition 16 (Operator)](#def-operator)
+- [Definition 17 (Functional)](#def-functional)
+- [Definition 18 (Elementwise application of a function to a vector)](#def-elementwise-function)
+- [Definition 19 (`lambda`)](#def-lambda)
+- [Definition 20 (`let`)](#def-let)
 
 # References
 
@@ -606,14 +817,20 @@ Cain, Jerry. 2008. *Programming Paradigms (Stanford CS107), Lectures 19–23*. S
 
 Crichton, Will. 2019. *CS 242: Programming Languages, Fall 2019*. Stanford University. <https://stanford-cs242.github.io/f19/>.
 
-Wikipedia contributors. 2026a. *Expression (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Expression_(mathematics)>.
+Wikipedia contributors. 2026a. *Algorithm — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Algorithm>.
 
-Wikipedia contributors. 2026b. *Function (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Function_(mathematics)>.
+Wikipedia contributors. 2026b. *Expression (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Expression_(mathematics)>.
 
-Wikipedia contributors. 2026c. *Functional Programming — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Functional_programming>.
+Wikipedia contributors. 2026c. *Function (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Function_(mathematics)>.
 
-Wikipedia contributors. 2026d. *Higher-Order Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Higher-order_function>.
+Wikipedia contributors. 2026d. *Functional (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Functional_(mathematics)>.
 
-Wikipedia contributors. 2026e. *Pure Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Pure_function>.
+Wikipedia contributors. 2026e. *Functional Programming — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Functional_programming>.
+
+Wikipedia contributors. 2026f. *Higher-Order Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Higher-order_function>.
+
+Wikipedia contributors. 2026g. *Operator (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Operator_(mathematics)>.
+
+Wikipedia contributors. 2026h. *Pure Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Pure_function>.
 
 Back to top
