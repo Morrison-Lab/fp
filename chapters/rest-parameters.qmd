@@ -1,0 +1,23 @@
+---
+title: "Functions with any number of arguments"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "The "Gobble Up Everything Else" Parameter: "..."" of chapter 2, "Functions in R", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A function can take any number of arguments and collect the extra ones.
+Racket collects them in a list with a rest argument, written `(define (f x . rest) ...)`;
+R passes them on with `...`.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,22 @@
+---
+title: "Currying"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Currying" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Currying turns a function of two arguments into a function of the first argument that returns a function of the second;
+`adder` (@exm-adder) is a curried addition.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

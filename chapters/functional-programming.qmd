@@ -1,6 +1,6 @@
 ---
-title: "Functional Programming"
-subtitle: "Expressions, functions and cases in Racket"
+title: "Introduction"
+subtitle: "Functional programming in Racket and R"
 format:
   html: default
   revealjs:
@@ -13,322 +13,38 @@ format:
 
 {{< include ../latex-macros/macros.qmd >}}
 
-{{< include _subfiles/_racket-setup.qmd >}}
-
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
 Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming;
-this chapter, its examples and its exercises are new.
+these notes, their examples and their exercises are new.
+The modules and their pages follow the chapters and sections of @mailund2023functional,
+which teaches functional programming in R;
+these notes teach it in Racket first, and add R beside it.
 :::
 
-# Expressions {#sec-racket-expressions}
+# How these notes are organized
+
+Each module of these notes is one chapter of @mailund2023functional,
+and each page of a module is one section of that chapter.
+A page marked "Planned page" has no notes yet.
+
+1. Introduction (this page)
+2. Functions: [writing functions](writing-functions.qmd), [named and default parameters](named-default-parameters.qmd), [any number of arguments](rest-parameters.qmd), [lazy evaluation](lazy-evaluation.qmd), [functions without names](anonymous-functions.qmd), [vectorized functions](vectorized-functions.qmd), [infix operators](infix-operators.qmd), [replacement functions](replacement-functions.qmd)
+3. Pure functional programming: [writing pure functions](pure-functions.qmd), [recursion as loops](recursion-as-loops.qmd), [the structure of a recursive function](recursive-functions.qmd), [tail recursion](tail-recursion.qmd), [runtime of recursion](recursion-runtime.qmd)
+4. Scope and closures: [environments and functions](environments.qmd), [environment chains](environment-chains.qmd), [scope, lazy evaluation and defaults](scope-lazy-defaults.qmd), [nested functions](nested-functions.qmd), [closures](closures.qmd), [reaching outside the innermost scope](outer-scope.qmd), [lexical and dynamic scope](lexical-dynamic-scope.qmd)
+5. Higher-order functions: [functions as values](higher-order-functions.qmd), [currying](currying.qmd), [binding parameters](parameter-binding.qmd), [continuation-passing style](continuation-passing-style.qmd), [thunks and trampolines](thunks-trampolines.qmd)
+6. Filter, map and reduce: [lists](lists.qmd), [filtering](filtering.qmd), [mapping](mapping.qmd), [reducing](reducing.qmd), [all three together](filter-map-reduce.qmd), [the apply family](apply-family.qmd), [purrr](purrr.qmd)
+7. Point-free programming: [function composition](function-composition.qmd), [pipelines](pipelines.qmd)
+8. [Conclusions](conclusions.qmd)
+
+# Racket
 
 {{< include _subfiles/functional-programming/_running-racket_rem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_evaluate-nested_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_evaluate-nested_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_function_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_function_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_denotes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_racket-expression_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_evaluation_rem.qmd >}}
-
-# Functions {#sec-racket-functions}
-
-{{< include _subfiles/functional-programming/_formula-from-code_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_formula-from-code_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_racket-define_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_substitution_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_computes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm-scope_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_function-expression-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part2_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part2_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part3_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part3_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part4_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part4_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part5_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part5_sol.qmd >}}
-
-# Cases {#sec-racket-cases}
-
-{{< include _subfiles/functional-programming/_ticket-price_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_ticket-price_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_ticket-price-cases_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_ticket-price-cases_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_booleans_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_if-cond_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_absolute-value_exm.qmd >}}
-
-# Pure functions {#sec-pure-functions}
-
-{{< include _subfiles/functional-programming/_next-id_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_next-id_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_next-id-function_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_next-id-function_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_side-effect_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_pure-function_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_functional-programming_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_replace-by-value_rem.qmd >}}
-
-# Functions as values {#sec-functions-as-values}
-
-{{< include _subfiles/functional-programming/_twice_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_twice_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_twice-h_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_twice-h_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_twice-nested_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_twice-nested_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_higher-order_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_elementwise-function_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_elementwise-function_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_elementwise-function-notation_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_map-filter_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_spread_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_spread_sol.qmd >}}
-
-# Anonymous functions and local names {#sec-lambda-let}
-
-{{< include _subfiles/functional-programming/_pair-with_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_pair-with_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_lambda_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_lambda-calculus_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_adder_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_let_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_quadratic-roots_exm.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/functional-programming/_scheme-racket_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_further-reading_rem.qmd >}}
 
 # References {.unnumbered}
 

@@ -29,8 +29,17 @@ Authoritative style guides:
   excluded from the render (`!mcs/`)
 - `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for the definitions that mcs's included subfiles cite but mcs does not hold;
   excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
-- `chapters/<topic>.qmd` --- one chapter per topic, a spine of headings, slide breaks and includes;
-  its units live in `chapters/_subfiles/<topic>/`, one div per file named `_<stem>_<type>.qmd`
+- `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
+  grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
+  The pages stay flat in `chapters/`, because `cross-page-refs.lua` indexes only the site root and `chapters/`,
+  and the racket engine's paths are relative to `chapters/`.
+  A page is a spine of headings, slide breaks and includes;
+  its units live in `chapters/_subfiles/functional-programming/`, one div per file named `_<stem>_<type>.qmd`.
+  A page with no notes yet is a "Planned page" stub that renders to HTML only.
+  The racket engine replays only the current page's earlier chunks,
+  so a page that uses a name an earlier page defined repeats that definition in a hidden (`#| include: false`) chunk.
+  `chapters/functional-programming.qmd`, the old single-chapter address, is now the Introduction page;
+  `anchor-landing.html` forwards a link to one of its old ids to the page that holds that id now
 - `cross-page-refs.lua` --- turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
   The same file serves mcs, fp and dsc; change it in all three

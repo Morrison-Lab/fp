@@ -1,0 +1,36 @@
+---
+title: "Vectorized functions"
+format:
+  html: default
+  revealjs:
+    output-file: vectorized-functions-slides.html
+  pdf:
+    output-file: vectorized-functions-handout.pdf
+  docx:
+    output-file: vectorized-functions.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section "Vectorized Functions" of chapter 2, "Functions in R", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+:::
+
+{{< include ../mcs/_subfiles/functions/_elementwise-function_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../mcs/_subfiles/functions/_elementwise-function_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ../mcs/_subfiles/functions/_elementwise-function-notation_rem.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

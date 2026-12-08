@@ -1,0 +1,21 @@
+---
+title: "Runtime of recursion"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Runtime Considerations" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+This page will compare the time and memory a recursive function and a loop use for the same task.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

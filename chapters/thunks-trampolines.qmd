@@ -1,0 +1,22 @@
+---
+title: "Thunks and trampolines"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Thunks and Trampolines" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A thunk is a function of no arguments that delays a computation.
+A trampoline calls thunks in a loop, so a deep recursion in a language without tail calls, such as R, does not exhaust the stack.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

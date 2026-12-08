@@ -1,0 +1,23 @@
+---
+title: "Recursion as loops"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Recursion As Loops" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A pure function cannot update a loop counter, so it repeats work by calling itself instead.
+
+The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

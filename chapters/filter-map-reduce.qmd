@@ -1,0 +1,21 @@
+---
+title: "Filter, map and reduce together"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Bringing the Functions Together" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Many computations on a list are a filter, then a map, then a reduction.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

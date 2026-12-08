@@ -1,0 +1,23 @@
+---
+title: "The structure of a recursive function"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "The Structure of a Recursive Function" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
+
+The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

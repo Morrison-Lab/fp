@@ -1,0 +1,21 @@
+---
+title: "Continuation-passing style"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Continuation-Passing Style" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+In continuation-passing style a function does not return its result but passes it to another function, its continuation, given as an extra argument.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

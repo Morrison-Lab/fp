@@ -1,0 +1,21 @@
+---
+title: "Pipelines"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Pipelines" of chapter 7, "Point-Free Programming", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A pipeline passes a value through a sequence of functions, written in the order they apply: R's `|>` and Racket's `~>` from the threading package.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

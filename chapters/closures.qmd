@@ -1,0 +1,44 @@
+---
+title: "Closures"
+format:
+  html: default
+  revealjs:
+    output-file: closures-slides.html
+  pdf:
+    output-file: closures-handout.pdf
+  docx:
+    output-file: closures.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section "Closures" of chapter 4, "Scope and Closures", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+:::
+
+<!-- The racket engine replays only this page's earlier chunks,
+so this hidden chunk repeats the definitions that the examples below
+take from earlier pages. -->
+
+```{racket}
+#| label: closures-setup
+#| include: false
+(define (twice f x)
+  (f (f x)))
+
+(define (add-three x)
+  (+ x 3))
+```
+
+{{< include _subfiles/functional-programming/_adder_exm.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
