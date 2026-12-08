@@ -1,0 +1,58 @@
+---
+title: "Writing pure functions"
+format:
+  html: default
+  revealjs:
+    output-file: pure-functions-slides.html
+  pdf:
+    output-file: pure-functions-handout.pdf
+  docx:
+    output-file: pure-functions.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section "Writing Pure Functions" of chapter 3, "Pure Functional Programming", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+:::
+
+# Pure functions {#sec-pure-functions}
+
+{{< include _subfiles/functional-programming/_next-id_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_next-id_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_next-id-function_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_next-id-function_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_side-effect_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_pure-function_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_replace-by-value_rem.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

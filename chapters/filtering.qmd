@@ -1,0 +1,21 @@
+---
+title: "Filtering sequences"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Filtering Sequences" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+`filter` keeps the elements of a list that pass a test; @exm-map-filter introduces it beside `map`.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

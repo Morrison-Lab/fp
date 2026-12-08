@@ -1,0 +1,44 @@
+---
+title: "Mapping over sequences"
+format:
+  html: default
+  revealjs:
+    output-file: mapping-slides.html
+  pdf:
+    output-file: mapping-handout.pdf
+  docx:
+    output-file: mapping.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section "Mapping over Sequences" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+:::
+
+<!-- The racket engine replays only this page's earlier chunks,
+so this hidden chunk repeats the definitions that the examples below
+take from earlier pages. -->
+
+```{racket}
+#| label: mapping-setup
+#| include: false
+(define (twice f x)
+  (f (f x)))
+
+(define (add-three x)
+  (+ x 3))
+```
+
+{{< include _subfiles/functional-programming/_map-filter_exm.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

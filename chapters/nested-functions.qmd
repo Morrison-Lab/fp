@@ -1,0 +1,21 @@
+---
+title: "Nested functions and scope"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Nested Functions and Scopes" of chapter 4, "Scope and Closures", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A function defined inside another function can use the outer function's parameters and local names.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

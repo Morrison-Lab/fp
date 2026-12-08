@@ -22,6 +22,9 @@ by [Douglas Ezra Morrison](https://d-morrison.github.io/).
 These notes teach functional programming:
 expressions and their evaluation, pure functions and side effects, `lambda`, `let`, and higher-order functions.
 The examples are in [Racket](https://racket-lang.org/), the language of the course labs.
+The notes are organized in modules that follow the chapters of @mailund2023functional,
+one page per section;
+the [Introduction](chapters/functional-programming.qmd) lists them.
 
 The course's other notes, on logic, proofs, sets, induction and recursion, are on the
 [Math for Computer Science](https://morrison-lab.github.io/mcs/) site,

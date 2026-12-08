@@ -1,0 +1,22 @@
+---
+title: "Environment chains and function calls"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Environment Chains, Scope, and Function Calls" of chapter 4, "Scope and Closures", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Each call of a function gets a new environment, linked to the environment where the function was defined;
+a name is looked up along that chain.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

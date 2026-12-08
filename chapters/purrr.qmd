@@ -1,0 +1,21 @@
+---
+title: "Functional programming in purrr"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Functional Programming in purrr" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+The R package purrr has filter-like, map-like and reduce-like functions with consistent names and argument orders.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

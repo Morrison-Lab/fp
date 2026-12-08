@@ -1,0 +1,22 @@
+---
+title: "Named and default parameters"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Named Parameters and Default Parameters" of chapter 2, "Functions in R", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A function can let its caller name an argument, or leave it out and get a default value.
+Racket does this with keyword and optional arguments in `define`, and R with `name = value` in `function`.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

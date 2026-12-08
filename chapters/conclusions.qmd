@@ -1,0 +1,30 @@
+---
+title: "Conclusions"
+format:
+  html: default
+  revealjs:
+    output-file: conclusions-slides.html
+  pdf:
+    output-file: conclusions-handout.pdf
+  docx:
+    output-file: conclusions.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows chapter 8, "Conclusions", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+:::
+
+# Further reading
+
+{{< include _subfiles/functional-programming/_further-reading_rem.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

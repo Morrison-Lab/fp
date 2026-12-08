@@ -64,10 +64,59 @@ website:
             href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
           - text: "Math for Computer Science (mcs)"
             href: https://morrison-lab.github.io/mcs/
-      - text: "Chapters"
+      - text: "Modules"
         menu:
-          - text: "Functional Programming"
-            href: chapters/functional-programming.qmd
+          - text: "1. Introduction"
+          - href: chapters/functional-programming.qmd
+          - text: "---"
+          - text: "2. Functions"
+          - href: chapters/writing-functions.qmd
+          - href: chapters/named-default-parameters.qmd
+          - href: chapters/rest-parameters.qmd
+          - href: chapters/lazy-evaluation.qmd
+          - href: chapters/anonymous-functions.qmd
+          - href: chapters/vectorized-functions.qmd
+          - href: chapters/infix-operators.qmd
+          - href: chapters/replacement-functions.qmd
+          - text: "---"
+          - text: "3. Pure functional programming"
+          - href: chapters/pure-functions.qmd
+          - href: chapters/recursion-as-loops.qmd
+          - href: chapters/recursive-functions.qmd
+          - href: chapters/tail-recursion.qmd
+          - href: chapters/recursion-runtime.qmd
+          - text: "---"
+          - text: "4. Scope and closures"
+          - href: chapters/environments.qmd
+          - href: chapters/environment-chains.qmd
+          - href: chapters/scope-lazy-defaults.qmd
+          - href: chapters/nested-functions.qmd
+          - href: chapters/closures.qmd
+          - href: chapters/outer-scope.qmd
+          - href: chapters/lexical-dynamic-scope.qmd
+          - text: "---"
+          - text: "5. Higher-order functions"
+          - href: chapters/higher-order-functions.qmd
+          - href: chapters/currying.qmd
+          - href: chapters/parameter-binding.qmd
+          - href: chapters/continuation-passing-style.qmd
+          - href: chapters/thunks-trampolines.qmd
+          - text: "---"
+          - text: "6. Filter, map and reduce"
+          - href: chapters/lists.qmd
+          - href: chapters/filtering.qmd
+          - href: chapters/mapping.qmd
+          - href: chapters/reducing.qmd
+          - href: chapters/filter-map-reduce.qmd
+          - href: chapters/apply-family.qmd
+          - href: chapters/purrr.qmd
+          - text: "---"
+          - text: "7. Point-free programming"
+          - href: chapters/function-composition.qmd
+          - href: chapters/pipelines.qmd
+          - text: "---"
+          - text: "8. Conclusions"
+          - href: chapters/conclusions.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/fp
@@ -89,9 +138,58 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
-      - section: "Chapters"
+      - section: "1. Introduction"
         contents:
           - chapters/functional-programming.qmd
+      - section: "2. Functions"
+        contents:
+          - chapters/writing-functions.qmd
+          - chapters/named-default-parameters.qmd
+          - chapters/rest-parameters.qmd
+          - chapters/lazy-evaluation.qmd
+          - chapters/anonymous-functions.qmd
+          - chapters/vectorized-functions.qmd
+          - chapters/infix-operators.qmd
+          - chapters/replacement-functions.qmd
+      - section: "3. Pure functional programming"
+        contents:
+          - chapters/pure-functions.qmd
+          - chapters/recursion-as-loops.qmd
+          - chapters/recursive-functions.qmd
+          - chapters/tail-recursion.qmd
+          - chapters/recursion-runtime.qmd
+      - section: "4. Scope and closures"
+        contents:
+          - chapters/environments.qmd
+          - chapters/environment-chains.qmd
+          - chapters/scope-lazy-defaults.qmd
+          - chapters/nested-functions.qmd
+          - chapters/closures.qmd
+          - chapters/outer-scope.qmd
+          - chapters/lexical-dynamic-scope.qmd
+      - section: "5. Higher-order functions"
+        contents:
+          - chapters/higher-order-functions.qmd
+          - chapters/currying.qmd
+          - chapters/parameter-binding.qmd
+          - chapters/continuation-passing-style.qmd
+          - chapters/thunks-trampolines.qmd
+      - section: "6. Filter, map and reduce"
+        contents:
+          - chapters/lists.qmd
+          - chapters/filtering.qmd
+          - chapters/mapping.qmd
+          - chapters/reducing.qmd
+          - chapters/filter-map-reduce.qmd
+          - chapters/apply-family.qmd
+          - chapters/purrr.qmd
+      - section: "7. Point-free programming"
+        contents:
+          - chapters/function-composition.qmd
+          - chapters/pipelines.qmd
+      - section: "8. Conclusions"
+        contents:
+          - chapters/conclusions.qmd
 
 callouty-theorem:
   thm:

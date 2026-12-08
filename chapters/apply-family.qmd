@@ -1,0 +1,21 @@
+---
+title: "The apply family"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "The Apply Family of Functions" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+R's `sapply`, `vapply`, `lapply`, `apply` and `tapply` map a function over a list, a vector or the rows and columns of a matrix.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

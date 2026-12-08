@@ -1,0 +1,45 @@
+---
+title: "Functions without names"
+format:
+  html: default
+  revealjs:
+    output-file: anonymous-functions-slides.html
+  pdf:
+    output-file: anonymous-functions-handout.pdf
+  docx:
+    output-file: anonymous-functions.docx
+---
+
+{{< include ../latex-macros/macros.qmd >}}
+
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section "Functions Don't Have Names" of chapter 2, "Functions in R", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from the book.
+Local names with `let`, which the course used to teach beside `lambda`, are now on [Environments and functions](environments.qmd).
+:::
+
+# Anonymous functions {#sec-lambda-let}
+
+{{< include _subfiles/functional-programming/_pair-with_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_pair-with_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_lambda_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_lambda-calculus_rem.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

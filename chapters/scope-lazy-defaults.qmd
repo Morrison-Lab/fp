@@ -1,0 +1,21 @@
+---
+title: "Scope, lazy evaluation and default parameters"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Scopes, Lazy Evaluation, and Default Parameters" of chapter 4, "Scope and Closures", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A default value of a parameter is evaluated in some environment, and when it is evaluated decides which names it can see.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

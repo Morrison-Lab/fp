@@ -1,0 +1,21 @@
+---
+title: "Lists as sequences"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "The General Sequence Object in R Is a List" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Racket's `list` and R's `list` hold values of any type in order; `filter`, `map` and `reduce` take them as input.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

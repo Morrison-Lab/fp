@@ -1,0 +1,22 @@
+---
+title: "Lexical and dynamic scope"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section "Lexical and Dynamic Scope" of chapter 4, "Scope and Closures", of @mailund2023functional,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Under lexical scope a free name means what it meant where the function was written;
+under dynamic scope it means what it means where the function is called.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
