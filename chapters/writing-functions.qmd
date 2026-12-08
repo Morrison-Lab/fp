@@ -34,16 +34,6 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-This page uses these definitions from *Math for Computer Science*:
-
-- function (@def-function);
-- argument (@def-argument);
-- value (@def-value);
-- expression (@def-expression);
-- denotes (@def-denotes).
-
-{{< slidebreak >}}
-
 {{< include _subfiles/functional-programming/_racket-expression_def.qmd >}}
 
 {{< slidebreak >}}
@@ -65,15 +55,6 @@ This page uses these definitions from *Math for Computer Science*:
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_substitution_exm.qmd >}}
-
-{{< slidebreak >}}
-
-The exercises below ask whether a piece of notation is an expression or an algorithm.
-They use these definitions and this remark from *Math for Computer Science*:
-
-- algorithm (@def-algorithm);
-- computes (@def-computes);
-- how functions, expressions and algorithms relate (@rem-function-expression-algorithm).
 
 {{< slidebreak >}}
 

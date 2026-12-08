@@ -63,13 +63,10 @@ take from earlier pages. -->
 
 {{< slidebreak >}}
 
-Mathematics has its own names for two kinds of higher-order function,
-defined in *Math for Computer Science*:
-
-- an operator (@def-operator) takes functions to functions,
-  such as the derivative (@exm-operator);
-- a functional (@def-functional) takes functions to numbers,
-  such as evaluation and integration (@exm-functional).
+In mathematics, a higher-order function that takes functions to functions,
+such as the [derivative](#exm-operator), is an [operator](#def-operator),
+and one that takes functions to numbers,
+such as [evaluation and integration](#exm-functional), is a [functional](#def-functional).
 
 
 # References {.unnumbered}

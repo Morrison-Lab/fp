@@ -17,11 +17,10 @@ format:
 
 This page follows section "Function Composition" of chapter 7, "Point-Free Programming", of @mailund2023functional.
 Its examples and exercises were written for this course, not taken from the book.
-Racket writes the composition of `f` and `g` as `(compose f g)`;
-examples in Racket and R are still to come.
+Examples in Racket and R are still to come.
 :::
 
-*Math for Computer Science* defines the composition of two functions (@def-composition).
+Racket writes the [composition](#def-composition) of `f` and `g` as `(compose f g)`.
 
 
 # References {.unnumbered}
