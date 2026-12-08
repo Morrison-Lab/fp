@@ -23,6 +23,7 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/quarto-publish.yml@v3
     with:
       setup-r: true
+      # reticulate: the algorithm example the chapter includes from mcs has a Python tab.
       r-packages: |
         any::knitr
         any::rmarkdown
@@ -30,7 +31,6 @@ jobs:
         any::ggplot2
         any::plotly
         any::htmltools
-        # The algorithm example in the chapter (mcs/_subfiles) has a Python tab.
         any::reticulate
         any::downlit
         any::xml2

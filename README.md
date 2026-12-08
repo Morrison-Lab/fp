@@ -1,7 +1,6 @@
 # Multilingual Functional Programming
 
-Lecture notes on functional programming for CSCI 201 at Western Washington University, as a [Quarto](https://quarto.org/) website:
-<https://morrison-lab.github.io/fp/>.
+Lecture notes on functional programming for CSCI 201 at Western Washington University, as a [Quarto](https://quarto.org/) website.
 
 The chapters moved here, with their git history, from [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs),
 which keeps the course's core math notes.
@@ -14,7 +13,7 @@ git submodule update --init --recursive
 quarto render
 ```
 
-Rendering needs R (with knitr and rmarkdown) and [Racket](https://racket-lang.org/) on `PATH`, for the `{racket}` chunks.
+Rendering needs R (with the `knitr` and `rmarkdown` packages) and [Racket](https://racket-lang.org/) on `PATH`, for the `{racket}` chunks.
 
 ## License
 
