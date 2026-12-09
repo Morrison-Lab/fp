@@ -2,6 +2,6 @@
 #### Applying a function twice
 
 Continuing from @exr-twice,
-work out what `(twice h 4)` returns, with `h` from @exr-formula-from-code.
+evaluate `(twice h 4)` by hand, with `h` from @exr-formula-from-code.
 
 :::

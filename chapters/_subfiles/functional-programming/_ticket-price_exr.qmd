@@ -12,6 +12,6 @@ A museum sets its ticket price, in dollars, by age:
 ```
 
 Each line in square brackets pairs a test with a value.
-Work out what `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` return.
+Evaluate `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` by hand.
 
 :::
