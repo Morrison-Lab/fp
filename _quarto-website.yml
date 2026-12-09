@@ -29,7 +29,7 @@ project:
     - "!mds/"
 
 website:
-  title: "Multilingual Functional Programming"
+  title: "Introduction to Functional Programming"
   site-url: https://morrison-lab.github.io/fp/
   description: "Lecture notes on functional programming for CSCI 201, in Racket and R, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
