@@ -269,7 +269,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 19:25:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 23:59:47 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -282,26 +282,11 @@
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section “Function Composition” of chapter 7, “Point-Free Programming”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. Racket writes the composition of <code>f</code> and <code>g</code> as <code>(compose f g)</code>; examples in Racket and R are still to come.</p>
+<p>This page follows section “Function Composition” of chapter 7, “Point-Free Programming”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. Examples in Racket and R are still to come.</p>
 </div>
 </div>
 </div>
-<div id="def-composition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Composition)</strong></span> Let <span class="math inline">\(g : A \to B\)</span> and <span class="math inline">\(f : B \to C\)</span> be <a href="../chapters/writing-functions.html#def-function">functions</a>. The <strong>composition</strong> <span class="citation" data-cites="wikipedia_function_composition">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> is the function <span class="math inline">\(f \circ g : A \to C\)</span> defined by</p>
-<p><span class="math display">\[(f \circ g)(a) \stackrel{\text{def}}{=}f(g(a)) \quad \text{for each } a \in A.\]</span></p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="def-inner-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Inner function)</strong></span> In a composition <span class="math inline">\(f \circ g\)</span> (<a href="#/def-composition" class="quarto-xref">Definition&nbsp;1</a>), <span class="math inline">\(g\)</span> is the <strong>inner function</strong>, applied first.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="def-outer-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Outer function)</strong></span> In a composition <span class="math inline">\(f \circ g\)</span> (<a href="#/def-composition" class="quarto-xref">Definition&nbsp;1</a>), <span class="math inline">\(f\)</span> is the <strong>outer function</strong>, applied to the result.</p>
-</div>
+<p>Racket writes the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition">composition</a> of <code>f</code> and <code>g</code> as <code>(compose f g)</code>.</p>
 </section>
 <section>
 <section id="references" class="title-slide slide level1 unnumbered center">
@@ -313,9 +298,6 @@
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
-</div>
-<div id="ref-wikipedia_function_composition" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026. <em>Function Composition — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Function_composition">https://en.wikipedia.org/wiki/Function_composition</a>.
 </div>
 </div>
 

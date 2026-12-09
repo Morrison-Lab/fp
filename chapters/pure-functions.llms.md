@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 19:25:11 (PST)
+Last modified: 2026-12-08 23:59:47 (PST)
 
 > **NOTE:**
 >
@@ -33,7 +33,7 @@ Last modified: 2026-12-08 19:25:11 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Is the ID counter a function?)** Continuing from [Exercise 1](#exr-next-id), is there a mathematical [function](../chapters/writing-functions.llms.md#def-function) $f$ with no arguments whose value is what `next_id()` returns every time it is called?
+> **Exercise 2 (Is the ID counter a function?)** Continuing from [Exercise 1](#exr-next-id), is there a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f$ with no arguments whose value is what `next_id()` returns every time it is called?
 
 > **NOTE:**
 >
@@ -50,7 +50,7 @@ Last modified: 2026-12-08 19:25:11 (PST)
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no side effects ([Definition 1](#def-side-effect)).
 >
-> A pure function computes a mathematical function ([Definition: Function, map, mapping, transformation](../chapters/writing-functions.llms.md#def-function)) of its arguments.
+> A pure function computes a mathematical function ([Definition: Function, map, mapping, transformation](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
 
 > **NOTE:**
 >
