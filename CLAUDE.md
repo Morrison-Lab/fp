@@ -4,8 +4,8 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`fp` holds the CSCI 201 lecture notes on the functional programming chapter (Racket, with R to follow), as a [Quarto](https://quarto.org/) website: *Introduction to Functional Programming* (IFP).
-The repository keeps the name `fp`, so the site stays at <https://morrison-lab.github.io/fp/>.
+`ifp` holds the CSCI 201 lecture notes on the functional programming chapter (Racket, with R to follow), as a [Quarto](https://quarto.org/) website: *Introduction to Functional Programming* (IFP).
+The repository was renamed from `fp` to `ifp` on 2026-12-09, and the site is at <https://morrison-lab.github.io/ifp/> (GitHub Pages does not redirect the old `fp` address).
 These chapters moved here with their git history from [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs) on 2026-12-08;
 mcs keeps the core math (logic, proofs, sets, induction, recursion, recurrences) and the general definitions that these pages cite.
 The site was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template.
@@ -43,7 +43,7 @@ Authoritative style guides:
   `anchor-landing.html` forwards a link to one of its old ids to the page that holds that id now
 - `cross-page-refs.lua` --- turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
-  The same file serves mcs, fp and dsc; change it in all three
+  The same file serves mcs, ifp and dsc; change it in all three
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- the knitr engine that runs `{racket}` chunks, copied from mcs (mcs#131);
   a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include.
   mcs is the source: change these there and copy them back

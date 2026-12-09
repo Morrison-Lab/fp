@@ -30,7 +30,7 @@ project:
 
 website:
   title: "Introduction to Functional Programming"
-  site-url: https://morrison-lab.github.io/fp/
+  site-url: https://morrison-lab.github.io/ifp/
   description: "Lecture notes on functional programming for CSCI 201, in Racket and R, as taught by Douglas Ezra Morrison at Western Washington University, Winter 2027"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
@@ -39,7 +39,7 @@ website:
       - text: "Douglas Ezra Morrison, adapting materials by Kameron Decker Harris, Scott Wehrwein, and others as acknowledged throughout"
     right:
       - text: "Found a typo or error, or have a request or suggestion? Open an issue."
-        href: https://github.com/Morrison-Lab/fp/issues/new/choose
+        href: https://github.com/Morrison-Lab/ifp/issues/new/choose
   back-to-top-navigation: true
   # Previous/next links at the foot of each page follow the sidebar's order,
   # so page-navigation does nothing without the sidebar below.
@@ -50,7 +50,7 @@ website:
   # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
   search:
     keyboard-shortcut: ["/"]
-  repo-url: https://github.com/Morrison-Lab/fp
+  repo-url: https://github.com/Morrison-Lab/ifp
   repo-actions: [edit, issue, source]
   navbar:
     left:
@@ -119,7 +119,7 @@ website:
           - href: chapters/conclusions.qmd
     right:
       - icon: github
-        href: https://github.com/Morrison-Lab/fp
+        href: https://github.com/Morrison-Lab/ifp
         aria-label: GitHub
 
   # The sidebar sets the previous/next page links, so keep it in the same
