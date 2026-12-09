@@ -9,6 +9,10 @@
   build functional programs on types, in the language OCaml [@crichton2019cs242].
 - Stanford's [CS 99](https://web.stanford.edu/class/cs99/) teaches Lean 4,
   a functional programming language in which a computer checks proofs about the programs [@aniva2025cs99].
+- David Thrane Christiansen's [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/),
+  free online, teaches functional programming in Lean 4 to readers who already program.
+  It goes beyond this course, into type classes, monads and dependent types,
+  and its interludes connect the programs to the proofs Lean checks.
 - The textbook [*How to Design Programs*](https://htdp.org/) teaches a step-by-step method for writing functional programs.
 - Racket's tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/)
   is a short first tour of the language, built on drawing pictures.
