@@ -3,7 +3,7 @@
 
 Racket writes $7 - 2$ as `(- 7 2)`,
 with the operation first and the parentheses around the whole expression.
-Guess what each Racket expression returns:
+Predict what each Racket expression returns:
 
 1. `(* (+ 1 2) (- 10 4))`
 2. `(- 20 (* 3 (+ 1 1)))`

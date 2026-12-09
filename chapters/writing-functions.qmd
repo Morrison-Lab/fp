@@ -34,42 +34,6 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/functions/_function_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_function_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_argument_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_value_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_denotes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression_exm.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/functional-programming/_racket-expression_def.qmd >}}
 
 {{< slidebreak >}}
@@ -86,6 +50,14 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_program-function_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-function_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_racket-define_def.qmd >}}
 
 {{< slidebreak >}}
@@ -94,31 +66,7 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_computes_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_algorithm-scope_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_function-expression-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_no-known-algorithm_exm.qmd >}}
+{{< include _subfiles/functional-programming/_method_rem.qmd >}}
 
 {{< slidebreak >}}
 

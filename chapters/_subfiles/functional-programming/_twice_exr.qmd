@@ -12,6 +12,6 @@ The function `twice` takes a function `f` and a value `x`:
   (+ x 3))
 ```
 
-Guess what `(twice add-three 10)` returns.
+Evaluate `(twice add-three 10)` by hand.
 
 :::

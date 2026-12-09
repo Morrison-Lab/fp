@@ -1,0 +1,33 @@
+::: {#exm-program-function}
+#### Two functions in a program that are not mathematical functions
+
+`greet` prints a line, a side effect, besides returning a value:
+
+```{racket}
+#| code-fold: false
+(define (greet name)
+  (displayln "Welcome!")
+  (string-append "Hi, " name))
+
+(greet "Ada")
+```
+
+`next-ticket` changes the variable `count` outside it,
+so applying it twice to the same argument returns two different values:
+
+```{racket}
+#| code-fold: false
+(define count 0)
+
+(define (next-ticket prefix)
+  (set! count (+ count 1))
+  (list prefix count))
+
+(next-ticket "A")
+(next-ticket "A")
+```
+
+No mathematical function gives two values at the same argument,
+so `next-ticket` does not compute one.
+
+:::

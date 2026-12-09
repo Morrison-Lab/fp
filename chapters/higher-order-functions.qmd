@@ -63,23 +63,10 @@ take from earlier pages. -->
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/functions/_operator_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_exm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_operator_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_def.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/functions/_functional_exm.qmd >}}
+In mathematics, a higher-order function that takes functions to functions,
+such as the [derivative](#exm-operator), is an [operator](#def-operator),
+and one that takes functions to numbers,
+such as [evaluation and integration](#exm-functional), is a [functional](#def-functional).
 
 
 # References {.unnumbered}

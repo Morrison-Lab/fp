@@ -1,0 +1,22 @@
+::: {#def-program-function}
+#### Function in a program, procedure
+
+A **function** in a program [@wikipedia_function_programming],
+also called a **procedure** or a **subroutine**,
+is a named piece of code with parameters.
+Applying it to [arguments](#def-argument) runs the code,
+with each parameter standing for its argument,
+and the run may return a [value](#def-value).
+
+A function in a program is not always a [function](#def-function) in the mathematical sense:
+
+- it can have [side effects](#def-side-effect) (defined on a later page), such as printing or changing a variable;
+- its value can depend on more than its arguments, such as the time of day or a variable outside it;
+- it can run forever, or stop with an error, and return no value.
+
+A [pure function](#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments,
+so when it returns a value for every argument,
+it computes a mathematical function of them.
+The Racket documentation calls functions in a program "procedures".
+
+:::
