@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-08 15:56:25 (PST)
+Last modified: 2026-12-08 17:01:12 (PST)
 
 > **NOTE:**
 >
@@ -246,7 +246,7 @@ Last modified: 2026-12-08 15:56:25 (PST)
 >         [else 12]))
 > ```
 >
-> Each line in square brackets pairs a test with a value. Work out what `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` return.
+> Each line in square brackets pairs a test with a value. Evaluate `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` by hand.
 
 > **NOTE:**
 >

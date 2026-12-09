@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 15:56:25 (PST)
+Last modified: 2026-12-08 17:01:12 (PST)
 
 > **NOTE:**
 >
@@ -21,9 +21,9 @@ Last modified: 2026-12-08 15:56:25 (PST)
 > ; 15
 > ```
 >
-> 1.  Work out what `(apply max (list 3 9 2))` returns.
+> 1.  Evaluate `(apply max (list 3 9 2))` by hand.
 > 2.  Use `apply`, `max` and `min` to define `(spread L)`, which returns the largest element of a nonempty list of numbers minus its smallest element.
-> 3.  Work out what `(spread (list 4 -1 7 2))` returns.
+> 3.  Evaluate `(spread (list 4 -1 7 2))` by hand.
 
 > **NOTE:**
 >
