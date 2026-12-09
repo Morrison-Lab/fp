@@ -4,7 +4,7 @@
 \name{fp-package}
 \alias{fp}
 \alias{fp-package}
-\title{fp: Multilingual Functional Programming}
+\title{fp: Introduction to Functional Programming}
 \description{
 Lecture notes on functional programming for CSCI 201, in Racket and R, as taught by Ezra Morrison at Western Washington University. Includes support for multiple output formats including HTML, DOCX, RevealJS slides, and PDF handouts.
 }

@@ -4,7 +4,8 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`fp` holds the CSCI 201 lecture notes on the functional programming chapter (Racket, with R to follow), as a [Quarto](https://quarto.org/) website: *Multilingual Functional Programming*.
+`fp` holds the CSCI 201 lecture notes on the functional programming chapter (Racket, with R to follow), as a [Quarto](https://quarto.org/) website: *Introduction to Functional Programming* (IFP).
+The repository keeps the name `fp`, so the site stays at <https://morrison-lab.github.io/fp/>.
 These chapters moved here with their git history from [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs) on 2026-12-08;
 mcs keeps the core math (logic, proofs, sets, induction, recursion, recurrences) and the general definitions that these pages cite.
 The site was created from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template.

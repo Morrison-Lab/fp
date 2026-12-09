@@ -1,5 +1,5 @@
 ---
-title: "Multilingual Functional Programming"
+title: "Introduction to Functional Programming"
 format:
   html: default
   revealjs:
@@ -19,7 +19,7 @@ as taught in Winter Quarter 2027
 at [Western Washington University](https://www.wwu.edu/)
 by [Douglas Ezra Morrison](https://d-morrison.github.io/).
 
-These notes teach functional programming:
+These notes, *Introduction to Functional Programming* (IFP), teach functional programming:
 expressions and their evaluation, pure functions and side effects, `lambda`, `let`, and higher-order functions.
 The examples are in [Racket](https://racket-lang.org/), the language of the course labs.
 The notes are organized in modules that follow the chapters of @mailund2023functional,

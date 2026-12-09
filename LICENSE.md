@@ -20,7 +20,7 @@ Not covered by either license, and not ours to license:
   and are under the MIT License below, with the template's copyright line.
 
 Credit for the notes is in [`index.qmd`](index.qmd) and in each chapter's **Source** note.
-When reusing the notes, credit "CSCI 201 Multilingual Functional Programming notes, Morrison-Lab/fp",
+When reusing the notes, credit "CSCI 201 Introduction to Functional Programming (IFP) notes, Morrison-Lab/fp",
 link the license, and say what you changed.
 
 The plain-text `LICENSE` file holds the MIT License alone, for the R package (`License: MIT + file LICENSE` in `DESCRIPTION`).

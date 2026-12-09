@@ -1,5 +1,5 @@
 Package: fp
-Title: Multilingual Functional Programming
+Title: Introduction to Functional Programming
 Version: 0.1.0
 Authors@R: 
     person("Ezra", "Morrison", email = "d.ezra.morrison@gmail.com", role = c("aut", "cre"))

@@ -1,4 +1,4 @@
-# Multilingual Functional Programming
+# Introduction to Functional Programming (IFP)
 
 Lecture notes on functional programming for CSCI 201 at Western Washington University, as a [Quarto](https://quarto.org/) website.
 
