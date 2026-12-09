@@ -1,16 +1,16 @@
-# Multilingual Functional Programming
+# Introduction to Functional Programming
 
 Code
 
 Published
 
-Last modified: 2026-12-08 17:30:40 (PST)
+Last modified: 2026-12-08 19:25:11 (PST)
 
 # Welcome
 
 This website collects the functional programming lecture notes for [CSCI 201](https://catalog.wwu.edu/search_advanced.php?cur_cat_oid=23&search_database=Search&search_db=Search&cpage=1&ecpage=1&ppage=1&spage=1&tpage=1&location=3&filter%5Bkeyword%5D=CSCI%20201), “Discrete Math and Functional Programming for Computer Scientists”, as taught in Winter Quarter 2027 at [Western Washington University](https://www.wwu.edu/) by [Douglas Ezra Morrison](https://d-morrison.github.io/).
 
-These notes teach functional programming: expressions and their evaluation, pure functions and side effects, `lambda`, `let`, and higher-order functions. The examples are in [Racket](https://racket-lang.org/), the language of the course labs. The notes are organized in modules that follow the chapters of Mailund ([2023](#ref-mailund2023functional)), one page per section; the [Introduction](chapters/functional-programming.llms.md) lists them.
+These notes, *Introduction to Functional Programming* (IFP), teach functional programming: expressions and their evaluation, pure functions and side effects, `lambda`, `let`, and higher-order functions. The examples are in [Racket](https://racket-lang.org/), the language of the course labs. The notes are organized in modules that follow the chapters of Mailund ([2023](#ref-mailund2023functional)), one page per section; the [Introduction](chapters/functional-programming.llms.md) lists them.
 
 The course’s other notes, on logic, proofs, sets, induction and recursion, are on the [Math for Computer Science](https://morrison-lab.github.io/mcs/) site, which also holds the general definitions, such as those of a set and a function, that these pages cite and link to. The syllabus and calendar are on the [CSCI 201](https://morrison-lab.github.io/csci201/) site.
 
