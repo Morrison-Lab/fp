@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-08 15:52:56 (PST)
+Last modified: 2026-12-08 15:56:25 (PST)
 
 > **NOTE:**
 >
@@ -108,11 +108,42 @@ Last modified: 2026-12-08 15:52:56 (PST)
 >
 > A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
-> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect), such as printing or changing a variable;
+> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a variable;
 > - its value can depend on more than its arguments, such as the time of day or a variable outside it;
 > - it can run forever, or stop with an error, and return no value.
 >
-> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.
+> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.
+
+> **NOTE:**
+>
+> **Example 1 (Two functions in a program that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
+>
+> ``` racket
+> (define (greet name)
+>   (displayln "Welcome!")
+>   (string-append "Hi, " name))
+>
+> (greet "Ada")
+> ; Welcome!
+> ; "Hi, Ada"
+> ```
+>
+> `next-ticket` changes the variable `count` outside it, so applying it twice to the same argument returns two different values:
+>
+> ``` racket
+> (define count 0)
+>
+> (define (next-ticket prefix)
+>   (set! count (+ count 1))
+>   (list prefix count))
+>
+> (next-ticket "A")
+> ; '("A" 1)
+> (next-ticket "A")
+> ; '("A" 2)
+> ```
+>
+> No mathematical function gives two values at the same argument, so `next-ticket` does not compute one.
 
 > **NOTE:**
 >
@@ -127,7 +158,7 @@ Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 3](#def-racket-define) evaluates `(h 5)` in four steps:
+> **Example 2 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 3](#def-racket-define) evaluates `(h 5)` in four steps:
 >
 > ``` text
 > (h 5)
@@ -141,7 +172,18 @@ Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as `print` or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level. So which code runs depends on the class of the argument, not only on the function’s name.
+> *Remark 2* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as `print` or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+>
+> ``` downlit
+> summary(c(2, 4, 4, 5, 10))
+> #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+> #>       2       4       4       5       5      10
+> summary(factor(c("cat", "dog", "cat")))
+> #> cat dog 
+> #>   2   1
+> ```
+>
+> So which code runs depends on the class of the argument, not only on the function’s name.
 
 > **NOTE:**
 >
@@ -268,7 +310,7 @@ Last modified: 2026-12-08 15:52:56 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 3 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
