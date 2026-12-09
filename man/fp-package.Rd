@@ -11,8 +11,8 @@ Lecture notes on functional programming for CSCI 201, in Racket and R, as taught
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/Morrison-Lab/fp}
-  \item Report bugs at \url{https://github.com/Morrison-Lab/fp/issues}
+  \item \url{https://github.com/Morrison-Lab/ifp}
+  \item Report bugs at \url{https://github.com/Morrison-Lab/ifp/issues}
 }
 
 }
