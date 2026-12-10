@@ -1,0 +1,7 @@
+::: {#sol-overdue-pure}
+
+Yes.
+Its result depends only on the list of books and the date it is given,
+and it needs to change nothing, print nothing and read nothing else.
+
+:::

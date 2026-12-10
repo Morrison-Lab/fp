@@ -1,0 +1,10 @@
+::: {#exr-check-out-pure}
+#### Is `check-out` pure?
+
+The library program from @exr-overdue-pure also has a function `check-out`.
+It takes a member and a book, and changes the library's stored record of what that member has borrowed.
+It returns nothing.
+
+Is `check-out` a pure function (@def-pure-function)?
+
+:::

@@ -9,7 +9,7 @@ and leaves the old one as it was.
 ## Racket
 
 Racket's [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29)
-returns a copy of a list with one element replaced:
+returns a new list with one element replaced:
 
 ```{racket}
 #| code-fold: false
@@ -19,6 +19,7 @@ xs
 ys
 ```
 
+`list-set` makes new pairs only up to the change.
 The new list shares the part after the change with the old one.
 [`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29)
 tests whether two values are the same object in memory,
@@ -31,17 +32,22 @@ and `(rest (rest xs))` is the list holding only `9`:
 
 ## R
 
-R copies a vector when a program changes it after it has been shared,
-a rule Hadley Wickham's *Advanced R* calls [copy-on-modify](https://adv-r.hadley.nz/names-values.html#copy-on-modify) [@wickham2019advanced]:
+R's [`replace()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/replace.html)
+returns a new vector with the elements at the given positions replaced:
 
 ```{r}
 #| code-fold: false
 xs <- c(5, 7, 9)
-ys <- xs
-ys[2] <- 70
+ys <- replace(xs, 2, 70)
 xs
 ys
 ```
+
+An R vector is one block of memory, so R copies all of `xs` to make `ys`,
+and the two share nothing.
+Even the assignment `ys[2] <- 70` leaves any other name for the old vector unchanged,
+because R copies a vector before it changes one that is shared,
+a rule @wickham2019advanced calls [copy-on-modify](https://adv-r.hadley.nz/names-values.html#copy-on-modify).
 
 :::
 
