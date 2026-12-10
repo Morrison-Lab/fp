@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -56,6 +56,10 @@ Last modified: 2026-12-10 02:43:15 (PST)
 > - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
 >
 > Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: `(* (+ 2 3) 4)` adds first, and `(+ 2 (* 3 4))` multiplies first.
+>
+> > **NOTE:**
+> >
+> > Harold Abelson types numbers, `+` and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -169,6 +173,10 @@ Last modified: 2026-12-10 02:43:15 (PST)
 > ```
 >
 > The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+>
+> > **NOTE:**
+> >
+> > Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -343,6 +351,8 @@ Last modified: 2026-12-10 02:43:15 (PST)
 - [Definition 5 (`if` and `cond`)](#def-if-cond)
 
 # References
+
+Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 

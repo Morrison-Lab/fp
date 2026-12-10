@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -109,6 +109,10 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 > At the other end, [Haskell](https://www.haskell.org/) keeps every function pure, and marks in each function’s type whether it does input or output.
 >
 > A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in [Remark 1](#rem-fp-strengths) then apply to most of the code, and only the outer layer has to deal with input, output and state.
+>
+> > **NOTE:**
+> >
+> > The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in [More on Functional Programming, from 10:40](https://www.youtube.com/watch?v=k8X2nGGiut4&t=640s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 > **NOTE:**
 >
@@ -197,6 +201,8 @@ Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Prog
 Okasaki, Chris. 1998. *Purely Functional Data Structures*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511530104>.
 
 Pippenger, Nicholas. 1997. “Pure Versus Impure Lisp.” *ACM Transactions on Programming Languages and Systems* 19 (2): 223–38. <https://doi.org/10.1145/244795.244798>.
+
+The Functional Craft of Programming. 2025. *Racket and Functional Programming Videos*. YouTube. <https://www.youtube.com/@stumblingtosomething>.
 
 Wickham, Hadley. 2019. *Advanced R*. 2nd ed. Chapman; Hall/CRC. <https://doi.org/10.1201/9781351201315>.
 

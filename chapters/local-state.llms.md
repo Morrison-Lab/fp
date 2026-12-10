@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -12,7 +12,13 @@ Last modified: 2026-12-10 02:43:15 (PST)
 
 A [closure](../chapters/closures.llms.md) that changes a variable it captured, with Racket’s `set!` or R’s `<<-`, remembers values between calls, as an object does; the function is then no longer [pure](../chapters/pure-functions.llms.md).
 
+> **NOTE:**
+>
+> Gerald Jay Sussman writes `make-counter`, a function that returns a function that changes a variable it captured, and draws its environments, in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+
 # References
+
+Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 

@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:43:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 03:06:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -390,15 +390,22 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The definition <code>(define (f x) body)</code> is shorthand for <code>(define f (lambda (x) body))</code>: it gives the name <code>f</code> to the function the <code>lambda</code> expression makes.</p>
 <div class="videos">
 <p>Jerry Cain uses <code>lambda</code> with <code>map</code> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<p>Harold Abelson defines <code>square</code> with <code>lambda</code> and explains that <code>(define (square x) ...)</code> is shorthand for it, in <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=2597s">Lecture 1A, from 43:17</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-lambda-calculus" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</p>
+<div class="videos">
+<p>Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in <a href="https://www.youtube.com/watch?v=eis11j_iGMs">Lambda Calculus</a> (13 min) <span class="citation" data-cites="hutton2017lambda">(<a href="#/references" role="doc-biblioref" onclick="">Hutton 2017</a>)</span>.</p>
+</div>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
+</div>
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
 </div>
@@ -407,6 +414,9 @@ Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107<
 </div>
 <div id="ref-crichton2019cs242" class="csl-entry" role="listitem">
 Crichton, Will. 2019. <em><span>CS</span> 242: Programming Languages, Fall 2019</em>. Stanford University. <a href="https://stanford-cs242.github.io/f19/">https://stanford-cs242.github.io/f19/</a>.
+</div>
+<div id="ref-hutton2017lambda" class="csl-entry" role="listitem">
+Hutton, Graham. 2017. <em>Lambda Calculus</em>. Computerphile, YouTube. <a href="https://www.youtube.com/watch?v=eis11j_iGMs">https://www.youtube.com/watch?v=eis11j_iGMs</a>.
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.

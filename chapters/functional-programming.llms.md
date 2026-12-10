@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -28,6 +28,10 @@ This section previews the whole style. Its terms, such as pure and higher-order 
 > These ideas are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#rem-lambda-calculus) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation ([Church 1936](#ref-church1936unsolvable)). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) ([McCarthy 1960](#ref-mccarthy1960recursive)), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
 >
 > [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for the style in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the von Neumann style ([Backus 1978](#ref-backus1978liberated)). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with. His alternative was a style built on what he called combining forms, [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order) that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” ([Backus 1978](#ref-backus1978liberated)).
+>
+> > **NOTE:**
+> >
+> > The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 What the style does well and what it costs are weighed in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
@@ -51,6 +55,10 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 > **NOTE:**
 >
 > *Remark 2* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
+>
+> > **NOTE:**
+> >
+> > Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) ([Flatt 2014](#ref-flatt2014htdplight)).
 
 > **NOTE:**
 >
@@ -61,7 +69,9 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 > - Racket writes the cases of a `cond` in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.
 >
-> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) ([Cain 2008](#ref-cain2008cs107videos)).
+> > **NOTE:**
+> >
+> > Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) ([Cain 2008](#ref-cain2008cs107videos)).
 
 # References
 
@@ -73,8 +83,12 @@ Cain, Jerry. 2008. *Programming Paradigms (Stanford CS107), Lectures 19–23*. S
 
 Church, Alonzo. 1936. “An Unsolvable Problem of Elementary Number Theory.” *American Journal of Mathematics* 58 (2): 345–63. <https://doi.org/10.2307/2371045>.
 
+Flatt, Matthew. 2014. *How to Design Programs “Light” Videos*. University of Utah. <https://users.cs.utah.edu/~mflatt/htdp-lite/>.
+
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 
 McCarthy, John. 1960. “Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I.” *Communications of the ACM* 3 (4): 184–95. <https://doi.org/10.1145/367177.367199>.
+
+The Functional Craft of Programming. 2025. *Racket and Functional Programming Videos*. YouTube. <https://www.youtube.com/@stumblingtosomething>.
 
 Back to top

@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:43:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 03:06:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -449,6 +449,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 <p>At the other end, <a href="https://www.haskell.org/">Haskell</a> keeps every function pure, and marks in each function’s type whether it does input or output.</p>
 <p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
+<div class="videos">
+<p>The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in <a href="https://www.youtube.com/watch?v=k8X2nGGiut4&amp;t=640s">More on Functional Programming, from 10:40</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="exr-overdue-pure" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Can <code>overdue</code> be pure?)</strong></span> A library program has a function <code>overdue</code>. It takes the list of books a member has borrowed, each with its due date, and today’s date. It returns the list of those books that are past their due date.</p>
@@ -541,6 +544,9 @@ Okasaki, Chris. 1998. <em>Purely Functional Data Structures</em>. Cambridge Univ
 </div>
 <div id="ref-pippenger1997pure" class="csl-entry" role="listitem">
 Pippenger, Nicholas. 1997. <span>“Pure Versus Impure <span>Lisp</span>.”</span> <em><span>ACM</span> Transactions on Programming Languages and Systems</em> 19 (2): 223–38. <a href="https://doi.org/10.1145/244795.244798">https://doi.org/10.1145/244795.244798</a>.
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
 </div>
 <div id="ref-wickham2019advanced" class="csl-entry" role="listitem">
 Wickham, Hadley. 2019. <em>Advanced <span>R</span></em>. 2nd ed. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9781351201315">https://doi.org/10.1201/9781351201315</a>.

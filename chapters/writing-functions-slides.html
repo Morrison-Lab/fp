@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:43:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 03:06:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -392,6 +392,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>an application <code>(f e1 ... en)</code>: an expression <code>f</code> for an operation or function, followed by its operands <code>e1</code>, …, <code>en</code>, which are expressions too, all inside one pair of parentheses.</li>
 </ul>
 <p>Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: <code>(* (+ 2 3) 4)</code> adds first, and <code>(+ 2 (* 3 4))</code> multiplies first.</p>
+<div class="videos">
+<p>Harold Abelson types numbers, <code>+</code> and nested applications into Lisp and names the parts, in MIT’s 6.001 <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=1840s">Lecture 1A, from 30:40</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-evaluation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (How Racket evaluates an application). </span>To <strong>evaluate</strong> an application <code>(f e1 ... en)</code> (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
@@ -484,6 +487,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb8-5"><a aria-label="5"></a>= 15</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first step replaces <code>x</code> by 5 in the body of <code>h</code>, just as computing <span class="math inline">\(h(5)\)</span> replaces <span class="math inline">\(x\)</span> by 5 in <span class="math inline">\(x^2 - 2x\)</span>. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>).</p>
 <!-- no-figure: the evaluation steps are the display -->
+<div class="videos">
+<p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Methods). </span>In object-oriented programming, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <code>print</code> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
@@ -622,6 +628,9 @@ x &amp; \text{otherwise}
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
+</div>
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
 </div>

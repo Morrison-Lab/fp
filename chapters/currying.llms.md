@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -12,9 +12,15 @@ Last modified: 2026-12-10 02:43:15 (PST)
 
 Currying turns a function of two arguments into a function of the first argument that returns a function of the second; `adder` ([Example: A function that returns a function](../chapters/closures.llms.md#exm-adder)) is a curried addition.
 
+> **NOTE:**
+>
+> Graham Hutton explains curried functions, which take their arguments one at a time, in [Curried Functions](https://www.youtube.com/watch?v=psmu_VAuiag) (10 min) ([Hutton 2020](#ref-hutton2020curried)).
+
 # References
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+
+Hutton, Graham. 2020. *Curried Functions*. Computerphile, YouTube. <https://www.youtube.com/watch?v=psmu_VAuiag>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 

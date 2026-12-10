@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:43:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 03:06:43 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -306,6 +306,9 @@
 </ul>
 <p>These ideas are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#rem-lambda-calculus">lambda calculus</a> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable">(<a href="#/references" role="doc-biblioref" onclick="">Church 1936</a>)</span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive">(<a href="#/references" role="doc-biblioref" onclick="">McCarthy 1960</a>)</span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
 <p><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for the style in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, whose title asks whether programming can be liberated from the von Neumann style <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>. Most languages, he said, follow the design of the computer they run on, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>: a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with. His alternative was a style built on what he called combining forms, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a> that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>.</p>
+<div class="videos">
+<p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+</div>
 </div>
 <p>What the style does well and what it costs are weighed in <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, once the notes have taught the ideas that the comparison uses.</p>
 </section>
@@ -342,6 +345,9 @@
 
 <div id="rem-running-racket" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
+<div class="videos">
+<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight">(<a href="#/references" role="doc-biblioref" onclick="">Flatt 2014</a>)</span>.</p>
+</div>
 </div>
 </section>
 <section class="slide level2">
@@ -379,11 +385,17 @@ Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107<
 <div id="ref-church1936unsolvable" class="csl-entry" role="listitem">
 Church, Alonzo. 1936. <span>“An Unsolvable Problem of Elementary Number Theory.”</span> <em>American Journal of Mathematics</em> 58 (2): 345–63. <a href="https://doi.org/10.2307/2371045">https://doi.org/10.2307/2371045</a>.
 </div>
+<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+Flatt, Matthew. 2014. <em>How to Design Programs <span>“Light”</span> Videos</em>. University of Utah. <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
 </div>
 <div id="ref-mccarthy1960recursive" class="csl-entry" role="listitem">
 McCarthy, John. 1960. <span>“Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part <span>I</span>.”</span> <em>Communications of the <span>ACM</span></em> 3 (4): 184–95. <a href="https://doi.org/10.1145/367177.367199">https://doi.org/10.1145/367177.367199</a>.
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
 </div>
 </div>
 

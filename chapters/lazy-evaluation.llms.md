@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:43:15 (PST)
+Last modified: 2026-12-10 03:06:43 (PST)
 
 > **NOTE:**
 >
@@ -12,7 +12,13 @@ Last modified: 2026-12-10 02:43:15 (PST)
 
 R evaluates an argument only when the function first uses it, while Racket evaluates every argument before the call ([Remark: How Racket evaluates an application](../chapters/writing-functions.llms.md#rem-evaluation)). This page will compare the two orders and the cases where they give different results.
 
+> **NOTE:**
+>
+> Harold Abelson builds streams from `delay` and `force`, so that the rest of a list is computed only when it is asked for, in [Lecture 6A, from 49:30](https://www.youtube.com/watch?v=JkGKLILLy0I&t=2970s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+
 # References
+
+Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
