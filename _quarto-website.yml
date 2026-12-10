@@ -299,6 +299,11 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  # The Watch callout around video links, as in mcs and lds.
+  videos:
+    title: "Watch"
+    icon-symbol: "fa-circle-play"
+    color: "#283593"  # indigo
 
 format:
   html:

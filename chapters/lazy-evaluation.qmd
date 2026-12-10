@@ -16,6 +16,10 @@ It has no notes yet.
 R evaluates an argument only when the function first uses it, while Racket evaluates every argument before the call (@rem-evaluation).
 This page will compare the two orders and the cases where they give different results.
 
+::: {.videos}
+Harold Abelson builds streams from `delay` and `force`, so that the rest of a list is computed only when it is asked for, in [Lecture 6A](https://www.youtube.com/watch?v=JkGKLILLy0I) ([from 49:30](https://www.youtube.com/watch?v=JkGKLILLy0I&t=2970s)) [@abelson1986sicpvideos].
+:::
+
 
 # References {.unnumbered}
 

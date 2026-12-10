@@ -16,6 +16,10 @@ It has no notes yet.
 Each call of a function gets a new environment, linked to the environment where the function was defined;
 a name is looked up along that chain.
 
+::: {.videos}
+Gerald Jay Sussman introduces the environment model of evaluation, with frames that point to enclosing frames, in [Lecture 5A](https://www.youtube.com/watch?v=dO1aqPBJCPg) ([from 23:04](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=1384s)) [@abelson1986sicpvideos].
+:::
+
 
 # References {.unnumbered}
 

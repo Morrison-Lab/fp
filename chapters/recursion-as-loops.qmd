@@ -16,6 +16,10 @@ A pure function cannot update a loop counter, so it repeats work by calling itse
 
 The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
 
+::: {.videos}
+Brian Harvey gives CS 61A's [lecture on recursion and iteration](https://archive.org/details/ucberkeley_webcast_0G3tNuBBO5I) (47 min) [@harvey2011cs61avideos].
+:::
+
 
 # References {.unnumbered}
 
