@@ -1,0 +1,19 @@
+::: {#exm-rest-parameter}
+#### A rest parameter
+
+`describe` takes one name and then any number of scores.
+Its rest parameter `scores` holds the scores as a list,
+which `length` and `apply` then use like any other list.
+
+```{racket}
+#| code-fold: false
+(define (describe name . scores)
+  (list name (length scores) (apply + scores)))
+(describe "Ada" 90 85 77)
+(describe "Alan")
+```
+
+The first call gives `scores` the list `'(90 85 77)`;
+the second gives it the empty list, so the count and the sum are both 0.
+
+:::

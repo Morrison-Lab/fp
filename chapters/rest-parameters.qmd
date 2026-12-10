@@ -12,9 +12,17 @@ with examples in Racket and R.
 It has no notes yet.
 :::
 
+{{< include ../latex-macros/macros.qmd >}}
+
+{{< include _subfiles/_racket-setup.qmd >}}
+
 A function can take any number of arguments and collect the extra ones.
-Racket collects them in a list with a rest argument, written `(define (f x . rest) ...)`;
-R passes them on with `...`.
+Racket collects them in a list held by a [rest parameter](#def-rest-parameter);
+R passes them on with [`...`](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Dot_002ddot_002ddot).
+
+{{< include _subfiles/functional-programming/_rest-parameter_def.qmd >}}
+
+{{< include _subfiles/functional-programming/_rest-parameter_exm.qmd >}}
 
 
 # References {.unnumbered}
