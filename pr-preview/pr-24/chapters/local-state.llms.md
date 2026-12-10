@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ A [closure](../chapters/closures.llms.md) that changes a variable it captured, w
 
 > **NOTE:**
 >
-> Gerald Jay Sussman writes `make-counter`, a function that returns a function that changes a variable it captured, and draws its environments, in [Lecture 5A](https://www.youtube.com/watch?v=dO1aqPBJCPg) ([from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman writes `make-counter`, a function that returns a function that changes a variable it captured, and draws its environments, in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

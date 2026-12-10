@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -37,7 +37,7 @@ Last modified: 2026-12-10 02:31:04 (PST)
 >
 > > **NOTE:**
 > >
-> > Harold Abelson writes a function that scales every element of a list, then names the general pattern `map`, in [Lecture 3A](https://www.youtube.com/watch?v=PEwZL3H2oKg) ([from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> > Harold Abelson writes a function that scales every element of a list, then names the general pattern `map`, in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

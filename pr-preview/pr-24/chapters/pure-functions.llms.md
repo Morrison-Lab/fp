@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -68,7 +68,7 @@ Last modified: 2026-12-10 02:31:04 (PST)
 >
 > > **NOTE:**
 > >
-> > Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A](https://www.youtube.com/watch?v=dO1aqPBJCPg) ([from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> > Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # Definitions on this page
 

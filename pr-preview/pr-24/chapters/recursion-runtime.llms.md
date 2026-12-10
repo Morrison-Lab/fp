@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ This page will compare the time and memory a recursive function and a loop use f
 
 > **NOTE:**
 >
-> Gerald Jay Sussman measures the time and space a process takes by the size of its substitution steps, in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 26:01](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1561s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman measures the time and space a process takes by the size of its substitution steps, in [Lecture 1B, from 26:01](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1561s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 >
 > Brian Harvey gives CS 61A’s [lecture on orders of growth](https://archive.org/details/ucberkeley_webcast_32L5j10rrK0) (53 min) ([Harvey 2011](#ref-harvey2011cs61avideos)).
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -16,7 +16,7 @@ Racket’s `list` and R’s `list` hold values of any type in order; `filter`, `
 >
 > Matthew Flatt shows how Racket represents lists in [Representing lists](https://www.youtube.com/watch?v=Y0TCjQ9XyKA) (5 min) ([Flatt 2014](#ref-flatt2014htdplight)).
 >
-> The Functional Craft of Programming takes lists apart with `car` and `cdr` and builds them with `cons`, in [Racket Programming Part 1](https://www.youtube.com/watch?v=CLPphLbBP7w) ([from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s)) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> The Functional Craft of Programming takes lists apart with `car` and `cdr` and builds them with `cons`, in [Racket Programming Part 1, from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 # References
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ A function that calls itself more than once on each input, as the usual definiti
 
 > **NOTE:**
 >
-> Gerald Jay Sussman traces the tree of calls that the recursive Fibonacci function makes, in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman traces the tree of calls that the recursive Fibonacci function makes, in [Lecture 1B, from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

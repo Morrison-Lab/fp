@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ Each call of a function gets a new environment, linked to the environment where 
 
 > **NOTE:**
 >
-> Gerald Jay Sussman introduces the environment model of evaluation, with frames that point to enclosing frames, in [Lecture 5A](https://www.youtube.com/watch?v=dO1aqPBJCPg) ([from 23:04](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=1384s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman introduces the environment model of evaluation, with frames that point to enclosing frames, in [Lecture 5A, from 23:04](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=1384s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

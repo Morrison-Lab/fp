@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ Under lexical scope a free name means what it meant where the function was writt
 
 > **NOTE:**
 >
-> The Functional Craft of Programming describes the dynamic scope of early Lisp in [A Brief History of the LISP Programming Language (Part One)](https://www.youtube.com/watch?v=dxBIB17mz-M) ([from 15:12](https://www.youtube.com/watch?v=dxBIB17mz-M&t=912s)) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> The Functional Craft of Programming describes the dynamic scope of early Lisp in [A Brief History of the LISP Programming Language (Part One), from 15:12](https://www.youtube.com/watch?v=dxBIB17mz-M&t=912s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 # References
 

@@ -348,7 +348,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:31:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 02:42:28 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -434,7 +434,7 @@
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
 <div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg">Lecture 5A</a> (<a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">from 1:43 to 10:30</a>) <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
 </div>
 </div>
 </section></section>

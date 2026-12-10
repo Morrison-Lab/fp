@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ A call is in tail position when its value is the value of the whole function. Ra
 
 > **NOTE:**
 >
-> Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 >
 > Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) ([Hutton 2020](#ref-hutton2020tail)).
 

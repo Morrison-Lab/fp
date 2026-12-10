@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -59,7 +59,7 @@ Last modified: 2026-12-10 02:31:04 (PST)
 >
 > > **NOTE:**
 > >
-> > Harold Abelson types numbers, `+` and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A](https://www.youtube.com/watch?v=-J_xL4IGhJA) ([from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> > Harold Abelson types numbers, `+` and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -176,7 +176,7 @@ Last modified: 2026-12-10 02:31:04 (PST)
 >
 > > **NOTE:**
 > >
-> > Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> > Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >

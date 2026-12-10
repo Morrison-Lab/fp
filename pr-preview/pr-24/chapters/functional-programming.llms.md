@@ -6,13 +6,36 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
-> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. ([1996](#ref-abelson1996structure)), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in Abelson et al. ([1996](#ref-abelson1996structure)). The notes teach each idea in Racket first, and add R beside it.
+> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. ([1996](#ref-abelson1996structure)), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in Abelson et al. ([1996](#ref-abelson1996structure)). The notes teach each idea in Racket first, and add R beside it. The history in “The ideas behind functional programming” draws on Church ([1936](#ref-church1936unsolvable)), McCarthy ([1960](#ref-mccarthy1960recursive)) and Backus ([1978](#ref-backus1978liberated)).
 
-# 1 How these notes are organized
+# 1 What functional programming is
+
+This section previews the whole style. Its terms, such as pure and higher-order functions, are defined on later pages of the notes, and each term links ahead to its definition.
+
+> **NOTE:**
+>
+> *Remark 1* (The ideas behind functional programming). [Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) rests on a few ideas:
+>
+> - A program is an expression to evaluate. Running a program computes the value of an [expression](../chapters/writing-functions.llms.md#def-racket-expression), the way a calculation computes the value of a formula, rather than carrying out a list of commands one after another.
+> - Functions are values. A function can be passed to another function, returned from one, or stored in a list, like a number can; a function that takes or returns a function is [higher-order](../chapters/higher-order-functions.llms.md#def-higher-order).
+> - Values do not change. A program makes new values instead of changing old ones, as `map` and `filter` in [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter) return new lists and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> - Programs are mathematics. A pure function is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments, so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
+>
+> These ideas are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#rem-lambda-calculus) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation ([Church 1936](#ref-church1936unsolvable)). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) ([McCarthy 1960](#ref-mccarthy1960recursive)), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
+>
+> [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for the style in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the von Neumann style ([Backus 1978](#ref-backus1978liberated)). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with. His alternative was a style built on what he called combining forms, [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order) that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” ([Backus 1978](#ref-backus1978liberated)).
+>
+> > **NOTE:**
+> >
+> > The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+
+What the style does well and what it costs are weighed in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
+
+# 2 How these notes are organized
 
 Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
@@ -27,11 +50,11 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 9.  More from functional programming in R: [named and default parameters](../chapters/named-default-parameters.llms.md), [any number of arguments](../chapters/rest-parameters.llms.md), [vectorized functions](../chapters/vectorized-functions.llms.md), [infix operators](../chapters/infix-operators.llms.md), [replacement functions](../chapters/replacement-functions.llms.md), [recursion as loops](../chapters/recursion-as-loops.llms.md), [scope, lazy evaluation and defaults](../chapters/scope-lazy-defaults.llms.md), [reaching outside the innermost scope](../chapters/outer-scope.llms.md), [continuation-passing style](../chapters/continuation-passing-style.llms.md), [the apply family](../chapters/apply-family.llms.md), [purrr](../chapters/purrr.llms.md), [pipelines](../chapters/pipelines.llms.md)
 10. [Conclusions](../chapters/conclusions.llms.md)
 
-# 2 Racket
+# 3 Racket
 
 > **NOTE:**
 >
-> *Remark 1* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
+> *Remark 2* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
 >
 > > **NOTE:**
 > >
@@ -39,7 +62,7 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 
 > **NOTE:**
 >
-> *Remark 2* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch ([Cain 2008](#ref-cain2008cs107videos)). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
+> *Remark 3* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch ([Cain 2008](#ref-cain2008cs107videos)). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
 >
 > - Scheme’s `car` and `cdr` return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names `first` and `rest`.
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
@@ -54,10 +77,18 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
+Backus, John. 1978. “Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs.” *Communications of the ACM* 21 (8): 613–41. <https://doi.org/10.1145/359576.359579>.
+
 Cain, Jerry. 2008. *Programming Paradigms (Stanford CS107), Lectures 19–23*. Stanford Engineering Everywhere. <https://see.stanford.edu/Course/CS107>.
+
+Church, Alonzo. 1936. “An Unsolvable Problem of Elementary Number Theory.” *American Journal of Mathematics* 58 (2): 345–63. <https://doi.org/10.2307/2371045>.
 
 Flatt, Matthew. 2014. *How to Design Programs “Light” Videos*. University of Utah. <https://users.cs.utah.edu/~mflatt/htdp-lite/>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+
+McCarthy, John. 1960. “Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I.” *Communications of the ACM* 3 (4): 184–95. <https://doi.org/10.1145/367177.367199>.
+
+The Functional Craft of Programming. 2025. *Racket and Functional Programming Videos*. YouTube. <https://www.youtube.com/@stumblingtosomething>.
 
 Back to top

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:04 (PST)
+Last modified: 2026-12-10 02:42:28 (PST)
 
 > **NOTE:**
 >
@@ -63,7 +63,7 @@ Last modified: 2026-12-10 02:31:04 (PST)
 > >
 > > Jerry Cain uses `lambda` with `map` in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
 > >
-> > Harold Abelson defines `square` with `lambda` and explains that `(define (square x) ...)` is shorthand for it, in [Lecture 1A](https://www.youtube.com/watch?v=-J_xL4IGhJA) ([from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s)) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> > Harold Abelson defines `square` with `lambda` and explains that `(define (square x) ...)` is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
