@@ -9,7 +9,7 @@ format:
 
 This page will follow section "The "Gobble Up Everything Else" Parameter: "..."" of chapter 2, "Functions in R", of @mailund2023functional,
 with examples in Racket and R.
-It has no notes yet.
+So far it has only a definition and one example.
 :::
 
 {{< include ../latex-macros/macros.qmd >}}

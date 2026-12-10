@@ -1,8 +1,14 @@
 ::: {#exm-rest-parameter}
 #### A rest parameter
 
-`describe` takes one name and then any number of scores.
-Its rest parameter `scores` holds the scores as a list,
+`describe` takes one name and then any number of scores,
+and returns the name, how many scores it got, and their sum.
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+The rest parameter `scores` holds the scores as a list,
 which `length` and `apply` then use like any other list.
 
 ```{racket}
@@ -15,5 +21,22 @@ which `length` and `apply` then use like any other list.
 
 The first call gives `scores` the list `'(90 85 77)`;
 the second gives it the empty list, so the count and the sum are both 0.
+
+## R
+
+R collects the extra arguments in [`...`](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Dot_002ddot_002ddot),
+which is not a list but can be passed on to another function, as `sum(...)` does here.
+[`...length()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/dots.html) counts its elements.
+
+```{r}
+#| code-fold: false
+describe <- function(name, ...) {
+  list(name, ...length(), sum(...))
+}
+str(describe("Ada", 90, 85, 77))
+str(describe("Alan"))
+```
+
+:::
 
 :::
