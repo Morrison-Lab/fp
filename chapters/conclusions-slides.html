@@ -332,7 +332,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 03:06:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 15:13:45 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -344,7 +344,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows chapter 8, “Conclusions”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. The section on the strengths and costs of functional programming draws on these papers:</p>
+<p>This page follows chapter 8, “Conclusions”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. The section on the strengths and weaknesses of functional programming draws on these papers:</p>
 <ul>
 <li>
 <span class="citation" data-cites="hughes1989why">Hughes (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span>;</li>
@@ -359,7 +359,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section><section id="sec-why-functional-programming" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Why functional programming?</h1>
 
-</section><section class="slide level2"><p>The <a href="../chapters/functional-programming.html">Introduction</a> stated <a href="../chapters/functional-programming.html#rem-fp-ideas">the ideas behind functional programming</a>. This section weighs what they buy and what they cost.</p>
+</section><section class="slide level2"><p>The <a href="../chapters/functional-programming.html">Introduction</a> stated <a href="../chapters/functional-programming.html#rem-fp-ideas">the ideas behind functional programming</a>. This section compares what they do well with what they do less well.</p>
 <div id="exm-list-update" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Changing one element makes a new list)</strong></span> To change the second element of a list, a functional program makes a new list and leaves the old one as it was.</p>
 <div class="panel-tabset" data-group="language">
@@ -412,9 +412,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-fp-costs" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (What functional programming costs). </span></p>
+<p><span class="proof-title"><em>Remark 2</em> (What functional programming does less well). </span></p>
 <ul>
-<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <code>list-set</code> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> proved that some of this cost cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki (<a href="#/references" role="doc-biblioref" onclick="">1998</a>)</span> designs pure data structures that come close to their changeable counterparts.</p></li>
+<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <code>list-set</code> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki (<a href="#/references" role="doc-biblioref" onclick="">1998</a>)</span> designs pure data structures that come close to their changeable counterparts.</p></li>
 <li><p>Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p></li>
 <li>
 <p>Input, output and state. A program is useful only if it does at least one of these:</p>
