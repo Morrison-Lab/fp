@@ -1,11 +1,11 @@
 ::: {#rem-fp-costs}
-#### What functional programming costs
+#### What functional programming does less well
 
 - Time.
   Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array.
   Without changing values, a program builds a new structure instead,
   and copies the part before the change, as `list-set` does in @exm-list-update.
-  @pippenger1997pure proved that some of this cost cannot be avoided.
+  @pippenger1997pure proved that some of this extra time cannot be avoided.
   He gave a task that a Lisp program with changeable pairs does in $n$ steps,
   and showed that a pure Lisp program that evaluates eagerly needs [$\Theta(n \log n)$](@mcs:def-big-theta) steps for it,
   when the program must answer each input before reading the next.
