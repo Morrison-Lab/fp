@@ -15,7 +15,8 @@ It has no notes yet.
 In continuation-passing style a function does not return its result but passes it to another function, its continuation, given as an extra argument.
 
 ::: {.videos}
-The Functional Craft of Programming introduces control flow and continuations in [Racket Programming Part 17: Continuations Part One](https://www.youtube.com/watch?v=NgiI8nz3HZM) (12 min) [@functionalcraft2025racket].
+The Functional Craft of Programming introduces control flow and continuations
+in [Racket Programming Part 17: Continuations Part One](https://www.youtube.com/watch?v=NgiI8nz3HZM) (12 min) [@functionalcraft2025racket].
 :::
 
 

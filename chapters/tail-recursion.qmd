@@ -17,9 +17,13 @@ A call is in tail position when its value is the value of the whole function.
 Racket runs such calls in constant stack space, and R does not.
 
 ::: {.videos}
-Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s)) [@abelson1986sicpvideos].
+Gerald Jay Sussman compares two ways to add numbers,
+one that defers work and one that does not,
+in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s)) [@abelson1986sicpvideos].
 
-Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [@hutton2020tail].
+Graham Hutton rewrites factorial and Fibonacci with an accumulator
+so that they are tail recursive,
+in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [@hutton2020tail].
 :::
 
 

@@ -18,9 +18,12 @@ A recursive function has base cases, which it answers directly, and recursive ca
 The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
 
 ::: {.videos}
-Matthew Flatt writes functions that process lists in [Processing lists](https://www.youtube.com/watch?v=9eH4mX_GfOM) (5 min) [@flatt2014htdplight].
+Matthew Flatt writes functions that process lists
+in [Processing lists](https://www.youtube.com/watch?v=9eH4mX_GfOM) (5 min) [@flatt2014htdplight].
 
-David Brailsford explains recursion with factorial and shows the stack that keeps track of the calls, in [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc) (10 min) [@brailsford2014recursion].
+David Brailsford explains recursion with factorial
+and shows the stack that keeps track of the calls,
+in [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc) (10 min) [@brailsford2014recursion].
 :::
 
 
