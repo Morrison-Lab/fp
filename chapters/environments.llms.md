@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ Last modified: 2026-12-10 15:13:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (`let`)** The Racket expression
+> **Definition 1 ([`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation"))** The Racket expression
 >
 > ``` racket
 > (let ([name1 e1]
@@ -25,17 +25,17 @@ Last modified: 2026-12-10 15:13:45 (PST)
 >
 > evaluates `e1`, …, `en`, gives each value its name, and returns the value of `body`, which can use those names. The names last only inside `body`.
 >
-> A `let` expression is shorthand for applying a `lambda` expression ([Definition: `lambda`](../chapters/anonymous-functions.llms.md#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So `(let ([s (+ 1 2)]) (* s s))` and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
+> A [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") expression is shorthand for applying a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression ([Definition: `lambda`](../chapters/anonymous-functions.llms.md#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
 >
 > > **NOTE:**
 > >
-> > Cain uses `let` to save a result that would otherwise be computed twice, and shows how `let` becomes a `lambda`, in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+> > Cain uses [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") to save a result that would otherwise be computed twice, and shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") becomes a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
 > >
-> > The Functional Craft of Programming shows how `let` makes a new frame of names and how Racket looks a name up, in [Racket Programming Part 15: Let Revisited](https://www.youtube.com/watch?v=LkK7fZG8US0) (11 min) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> > The Functional Craft of Programming shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") makes a new frame of names and how Racket looks a name up, in [Racket Programming Part 15: Let Revisited](https://www.youtube.com/watch?v=LkK7fZG8US0) (11 min) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 > **NOTE:**
 >
-> **Example 1 (Naming a value used twice)** The solutions of $a x^2 + b x + c = 0$ with $a \ne 0$ and $b^2 - 4ac \ge 0$ are $$x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.$$ Both solutions use $s$, so a `let` names it and computes it once:
+> **Example 1 (Naming a value used twice)** The solutions of $a x^2 + b x + c = 0$ with $a \ne 0$ and $b^2 - 4ac \ge 0$ are $$x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.$$ Both solutions use $s$, so a [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") names it and computes it once:
 >
 > ``` racket
 > (define (roots a b c)
@@ -51,7 +51,7 @@ Last modified: 2026-12-10 15:13:45 (PST)
 > ; '(2 1)
 > ```
 >
-> `let` does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a pure function ([Definition: Pure function](../chapters/pure-functions.llms.md#def-pure-function)).
+> [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a pure function ([Definition: Pure function](../chapters/pure-functions.llms.md#def-pure-function)).
 
 # Definitions on this page
 

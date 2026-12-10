@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
@@ -22,7 +22,7 @@ This section previews the whole style. Its terms, such as pure and higher-order 
 >
 > - A program is an expression to evaluate. Running a program computes the value of an [expression](../chapters/writing-functions.llms.md#def-racket-expression), the way a calculation computes the value of a formula, rather than carrying out a list of commands one after another.
 > - Functions are values. A function can be passed to another function, returned from one, or stored in a list, like a number can; a function that takes or returns a function is [higher-order](../chapters/higher-order-functions.llms.md#def-higher-order).
-> - Values do not change. A program makes new values instead of changing old ones, as `map` and `filter` in [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter) return new lists and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> - Values do not change. A program makes new values instead of changing old ones, as [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter) return new lists and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
 > - Programs are mathematics. A pure function is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments, so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
 >
 > These ideas are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#rem-lambda-calculus) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation ([Church 1936](#ref-church1936unsolvable)). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) ([McCarthy 1960](#ref-mccarthy1960recursive)), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
@@ -64,9 +64,9 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 >
 > *Remark 3* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch ([Cain 2008](#ref-cain2008cs107videos)). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
 >
-> - Scheme’s `car` and `cdr` return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names `first` and `rest`.
+> - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
-> - Racket writes the cases of a `cond` in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
+> - Racket writes the cases of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.
 >
 > > **NOTE:**

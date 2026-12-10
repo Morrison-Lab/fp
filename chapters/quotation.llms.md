@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
 > This page will follow section 2.3.1, “Quotation”, of Abelson et al. ([1996](#ref-abelson1996structure)), with examples in Racket and R. It has no notes yet.
 
-Quoting an expression, as in `'(+ 1 2)`, makes it data rather than code: a list of the symbol `+` and two numbers, which a program can take apart and inspect.
+Quoting an expression, as in `'(+ 1 2)`, makes it data rather than code: a list of the symbol [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and two numbers, which a program can take apart and inspect.
 
 # References
 

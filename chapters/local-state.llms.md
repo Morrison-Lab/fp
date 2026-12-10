@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
 > This page will follow section 3.1.1, “Local State Variables”, of Abelson et al. ([1996](#ref-abelson1996structure)), with examples in Racket and R. It has no notes yet.
 
-A [closure](../chapters/closures.llms.md) that changes a variable it captured, with Racket’s `set!` or R’s `<<-`, remembers values between calls, as an object does; the function is then no longer [pure](../chapters/pure-functions.llms.md).
+A [closure](../chapters/closures.llms.md) that changes a variable it captured, with Racket’s [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") or R’s `<<-`, remembers values between calls, as an object does; the function is then no longer [pure](../chapters/pure-functions.llms.md).
 
 > **NOTE:**
 >

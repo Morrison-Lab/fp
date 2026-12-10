@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
@@ -35,7 +35,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 > ; '(5 70 9)
 > ```
 >
-> `list-set` makes new pairs only up to the change. The new list shares the part after the change with the old one. [`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29) tests whether two values are the same object in memory, and `(rest (rest xs))` is the list holding only `9`:
+> [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") makes new pairs only up to the change. The new list shares the part after the change with the old one. [`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29) tests whether two values are the same object in memory, and [`(rest (rest xs))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is the list holding only `9`:
 >
 > ``` racket
 > (eq? (rest (rest xs)) (rest (rest ys)))
@@ -73,7 +73,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > *Remark 2* (What functional programming does less well).
 >
-> - Time. Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as `list-set` does in [Example 1](#exm-list-update). Pippenger ([1997](#ref-pippenger1997pure)) proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in $n$ steps, and showed that a pure Lisp program that evaluates eagerly needs $\Theta(n \log n)$ steps for it, when the program must answer each input before reading the next. Bird et al. ([1997](#ref-bird1997haste)) then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](../chapters/lazy-evaluation.llms.md), and Okasaki ([1998](#ref-okasaki1998purely)) designs pure data structures that come close to their changeable counterparts.
+> - Time. Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") does in [Example 1](#exm-list-update). Pippenger ([1997](#ref-pippenger1997pure)) proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in $n$ steps, and showed that a pure Lisp program that evaluates eagerly needs $\Theta(n \log n)$ steps for it, when the program must answer each input before reading the next. Bird et al. ([1997](#ref-bird1997haste)) then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](../chapters/lazy-evaluation.llms.md), and Okasaki ([1998](#ref-okasaki1998purely)) designs pure data structures that come close to their changeable counterparts.
 >
 > - Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.
 >
@@ -148,7 +148,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 
 > **NOTE:**
 >
-> *Solution 4*. It takes the member’s current list of borrowed books and the new book, and returns a new list with the book added, leaving the old list unchanged, as `list-set` does in [Example 1](#exm-list-update). The [outer layer of the program](#rem-fp-mixed) keeps the newest list and saves it to the library’s records.
+> *Solution 4*. It takes the member’s current list of borrowed books and the new book, and returns a new list with the book added, leaving the old list unchanged, as [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") does in [Example 1](#exm-list-update). The [outer layer of the program](#rem-fp-mixed) keeps the newest list and saves it to the library’s records.
 
 # 2 Further reading
 
@@ -162,7 +162,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 > - David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), free online, teaches functional programming in Lean 4 to readers who already program. It goes beyond this course, into type classes, monads and dependent types, and its interludes connect the programs to the proofs Lean checks.
 > - The textbook [*How to Design Programs*](https://htdp.org/) teaches a step-by-step method for writing functional programs.
 > - Racket’s tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/) is a short first tour of the language, built on drawing pictures.
-> - Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.
+> - Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online, teaches recursion, higher-order procedures, [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.
 > - The Racket website’s [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket, among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
 > - Dorai Sitaram’s [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/), free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.
 > - [*A Data-Centric Introduction to Computing*](https://dcic-world.org/), by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.

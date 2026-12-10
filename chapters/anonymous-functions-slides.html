@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.1.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Functions without names</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","lambda":"https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29"}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -332,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 15:13:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 15:42:08 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -344,7 +346,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book. Local names with <code>let</code>, which the course used to teach beside <code>lambda</code>, are now on <a href="../chapters/environments.html">Environments and functions</a>.</p>
+<p>This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book. Local names with <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a>, which the course used to teach beside <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, are now on <a href="../chapters/environments.html">Environments and functions</a>.</p>
 </div>
 </div>
 </div>
@@ -360,17 +362,17 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Predict what each expression returns:</p>
 <ol type="1">
 <li><code>((lambda (x) (* x x)) 7)</code></li>
-<li><code>(map (lambda (x) (* 2 x)) (list 1 2 3))</code></li>
+<li><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map (lambda (x) (* 2 x)) (list 1 2 3))</code></a></li>
 <li><code>(pair-with (list 1 2 3) "a")</code></li>
 </ol>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-pair-with" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><code>(lambda (x) (* x x))</code> is the function that squares its argument, written in place without a name.</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>(lambda (x) (* x x))</code></a> is the function that squares its argument, written in place without a name.</p>
 <ol type="1">
 <li>Applying it to 7 returns 49.</li>
 <li>
-<code>map</code> (<a href="../chapters/mapping.html#exm-map-filter">Example: <code>map</code> and <code>filter</code></a>) applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
-<li>In the body of <code>pair-with</code>, <code>y</code> is <code>"a"</code>, so <code>map</code> applies the function <span class="math inline">\(x \mapsto (x, \text{"a"})\)</span> to each element, and returns <code>'((1 "a") (2 "a") (3 "a"))</code>.</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> (<a href="../chapters/mapping.html#exm-map-filter">Example: <code>map</code> and <code>filter</code></a>) applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
+<li>In the body of <code>pair-with</code>, <code>y</code> is <code>"a"</code>, so <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> applies the function <span class="math inline">\(x \mapsto (x, \text{"a"})\)</span> to each element, and returns <code>'((1 "a") (2 "a") (3 "a"))</code>.</li>
 </ol>
 <p>Racket returns the same values:</p>
 <div class="cell">
@@ -383,18 +385,18 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-lambda" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (<code>lambda</code>)</strong></span> The Racket expression</p>
+<p><span class="theorem-title"><strong>Definition 1 (<a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>)</strong></span> The Racket expression</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x1 ... xn<span class="op">)</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>is a <strong><code>lambda</code> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name. The body may use any name defined where the <code>lambda</code> expression appears, as the body of the <code>lambda</code> in <code>pair-with</code> (<a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a>) uses <code>y</code>.</p>
-<p>The definition <code>(define (f x) body)</code> is shorthand for <code>(define f (lambda (x) body))</code>: it gives the name <code>f</code> to the function the <code>lambda</code> expression makes.</p>
+<p>is a <strong><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name. The body may use any name defined where the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression appears, as the body of the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> in <code>pair-with</code> (<a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a>) uses <code>y</code>.</p>
+<p>The definition <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x) body)</code></a> is shorthand for <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define f (lambda (x) body))</code></a>: it gives the name <code>f</code> to the function the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression makes.</p>
 <div class="videos">
-<p>Jerry Cain uses <code>lambda</code> with <code>map</code> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
-<p>Harold Abelson defines <code>square</code> with <code>lambda</code> and explains that <code>(define (square x) ...)</code> is shorthand for it, in <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=2597s">Lecture 1A, from 43:17</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+<p>Jerry Cain uses <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<p>Harold Abelson defines <code>square</code> with <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and explains that <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (square x) ...)</code></a> is shorthand for it, in <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=2597s">Lecture 1A, from 43:17</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-lambda-calculus" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Where the name comes from). </span>The word <code>lambda</code> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Where the name comes from). </span>The word <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> comes from the lambda calculus, a model of computation in which a function is written <span class="math inline">\(\lambda x.\, e\)</span>, the function that takes <span class="math inline">\(x\)</span> to the value of the expression <span class="math inline">\(e\)</span>. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>. Applying <span class="math inline">\(\lambda x.\, e\)</span> to an argument replaces each <span class="math inline">\(x\)</span> in <span class="math inline">\(e\)</span> by that argument, as in evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>). The function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> that squares its argument is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</p>
 <div class="videos">
 <p>Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in <a href="https://www.youtube.com/watch?v=eis11j_iGMs">Lambda Calculus</a> (13 min) <span class="citation" data-cites="hutton2017lambda">(<a href="#/references" role="doc-biblioref" onclick="">Hutton 2017</a>)</span>.</p>
@@ -1086,4 +1088,5 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.1.0/racket-doc-links.js"></script>
 </body></html>

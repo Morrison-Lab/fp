@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
 > This page will follow section 1.3.4, “Procedures as Returned Values”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “A Parameter Binding Function” of chapter 5, “Higher-Order Functions”, of Mailund ([2023](#ref-mailund2023functional)), with examples in Racket and R. It has no notes yet.
 
-A function that fixes some arguments of another function and returns a function of the rest is a partial application; Racket’s `curry` does this.
+A function that fixes some arguments of another function and returns a function of the rest is a partial application; Racket’s [`curry`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Ffunction..rkt%29._curry%29%29 "curry in the Racket documentation") does this.
 
 # References
 

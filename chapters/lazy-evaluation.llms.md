@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ R evaluates an argument only when the function first uses it, while Racket evalu
 
 > **NOTE:**
 >
-> Harold Abelson builds streams from `delay` and `force`, so that the rest of a list is computed only when it is asked for, in [Lecture 6A, from 49:30](https://www.youtube.com/watch?v=JkGKLILLy0I&t=2970s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Harold Abelson builds streams from [`delay`](https://docs.racket-lang.org/reference/Delayed_Evaluation.html#%28form._%28%28lib._racket%2Fpromise..rkt%29._delay%29%29 "delay in the Racket documentation") and [`force`](https://docs.racket-lang.org/reference/Delayed_Evaluation.html#%28def._%28%28lib._racket%2Fpromise..rkt%29._force%29%29 "force in the Racket documentation"), so that the rest of a list is computed only when it is asked for, in [Lecture 6A, from 49:30](https://www.youtube.com/watch?v=JkGKLILLy0I&t=2970s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

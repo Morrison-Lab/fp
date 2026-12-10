@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:13:45 (PST)
+Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ A function can take any number of arguments and collect the extra ones. Racket c
 
 > **NOTE:**
 >
-> **Definition 1 (Rest parameter)** A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a function is a parameter that holds the rest of the arguments of a call: the arguments left over after the function’s other parameters have each taken one, collected in a list. In Racket it is written after a dot in the function’s header, as `rest` is in `(define (f x . rest) ...)`; the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
+> **Definition 1 (Rest parameter)** A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a function is a parameter that holds the rest of the arguments of a call: the arguments left over after the function’s other parameters have each taken one, collected in a list. In Racket it is written after a dot in the function’s header, as [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is in [`(define (f x . rest) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"); the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
 
 > **NOTE:**
 >
@@ -22,7 +22,7 @@ A function can take any number of arguments and collect the extra ones. Racket c
 >
 > ## Racket
 >
-> The rest parameter `scores` holds the scores as a list, which `length` and `apply` then use like any other list.
+> The rest parameter `scores` holds the scores as a list, which [`length`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._length%29%29 "length in the Racket documentation") and [`apply`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29 "apply in the Racket documentation") then use like any other list.
 >
 > ``` racket
 > (define (describe name . scores)
