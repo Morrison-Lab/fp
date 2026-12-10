@@ -2,7 +2,7 @@
 #### Function in a program, procedure
 
 A **function** in a program [@wikipedia_function_programming],
-also called a **procedure** or a **subroutine**,
+also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **subroutine**,
 is a named piece of code with parameters.
 Applying it to [arguments](#def-argument) runs the code,
 with each parameter standing for its argument,
