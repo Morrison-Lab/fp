@@ -58,3 +58,8 @@ jobs:
       # semantic line breaks and Quarto page structure, and the suite has
       # no per-check fail input to make it warn-only; off until gha has one.
       lint-qmd: false
+      # The English 2nd edition of SICP has no DOI: a Crossref search for
+      # "Structure and Interpretation of Computer Programs Abelson Sussman"
+      # found only reviews, the 1985 edition's JSTOR record and the German
+      # translations (2026-12-10).
+      bib-exclude-keys: abelson1996structure
