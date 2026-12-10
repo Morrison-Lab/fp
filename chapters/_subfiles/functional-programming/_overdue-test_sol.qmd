@@ -1,0 +1,9 @@
+::: {#sol-overdue-test}
+
+The test chooses the date.
+It passes in a list of books and a fixed date, and checks the list that comes back.
+That answer is the same on every run.
+A version that reads the clock returns different answers on different days,
+so its test would have to change the clock or change its expected answer every day.
+
+:::

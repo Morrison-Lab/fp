@@ -1,0 +1,8 @@
+::: {#sol-check-out-pure}
+
+No.
+Changing the stored record is a side effect (@def-side-effect),
+and a pure function has none.
+A function that returns nothing is also useful only for its side effects.
+
+:::

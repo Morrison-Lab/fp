@@ -1,0 +1,7 @@
+::: {#exr-overdue-test}
+#### Testing `overdue`
+
+Suppose `overdue` from @exr-overdue-pure is written as a pure function.
+Give one reason a test of it is easier to write than a test of a version that reads today's date from the computer's clock.
+
+:::

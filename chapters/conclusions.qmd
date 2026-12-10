@@ -12,12 +12,72 @@ format:
 
 {{< include ../latex-macros/macros.qmd >}}
 
+{{< include _subfiles/_racket-setup.qmd >}}
+
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
 This page follows chapter 8, "Conclusions", of @mailund2023functional.
 Its examples and exercises were written for this course, not taken from the book.
+The section on the strengths and costs of functional programming draws on these papers:
+
+- @backus1978liberated;
+- @hughes1989why;
+- @hudak1989conception;
+- @pippenger1997pure and @bird1997haste.
 :::
+
+# Why functional programming? {#sec-why-functional-programming}
+
+{{< include _subfiles/functional-programming/_fp-ideas_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-update_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-strengths_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-costs_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-mixed_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_overdue-pure_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_overdue-pure_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_overdue-test_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_overdue-test_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_check-out-pure_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_check-out-pure_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_check-out-functional_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_check-out-functional_sol.qmd >}}
 
 # Further reading
 

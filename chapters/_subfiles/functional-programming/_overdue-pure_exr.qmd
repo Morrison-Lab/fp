@@ -1,0 +1,10 @@
+::: {#exr-overdue-pure}
+#### Can `overdue` be pure?
+
+A library program has a function `overdue`.
+It takes the list of books a member has borrowed, each with its due date, and today's date.
+It returns the list of those books that are past their due date.
+
+Can `overdue` be written as a pure function (@def-pure-function)?
+
+:::
