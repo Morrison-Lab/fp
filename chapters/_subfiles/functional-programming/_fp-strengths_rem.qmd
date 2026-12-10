@@ -2,15 +2,15 @@
 #### What functional programming does well
 
 - Reasoning by substitution.
-  An expression built from pure functions can be replaced by its value anywhere (@rem-replace-by-value),
+  An expression built from pure functions [can be replaced by its value anywhere](#rem-replace-by-value),
   a property called [referential transparency](https://en.wikipedia.org/wiki/Referential_transparency).
   So a reader can work out what code does one piece at a time,
-  as in evaluation by substitution (@exm-racket-substitution).
+  as in [evaluation by substitution](#exm-racket-substitution).
 - Proofs about programs.
   A recursive function on lists follows the recursive definition of a list,
-  so a proof by structural induction (@mcs:def-structural-induction) can show that it is correct,
+  so a proof by [structural induction](@mcs:def-structural-induction) can show that it is correct,
   and the proof follows the code case by case.
-  A loop that changes variables needs a loop invariant (@mcs:def-loop-invariant),
+  A loop that changes variables needs a [loop invariant](@mcs:def-loop-invariant),
   a statement about the loop's variables that must be found first
   and then proved by induction on the number of passes.
 - Testing.
@@ -19,8 +19,8 @@
   A test that passes once passes every time.
   `next_id` in @exr-next-id, which is not pure, returns a different answer on each call.
 - Reuse by composition.
-  Small functions combine into larger ones, by composition (@mcs:def-composition)
-  and by higher-order functions such as `map` and `filter` (@exm-map-filter).
+  Small functions combine into larger ones, by [composition](@mcs:def-composition)
+  and by higher-order functions such as [`map` and `filter`](#exm-map-filter).
   @hughes1989why argued that this is the main strength of the style:
   higher-order functions and [lazy evaluation](lazy-evaluation.qmd)
   let a program be split into small, reusable parts,
@@ -40,7 +40,7 @@
   so a program can store each result and look it up instead of computing it again.
   This technique is called [memoization](https://en.wikipedia.org/wiki/Memoization);
   the R package [memoise](https://memoise.r-lib.org/) does it for any R function.
-  A function with side effects (@def-side-effect) cannot be cached that way,
+  A function with [side effects](#def-side-effect) cannot be cached that way,
   because skipping a call would skip its side effects.
 - Sharing data.
   Since a value never changes, two data structures can share their common parts safely.
