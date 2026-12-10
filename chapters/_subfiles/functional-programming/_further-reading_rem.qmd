@@ -54,8 +54,7 @@ Textbooks that teach discrete mathematics through a functional language:
   implements each topic as a program in the language [Haskell](https://www.haskell.org/),
   and assumes no experience with functional programming.
   Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor's guide.
-- Kees Doets and Jan van Eijck's *The Haskell Road to Logic, Maths and Programming* (College Publications, 2004),
-  free as a PDF from [the CWI repository](https://ir.cwi.nl/pub/17769/),
+- Kees Doets and Jan van Eijck's [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (College Publications, 2004)
   teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
 - Prabhakar Ragde's [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/),
   free online,
