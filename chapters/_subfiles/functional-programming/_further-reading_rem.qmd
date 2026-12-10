@@ -19,6 +19,11 @@
 - Harold Abelson and Gerald Jay Sussman's
   [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html),
   free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters.
+- Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
+  free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from.
+  Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion,
+  including mapping a procedure across a list;
+  its later chapters go on to macros, continuations and other features this course does not use.
 - [*A Data-Centric Introduction to Computing*](https://dcic-world.org/),
   by Fisler, Krishnamurthi, Lerner and Politz,
   applies recursion and higher-order functions to tables of data,
