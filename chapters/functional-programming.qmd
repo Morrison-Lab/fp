@@ -23,7 +23,21 @@ which teaches functional programming in Scheme, the language Racket grew from.
 Module 9 follows the sections of @mailund2023functional,
 which teaches functional programming in R, that have no counterpart in @abelson1996structure.
 The notes teach each idea in Racket first, and add R beside it.
+The history in "The ideas behind functional programming" draws on @church1936unsolvable, @mccarthy1960recursive and @backus1978liberated.
 :::
+
+# What functional programming is
+
+This section previews the whole style.
+Its terms, such as pure and higher-order functions, are defined on later pages of the notes,
+and each term links ahead to its definition.
+
+{{< include _subfiles/functional-programming/_fp-ideas_rem.qmd >}}
+
+What the style does well and what it costs are weighed in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
+once the notes have taught the ideas that the comparison uses.
+
+{{< slidebreak >}}
 
 # How these notes are organized
 
