@@ -21,7 +21,7 @@
   free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters;
   the modules of these notes follow its chapters 1 to 3.
 - The Racket website's [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket,
-  among them *How to Design Programs*, *Realm of Racket* and *Programming Languages: Application and Interpretation*.
+  among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
 - Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
   free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from.
   Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion,
