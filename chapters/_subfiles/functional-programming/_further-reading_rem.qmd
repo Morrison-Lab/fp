@@ -39,6 +39,12 @@
 - The R Core Team's manual *R Language Definition* describes
   [argument evaluation](https://rstudio.github.io/r-manuals/r-lang/Functions.html),
   the lazy evaluation of the arguments of an R function, in its section on functions.
+- John Hughes's paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) [@hughes1989why]
+  builds numerical methods and a game-playing program from small functions,
+  to show how higher-order functions and lazy evaluation make programs modular.
+- Paul Hudak's survey [*Conception, Evolution, and Application of Functional Programming Languages*](https://doi.org/10.1145/72551.72554) [@hudak1989conception]
+  traces functional languages from the lambda calculus through Lisp and ML to Haskell,
+  and weighs the arguments for the style.
 - Thomas Mailund's [*Functional Programming in R 4*](https://link.springer.com/book/10.1007/978-1-4842-9487-1) (Apress)
   applies functional programming to statistical programming in R.
 

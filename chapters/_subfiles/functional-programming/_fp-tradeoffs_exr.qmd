@@ -1,0 +1,15 @@
+::: {#exr-fp-tradeoffs}
+#### Pure or not?
+
+A program keeps a library's catalog of books and the list of books each member has borrowed.
+It has two functions:
+
+- `overdue`, which takes a member's borrowed books and today's date,
+  and returns the books that are past their due date;
+- `check-out`, which records that a member has borrowed a book.
+
+1. Which of the two can be written as a pure function (@def-pure-function)? Explain.
+2. Give one reason a test of `overdue` is easier to write if it is pure.
+3. Describe how a functional program could do the job of `check-out` without changing any variable.
+
+:::

@@ -1,0 +1,40 @@
+::: {#rem-fp-costs}
+#### What functional programming costs
+
+- Time.
+  Changing one element of an array in memory takes a fixed number of steps, however long the array.
+  Without changing values, a program builds a new structure instead,
+  as `list-set` does in @exm-list-update,
+  and reaching the second element of a list means walking past the first.
+  Nicholas Pippenger proved that the cost can be unavoidable:
+  some tasks that a Lisp program with changeable pairs does in $n$ steps
+  need $\Theta(n \log n)$ steps without them (@mcs:def-big-theta) [@pippenger1997pure].
+  Clever data structures close much of the gap [@okasaki1998purely], but not all of it.
+- Memory.
+  Each new value takes new memory,
+  and a [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) must find and free the old values that nothing uses any more.
+  Garbage collection takes time and can pause a program at moments it does not choose.
+- Input, output and state.
+  A program is useful only if it reads input, prints, saves files or talks to other programs,
+  and each of these is a side effect (@def-side-effect).
+  A program that tracks something that changes,
+  such as a bank balance or the board in a game,
+  must pass the current state into each function and return the new state,
+  which takes more code than changing a variable.
+  Paul Hudak's survey of functional languages lists input, output and state
+  among the problems the field was still working on in 1989 [@hudak1989conception].
+- Deep recursion.
+  A loop written as recursion makes one nested call per step.
+  Unless the call is a tail call ([tail recursion](tail-recursion.qmd)),
+  each step holds memory until the steps after it finish,
+  so a long input can use up the memory set aside for calls.
+  R, for example, stops with an error once evaluation nests more than 5000 expressions deep
+  (the default of its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html)).
+  An error deep in a recursion also gives a long trace of nested calls to read.
+- Learning.
+  A programmer used to changing variables in loops
+  can find recursion, higher-order functions and functions as values unfamiliar at first.
+  Some algorithms are also written most naturally as a sequence of changes,
+  such as shuffling an array in place or updating a table of counts.
+
+:::
