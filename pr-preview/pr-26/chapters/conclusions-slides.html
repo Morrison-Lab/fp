@@ -334,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:36:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 03:31:29 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -451,6 +451,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 <p>At the other end, <a href="https://www.haskell.org/">Haskell</a> keeps every function pure, and marks in each function’s type whether it does input or output.</p>
 <p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
+<div class="videos">
+<p>The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in <a href="https://www.youtube.com/watch?v=k8X2nGGiut4&amp;t=640s">More on Functional Programming, from 10:40</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="exr-overdue-pure" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Can <code>overdue</code> be pure?)</strong></span> A library program has a function <code>overdue</code>. It takes the list of books a member has borrowed, each with its due date, and today’s date. It returns the list of those books that are past their due date.</p>
@@ -490,7 +493,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, free online, teaches functional programming in Lean 4 to readers who already program. It goes beyond this course, into type classes, monads and dependent types, and its interludes connect the programs to the proofs Lean checks.</li>
 <li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
 <li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
-<li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a>, free online, teaches recursion, higher-order procedures, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and lists in Scheme, in its first two chapters.</li>
+<li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure">(<a href="#/references" role="doc-biblioref" onclick="">Abelson et al. 1996</a>)</span>, free online, teaches recursion, higher-order procedures, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.</li>
+<li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
 <li>Dorai Sitaram’s <a href="https://ds26gte.github.io/tyscheme/"><em>Teach Yourself Scheme in Fixnum Days</em></a>, free online, is a short, practical introduction to <a href="https://www.scheme.org/">Scheme</a>, the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.</li>
 <li>
 <a href="https://dcic-world.org/"><em>A Data-Centric Introduction to Computing</em></a>, by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.</li>
@@ -513,6 +517,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-aniva2025cs99" class="csl-entry" role="listitem">
 Aniva, Leni, and Abdalrhman Mohamed. 2025. <em><span>CS</span> 99: Functional Programming and Theorem Proving in <span>Lean</span> 4</em>. Stanford University. <a href="https://web.stanford.edu/class/cs99/">https://web.stanford.edu/class/cs99/</a>.
 </div>
@@ -539,6 +546,9 @@ Okasaki, Chris. 1998. <em>Purely Functional Data Structures</em>. Cambridge Univ
 </div>
 <div id="ref-pippenger1997pure" class="csl-entry" role="listitem">
 Pippenger, Nicholas. 1997. <span>“Pure Versus Impure <span>Lisp</span>.”</span> <em><span>ACM</span> Transactions on Programming Languages and Systems</em> 19 (2): 223–38. <a href="https://doi.org/10.1145/244795.244798">https://doi.org/10.1145/244795.244798</a>.
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
 </div>
 <div id="ref-wickham2019advanced" class="csl-entry" role="listitem">
 Wickham, Hadley. 2019. <em>Advanced <span>R</span></em>. 2nd ed. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9781351201315">https://doi.org/10.1201/9781351201315</a>.

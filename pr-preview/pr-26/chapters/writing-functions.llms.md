@@ -6,11 +6,11 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 02:36:03 (PST)
+Last modified: 2026-12-10 03:31:29 (PST)
 
 > **NOTE:**
 >
-> This page follows section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. The book has no section on cases; [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") are here because a function definition needs them early.
+> This page follows sections 1.1.1 to 1.1.6 of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. Abelson et al. ([1996](#ref-abelson1996structure)) covers cases in section 1.1.6, “Conditional Expressions and Predicates”; Mailund ([2023](#ref-mailund2023functional)) has no section on them.
 
 # 1 Expressions
 
@@ -56,6 +56,10 @@ Last modified: 2026-12-10 02:36:03 (PST)
 > - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
 >
 > Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: [`(* (+ 2 3) 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") adds first, and [`(+ 2 (* 3 4))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") multiplies first.
+>
+> > **NOTE:**
+> >
+> > Harold Abelson types numbers, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -169,6 +173,10 @@ Last modified: 2026-12-10 02:36:03 (PST)
 > ```
 >
 > The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+>
+> > **NOTE:**
+> >
+> > Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -343,6 +351,10 @@ Last modified: 2026-12-10 02:36:03 (PST)
 - [Definition 5 (`if` and `cond`)](#def-if-cond)
 
 # References
+
+Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 
