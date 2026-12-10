@@ -27,8 +27,8 @@ Authoritative style guides:
 - `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output;
   vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
   and `Morrison-Lab/racket-doc-links`, which links each Racket name in inline code and racket code blocks to its definition in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R.
-  Its name table is built from Racket's own documentation index;
-  it moves to its own repository once that exists, so the other sites can add it with `quarto add`
+  (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
+  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `mcs/` --- git submodule of [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs), whose shared subfiles (`mcs/_subfiles/...`) the chapters include rather than copy;
   excluded from the render (`!mcs/`)

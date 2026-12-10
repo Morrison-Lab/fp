@@ -21,9 +21,10 @@ let-values, let*-values, letrec-values, letrec-syntaxes+values, let/ec,
 let/cc, for, for* and the for/ and for*/ forms (not the /derived ones),
 struct and define-struct. It does not expand macros, so a name bound by any
 other form, such as a match pattern or another define- form, still links.
-Quoted data and vectors bind nothing. Here-strings and escaped identifiers
-(|a b|) are not read. This is page-wide: a chunk that uses the built-in
-before a later chunk rebinds the name loses its link too.
+Quoted and quasiquoted data and vectors bind nothing, even in an unquote.
+Here-strings and escaped identifiers (|a b|) are not read. This is
+page-wide: a chunk that uses the built-in before a later chunk rebinds the
+name loses its link too.
 
 The identifier -> URL table, racket-doc-links.json, is built by
 tools/build-map.rkt in https://github.com/Morrison-Lab/racket-doc-links
@@ -97,6 +98,19 @@ local DELIM = "[%s%(%)%[%]{}\",'`;|]"
 local OPEN = { ["("] = true, ["["] = true, ["{"] = true }
 local CLOSE = { [")"] = true, ["]"] = true, ["}"] = true }
 
+local function fold_case(d)
+  if d.sym then
+    d.sym = d.sym:lower()
+  end
+  for _, x in ipairs(d.list or {}) do
+    fold_case(x)
+  end
+  if d.quote then
+    fold_case(d.quote)
+  end
+  return d
+end
+
 local function read_datums(text)
   local i, n = 1, #text
   local read
@@ -165,9 +179,11 @@ local function read_datums(text)
       return {}
     end
     if two == "#\\" then
-      -- #\a, #\; or #\space: one character, then any letters or digits.
+      -- #\a, #\; or #\space: one character, and a name such as space or
+      -- u0041 only when that character is a letter.
+      local first = text:sub(i + 2, i + 2)
       i = i + 3
-      while i <= n and text:sub(i, i):match("%w") do
+      while first:match("%a") and i <= n and text:sub(i, i):match("%w") do
         i = i + 1
       end
       return {}
@@ -177,11 +193,7 @@ local function read_datums(text)
       if text:sub(i - 1, i - 1) == "," and text:sub(i, i) == "@" then
         i = i + 1
       end
-      local inner = read() or {}
-      if c == "," then
-        return { unquote = inner } -- code again, inside a quasiquote
-      end
-      return { quote = inner, quasi = c == "`" }
+      return { quote = read() or {} }
     end
     local j = i
     while j <= n and not text:sub(j, j):match(DELIM) do
@@ -192,8 +204,19 @@ local function read_datums(text)
     end
     local token = text:sub(i, j - 1)
     i = j
-    if token:sub(1, 1) == "#" and OPEN[text:sub(i, i)] then
-      return { quote = read() or {} } -- #hash(...), #s(...): data
+    if token == "#cs" then
+      return read() or {} -- a case-sensitivity prefix: the datum is code
+    end
+    if token == "#ci" then
+      return fold_case(read() or {}) -- #ci(DEFINE X 1) is (define x 1)
+    end
+    if token == "#&" or (OPEN[text:sub(i, i)] and (token:match("^#hash")
+        or token == "#s" or token:match("^#f[lx]") or token:match("^#%d+$"))) then
+      return { quote = read() or {} } -- #&box, #hash(..), #s(..), #3(..): data
+    end
+    if token:sub(1, 1) == "#" and text:sub(i, i) == '"' then
+      read() -- #"bytes", #rx"...", #px"...": the string is part of the token
+      return {}
     end
     if token:sub(1, 2) == "#:" then
       return { kw = token }
@@ -220,8 +243,8 @@ end
 local function add_uses(d, used)
   if d.sym then
     used[d.sym] = true
-  elseif d.quote or d.unquote then
-    add_uses(d.quote or d.unquote, used)
+  elseif d.quote then
+    add_uses(d.quote, used)
   elseif d.list then
     for _, x in ipairs(d.list) do
       add_uses(x, used)
@@ -241,11 +264,25 @@ local function bind_formals(d, bound)
     return
   end
   bind(d, bound)
+  local after_dot = false
   for _, x in ipairs(d.list or {}) do
     bind(x, bound)
-    if x.list then
+    if x.list and after_dot then
+      bind_formals(x, bound) -- (x . (y z)) is (x y z)
+    elseif x.list then
       bind(x.list[1], bound) -- [y default]: the default is a use
     end
+    after_dot = x.sym == "."
+  end
+end
+
+-- Every name in a syntax-rules pattern, nested lists included.
+local function bind_pattern(d, bound)
+  if d.sym and d.sym ~= "..." and d.sym ~= "_" then
+    bind(d, bound)
+  end
+  for _, x in ipairs(d.list or {}) do
+    bind_pattern(x, bound)
   end
 end
 
@@ -258,13 +295,7 @@ local function bind_header(d, bound)
     bind(d, bound)
   elseif d.list then
     bind_header(d.list[1], bound)
-    for k = 2, #d.list do
-      local x = d.list[k]
-      bind(x, bound)
-      if x.list then
-        bind(x.list[1], bound)
-      end
-    end
+    bind_formals({ list = { table.unpack(d.list, 2) } }, bound)
   end
 end
 
@@ -272,7 +303,7 @@ end
 -- Clause keywords that take no argument, and ones whose argument is a name
 -- the form binds (for/foldr). Any other keyword takes one expression.
 local NO_ARG_KEYWORDS = { ["#:delay"] = true }
-local NAMING_KEYWORDS = { ["#:delay-as"] = true, ["#:delay-with"] = true }
+local NAMING_KEYWORDS = { ["#:delay-as"] = true }
 
 local function bind_clauses(d, bound)
   local items = d and d.list or {}
@@ -316,7 +347,8 @@ end
 
 -- Struct options that name something the struct defines.
 local NAMING_OPTIONS = { ["#:constructor-name"] = true,
-  ["#:extra-constructor-name"] = true, ["#:name"] = true }
+  ["#:extra-constructor-name"] = true, ["#:name"] = true,
+  ["#:extra-name"] = true }
 
 -- (struct name [super] (field ...) option ...), or define-struct with
 -- (name super): binds the type name, name?, struct:name, each name-field and
@@ -332,72 +364,64 @@ local function bind_struct(items, bound, is_define_struct)
   if not name then
     return
   end
-  for _, n in ipairs({ name, name .. "?", "struct:" .. name }) do
-    bound[n] = true
-  end
-  if is_define_struct then
-    bound["make-" .. name] = true
-  end
   local k = 3
   if items[k] and items[k].sym then
     k = k + 1 -- struct's super type
   end
-  for _, f in ipairs(items[k] and items[k].list or {}) do
-    local field = f.sym or (f.list and f.list[1] and f.list[1].sym)
-    if field then
-      bound[name .. "-" .. field] = true
-      bound["set-" .. name .. "-" .. field .. "!"] = true
+  local fields = items[k] and items[k].list or {}
+  -- Each option and the name it gives, if any.
+  local options = {}
+  for j = k + 1, #items do
+    local x = items[j]
+    if x.kw then
+      local nxt = items[j + 1]
+      options[x.kw] = nxt and nxt.sym or true
     end
   end
-  k = k + 1
-  while items[k] do
-    local x = items[k]
-    k = k + 1
-    if x.kw and NAMING_OPTIONS[x.kw] then
-      bind(items[k], bound)
+  local function add(n)
+    if type(n) == "string" then
+      bound[n] = true
     end
+  end
+  -- The value bindings: the constructor, predicate, accessors and mutators.
+  if not options["#:omit-define-values"] then
+    local constructor = options["#:constructor-name"]
+    if constructor == nil then
+      constructor = is_define_struct and ("make-" .. name) or name
+    end
+    add(constructor)
+    add(options["#:extra-constructor-name"])
+    add(name .. "?")
+    add("struct:" .. name)
+    for _, f in ipairs(fields) do
+      local field = f.sym or (f.list and f.list[1] and f.list[1].sym)
+      if field then
+        add(name .. "-" .. field)
+        local mutable = options["#:mutable"]
+        for _, o in ipairs(f.list or {}) do
+          mutable = mutable or o.kw == "#:mutable"
+        end
+        if mutable then
+          add("set-" .. name .. "-" .. field .. "!")
+        end
+      end
+    end
+  end
+  -- The syntax bindings: the type's name (or #:name's) and #:extra-name's.
+  if not options["#:omit-define-syntaxes"] then
+    add(options["#:name"] == nil and name or options["#:name"])
+    add(options["#:extra-name"])
   end
 end
 
 -- Find the names a form binds, from its structure, then walk its
 -- subexpressions, but not its binding positions, which are names, not code.
--- The unquoted parts of quasiquoted data, which are code.
-local function unquoted(d, out)
-  if d.unquote then
-    out[#out + 1] = d.unquote
-  elseif d.quote then
-    unquoted(d.quote, out)
-  elseif d.list then
-    for _, x in ipairs(d.list) do
-      unquoted(x, out)
-    end
-  end
-  return out
-end
-
 local function add_binders(d, bound)
-  if d.unquote then
-    return add_binders(d.unquote, bound)
-  end
-  if d.quote then
-    if d.quasi then
-      for _, x in ipairs(unquoted(d.quote, {})) do
-        add_binders(x, bound)
-      end
-    end
-    return
-  end
-  if not d.list then
-    return
+  if d.quote or not d.list then
+    return -- quoted and quasiquoted data, unquotes included, bind nothing
   end
   local items = d.list
   local head = items[1] and items[1].sym
-  if head == "quasiquote" or head == "quasisyntax" then
-    for _, x in ipairs(unquoted({ list = { table.unpack(items, 2) } }, {})) do
-      add_binders(x, bound)
-    end
-    return
-  end
   if QUOTE_FORMS[head] then
     return
   end
@@ -450,12 +474,12 @@ local function add_binders(d, bound)
     end
   end
 
-  if DEFINE_FORMS[head] then
+  if head == "define-syntax-rule" then
+    bind_pattern(items[2] or {}, bound) -- its body is a template, not code
+  elseif DEFINE_FORMS[head] then
     bind_header(items[2], bound)
-    if head ~= "define-syntax-rule" then -- its body is a template, not code
-      default_exprs(items[2], true)
-      rest(3)
-    end
+    default_exprs(items[2], true)
+    rest(3)
   elseif head == "define-values" then
     bind_formals(items[2], bound)
     rest(3)
@@ -514,7 +538,22 @@ local function add_binders(d, bound)
       k = k + 2
     end
     if head:match("/fold") or head:match("/lists") then
-      bind_clauses(items[k], bound) -- the accumulators or result names
+      -- The accumulators or result names. With a custom #:delay-with,
+      -- for/foldr leaves the accumulators unbound in the body.
+      local custom_delay = false
+      for _, x in ipairs(items[k] and items[k].list or {}) do
+        custom_delay = custom_delay or x.kw == "#:delay-with"
+      end
+      if not custom_delay then
+        bind_clauses(items[k], bound)
+      else
+        local acc = items[k].list
+        for j, x in ipairs(acc) do
+          if x.kw == "#:delay-as" then
+            bind(acc[j + 1], bound)
+          end
+        end
+      end
       clause_exprs(items[k])
       k = k + 1
     end
