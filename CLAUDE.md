@@ -26,7 +26,9 @@ Authoritative style guides:
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
 - `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output;
   vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
-  and `Morrison-Lab/racket-doc-links`, which links each Racket name in inline code and racket code blocks to its definition in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R.
+  and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
+  names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
+  a name the page binds itself is not linked
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
