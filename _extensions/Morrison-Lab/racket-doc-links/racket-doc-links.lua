@@ -13,9 +13,15 @@ racket-doc-links filter: link Racket identifiers to the Racket documentation.
 A name the page binds itself (with define, lambda, let and the like) is not
 linked anywhere on the page: the racket engine replays a page's chunks in
 order, so such a name means the page's own definition, not the built-in.
+The binders are found by patterns, not by expanding the code, so this is
+page-wide: a chunk that uses the built-in before a later chunk rebinds the
+name loses its link too, and a `[name ...]` cond or match clause counts as a
+binding (except `else`).
 
 The identifier -> URL table, racket-doc-links.json, is built by
-tools/build-map.rkt from Racket's own documentation index.
+tools/build-map.rkt in https://github.com/Morrison-Lab/racket-doc-links
+from Racket's own documentation index, and tools/check-map.py there checks
+every URL against an installed copy of the documentation.
 
 Settings, in document or project metadata (all optional):
 
@@ -97,7 +103,10 @@ local function add_binders(text, bound)
   end
   -- let-style bindings [name expr], and named let.
   for name in text:gmatch("%[(" .. IDENT .. ")%s") do
-    bound[name] = true
+    -- [else ...] ends a cond or case, it binds nothing.
+    if name ~= "else" then
+      bound[name] = true
+    end
   end
   for name in text:gmatch("%(let%*?%s+(" .. IDENT .. ")%s") do
     bound[name] = true
