@@ -7,7 +7,8 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "Bringing the Functions Together" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+This page will follow section 2.2.3, "Sequences as Conventional Interfaces", of @abelson1996structure,
+and section "Bringing the Functions Together" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::

@@ -1,13 +1,13 @@
 ::: {#rem-fp-costs}
-#### What functional programming costs
+#### What functional programming does less well
 
 - Time.
   Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array.
   Without changing values, a program builds a new structure instead,
   and copies the part before the change, as `list-set` does in @exm-list-update.
-  @pippenger1997pure proved that some of this cost cannot be avoided.
+  @pippenger1997pure proved that some of this extra time cannot be avoided.
   He gave a task that a Lisp program with changeable pairs does in $n$ steps,
-  and showed that a pure Lisp program that evaluates eagerly needs $\Theta(n \log n)$ steps for it (@mcs:def-big-theta),
+  and showed that a pure Lisp program that evaluates eagerly needs [$\Theta(n \log n)$](@mcs:def-big-theta) steps for it,
   when the program must answer each input before reading the next.
   @bird1997haste then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](lazy-evaluation.qmd),
   and @okasaki1998purely designs pure data structures that come close to their changeable counterparts.
@@ -24,7 +24,7 @@
   - saves files;
   - talks to other programs.
 
-  Each of these is a side effect (@def-side-effect).
+  Each of these is a [side effect](#def-side-effect).
   A program that tracks something that changes,
   such as a bank balance or the board in a game,
   must pass the current state into each function and return the new state,
@@ -33,13 +33,13 @@
   among the open research areas of functional languages.
 - Deep recursion.
   A loop written as recursion makes one nested call per step.
-  A language that does not reuse memory for tail calls ([tail recursion](tail-recursion.qmd))
+  A language that does not reuse memory for [tail calls](tail-recursion.qmd)
   keeps every step's call open until the steps after it finish,
-  so a long input can use up the memory set aside for calls,
-  the [call stack](https://en.wikipedia.org/wiki/Call_stack).
+  so a long input can use up the [call stack](https://en.wikipedia.org/wiki/Call_stack),
+  the memory set aside for calls.
   R is one such language:
-  it stops with an error once evaluation nests more than 5000 expressions deep
-  (the default of its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html)),
+  it stops with an error once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows,
+  which is 5000 expressions by default,
   tail calls included,
   unless the function uses the experimental [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) of R 4.4 and later.
   Racket [reuses that memory for tail calls](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29).

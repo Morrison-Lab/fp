@@ -1,0 +1,22 @@
+---
+title: "Quotation and symbols"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section 2.3.1, "Quotation", of @abelson1996structure,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+Quoting an expression, as in `'(+ 1 2)`, makes it data rather than code:
+a list of the symbol `+` and two numbers, which a program can take apart and inspect.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

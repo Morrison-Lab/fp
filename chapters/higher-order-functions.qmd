@@ -17,8 +17,9 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows chapter 5, "Higher-Order Functions", of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from the book.
+This page follows section 1.3.1, "Procedures as Arguments", of @abelson1996structure,
+and chapter 5, "Higher-Order Functions", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
 It takes the place of the chapter's opening, before its first section.
 :::
 

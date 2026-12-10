@@ -7,13 +7,23 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "The General Sequence Object in R Is a List" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
+This page will follow section 2.2.1, "Representing Sequences", of @abelson1996structure,
+and section "The General Sequence Object in R Is a List" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::
 
 Racket's `list` and R's `list` hold values of any type in order;
 `filter`, `map` and `reduce` take them as input.
+
+::: {.videos}
+Matthew Flatt shows how Racket represents lists
+in [Representing lists](https://www.youtube.com/watch?v=Y0TCjQ9XyKA) (5 min) [@flatt2014htdplight].
+
+The Functional Craft of Programming takes lists apart with `car` and `cdr`
+and builds them with `cons`,
+in [Racket Programming Part 1, from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s) [@functionalcraft2025racket].
+:::
 
 
 # References {.unnumbered}

@@ -1,0 +1,22 @@
+---
+title: "Lists of lists"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section 2.2.2, "Hierarchical Structures", of @abelson1996structure,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A list whose elements may themselves be lists is a tree;
+a function that recurs on the elements, and on their elements in turn, walks the whole tree.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
