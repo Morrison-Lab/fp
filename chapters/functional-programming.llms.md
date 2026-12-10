@@ -6,11 +6,11 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 02:31:48 (PST)
+Last modified: 2026-12-10 02:43:15 (PST)
 
 > **NOTE:**
 >
-> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. The modules and their pages follow the chapters and sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R; these notes teach it in Racket first, and add R beside it. The history in “The ideas behind functional programming” draws on Church ([1936](#ref-church1936unsolvable)), McCarthy ([1960](#ref-mccarthy1960recursive)) and Backus ([1978](#ref-backus1978liberated)).
+> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. ([1996](#ref-abelson1996structure)), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in Abelson et al. ([1996](#ref-abelson1996structure)). The notes teach each idea in Racket first, and add R beside it. The history in “The ideas behind functional programming” draws on Church ([1936](#ref-church1936unsolvable)), McCarthy ([1960](#ref-mccarthy1960recursive)) and Backus ([1978](#ref-backus1978liberated)).
 
 # 1 What functional programming is
 
@@ -33,16 +33,18 @@ What the style does well and what it costs are weighed in [Why functional progra
 
 # 2 How these notes are organized
 
-Each module of these notes is one chapter of Mailund ([2023](#ref-mailund2023functional)), and each page of a module is one section of that chapter. A page marked “Planned page” has no notes yet.
+Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
 1.  Introduction (this page)
-2.  Functions: [writing functions](../chapters/writing-functions.llms.md), [named and default parameters](../chapters/named-default-parameters.llms.md), [any number of arguments](../chapters/rest-parameters.llms.md), [lazy evaluation](../chapters/lazy-evaluation.llms.md), [functions without names](../chapters/anonymous-functions.llms.md), [vectorized functions](../chapters/vectorized-functions.llms.md), [infix operators](../chapters/infix-operators.llms.md), [replacement functions](../chapters/replacement-functions.llms.md)
-3.  Pure functional programming: [writing pure functions](../chapters/pure-functions.llms.md), [recursion as loops](../chapters/recursion-as-loops.llms.md), [the structure of a recursive function](../chapters/recursive-functions.llms.md), [tail recursion](../chapters/tail-recursion.llms.md), [runtime of recursion](../chapters/recursion-runtime.llms.md)
-4.  Scope and closures: [environments and functions](../chapters/environments.llms.md), [environment chains](../chapters/environment-chains.llms.md), [scope, lazy evaluation and defaults](../chapters/scope-lazy-defaults.llms.md), [nested functions](../chapters/nested-functions.llms.md), [closures](../chapters/closures.llms.md), [reaching outside the innermost scope](../chapters/outer-scope.llms.md), [lexical and dynamic scope](../chapters/lexical-dynamic-scope.llms.md)
-5.  Higher-order functions: [functions as values](../chapters/higher-order-functions.llms.md), [currying](../chapters/currying.llms.md), [binding parameters](../chapters/parameter-binding.llms.md), [continuation-passing style](../chapters/continuation-passing-style.llms.md), [thunks and trampolines](../chapters/thunks-trampolines.llms.md)
-6.  Filter, map and reduce: [lists](../chapters/lists.llms.md), [filtering](../chapters/filtering.llms.md), [mapping](../chapters/mapping.llms.md), [reducing](../chapters/reducing.llms.md), [all three together](../chapters/filter-map-reduce.llms.md), [the apply family](../chapters/apply-family.llms.md), [purrr](../chapters/purrr.llms.md)
-7.  Point-free programming: [function composition](../chapters/function-composition.llms.md), [pipelines](../chapters/pipelines.llms.md)
-8.  [Conclusions](../chapters/conclusions.llms.md)
+2.  The elements of programming (section 1.1): [writing functions](../chapters/writing-functions.llms.md), [writing pure functions](../chapters/pure-functions.llms.md), [nested functions](../chapters/nested-functions.llms.md)
+3.  Procedures and the processes they generate (section 1.2): [the structure of a recursive function](../chapters/recursive-functions.llms.md), [tail recursion](../chapters/tail-recursion.llms.md), [tree recursion](../chapters/tree-recursion.llms.md), [runtime of recursion](../chapters/recursion-runtime.llms.md)
+4.  Higher-order functions (section 1.3): [functions as values](../chapters/higher-order-functions.llms.md), [functions without names](../chapters/anonymous-functions.llms.md), [environments and functions](../chapters/environments.llms.md), [closures](../chapters/closures.llms.md), [currying](../chapters/currying.llms.md), [binding parameters](../chapters/parameter-binding.llms.md), [function composition](../chapters/function-composition.llms.md)
+5.  Lists and sequences (section 2.2): [lists](../chapters/lists.llms.md), [mapping](../chapters/mapping.llms.md), [lists of lists](../chapters/hierarchical-data.llms.md), [filtering](../chapters/filtering.llms.md), [reducing](../chapters/reducing.llms.md), [all three together](../chapters/filter-map-reduce.llms.md)
+6.  Symbolic data (section 2.3): [quotation and symbols](../chapters/quotation.llms.md), [sets as lists and trees](../chapters/representing-sets.llms.md)
+7.  Local state and the environment model (sections 3.1 and 3.2): [local state](../chapters/local-state.llms.md), [environment chains](../chapters/environment-chains.llms.md), [lexical and dynamic scope](../chapters/lexical-dynamic-scope.llms.md)
+8.  Streams and delayed evaluation (section 3.5): [lazy evaluation](../chapters/lazy-evaluation.llms.md), [thunks and trampolines](../chapters/thunks-trampolines.llms.md)
+9.  More from functional programming in R: [named and default parameters](../chapters/named-default-parameters.llms.md), [any number of arguments](../chapters/rest-parameters.llms.md), [vectorized functions](../chapters/vectorized-functions.llms.md), [infix operators](../chapters/infix-operators.llms.md), [replacement functions](../chapters/replacement-functions.llms.md), [recursion as loops](../chapters/recursion-as-loops.llms.md), [scope, lazy evaluation and defaults](../chapters/scope-lazy-defaults.llms.md), [reaching outside the innermost scope](../chapters/outer-scope.llms.md), [continuation-passing style](../chapters/continuation-passing-style.llms.md), [the apply family](../chapters/apply-family.llms.md), [purrr](../chapters/purrr.llms.md), [pipelines](../chapters/pipelines.llms.md)
+10. [Conclusions](../chapters/conclusions.llms.md)
 
 # 3 Racket
 
@@ -62,6 +64,8 @@ Each module of these notes is one chapter of Mailund ([2023](#ref-mailund2023fun
 > Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) ([Cain 2008](#ref-cain2008cs107videos)).
 
 # References
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Backus, John. 1978. “Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs.” *Communications of the ACM* 21 (8): 613–41. <https://doi.org/10.1145/359576.359579>.
 

@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:48 (PST)
+Last modified: 2026-12-10 02:43:15 (PST)
 
 > **NOTE:**
 >
-> This page follows section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. Local names with `let`, which the course used to teach beside `lambda`, are now on [Environments and functions](../chapters/environments.llms.md).
+> This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. Local names with `let`, which the course used to teach beside `lambda`, are now on [Environments and functions](../chapters/environments.llms.md).
 
 # 1 Anonymous functions
 
@@ -72,6 +72,8 @@ Last modified: 2026-12-10 02:31:48 (PST)
 - [Definition 1 (`lambda`)](#def-lambda)
 
 # References
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Cain, Jerry. 2008. *Programming Paradigms (Stanford CS107), Lectures 19–23*. Stanford Engineering Everywhere. <https://see.stanford.edu/Course/CS107>.
 

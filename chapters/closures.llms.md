@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:48 (PST)
+Last modified: 2026-12-10 02:43:15 (PST)
 
 > **NOTE:**
 >
-> This page follows section “Closures” of chapter 4, “Scope and Closures”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book.
+> This page follows section 1.3.4, “Procedures as Returned Values”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Closures” of chapter 4, “Scope and Closures”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book.
 
 > **NOTE:**
 >
@@ -35,6 +35,8 @@ Last modified: 2026-12-10 02:31:48 (PST)
 > ```
 
 # References
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 

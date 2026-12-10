@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:31:48 (PST)
+Last modified: 2026-12-10 02:43:15 (PST)
 
 > **NOTE:**
 >
-> This page follows section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book.
+> This page follows section 1.1.5, “The Substitution Model for Procedure Application”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book.
 
 # 1 Pure functions
 
@@ -69,6 +69,8 @@ Last modified: 2026-12-10 02:31:48 (PST)
 - [Definition 3 (Functional programming)](#def-functional-programming)
 
 # References
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 

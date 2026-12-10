@@ -6,11 +6,11 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 02:31:48 (PST)
+Last modified: 2026-12-10 02:43:15 (PST)
 
 > **NOTE:**
 >
-> This page follows section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. The book has no section on cases; `if` and `cond` are here because a function definition needs them early.
+> This page follows sections 1.1.1 to 1.1.6 of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. Abelson et al. ([1996](#ref-abelson1996structure)) covers cases in section 1.1.6, “Conditional Expressions and Predicates”; Mailund ([2023](#ref-mailund2023functional)) has no section on them.
 
 # 1 Expressions
 
@@ -343,6 +343,8 @@ Last modified: 2026-12-10 02:31:48 (PST)
 - [Definition 5 (`if` and `cond`)](#def-if-cond)
 
 # References
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 
