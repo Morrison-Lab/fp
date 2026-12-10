@@ -18,7 +18,7 @@ and the size of that tree sets how long the function takes.
 
 ::: {.videos}
 Gerald Jay Sussman traces the tree of calls that the recursive Fibonacci function makes,
-in [Lecture 1B](https://www.youtube.com/watch?v=V_7mmwpgJHU) ([from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s)) [@abelson1986sicpvideos].
+in [Lecture 1B, from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s) [@abelson1986sicpvideos].
 :::
 
 

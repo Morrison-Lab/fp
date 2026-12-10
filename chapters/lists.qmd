@@ -22,7 +22,7 @@ in [Representing lists](https://www.youtube.com/watch?v=Y0TCjQ9XyKA) (5 min) [@f
 
 The Functional Craft of Programming takes lists apart with `car` and `cdr`
 and builds them with `cons`,
-in [Racket Programming Part 1](https://www.youtube.com/watch?v=CLPphLbBP7w) ([from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s)) [@functionalcraft2025racket].
+in [Racket Programming Part 1, from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s) [@functionalcraft2025racket].
 :::
 
 
