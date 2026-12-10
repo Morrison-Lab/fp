@@ -6,13 +6,15 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 02:00:12 (PST)
+Last modified: 2026-12-10 02:20:53 (PST)
 
 > **NOTE:**
 >
 > Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. The modules and their pages follow the chapters and sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R; these notes teach it in Racket first, and add R beside it. The history in “The ideas behind functional programming” draws on Church ([1936](#ref-church1936unsolvable)), McCarthy ([1960](#ref-mccarthy1960recursive)) and Backus ([1978](#ref-backus1978liberated)).
 
 # 1 What functional programming is
+
+This section previews the whole style. Its terms, such as pure and higher-order functions, are defined on later pages of the notes, and each term links ahead to its definition.
 
 > **NOTE:**
 >

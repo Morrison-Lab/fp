@@ -4,21 +4,25 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:00:12 (PST)
+Last modified: 2026-12-10 02:20:53 (PST)
 
 > **NOTE:**
 >
-> This page will follow section “The”Gobble Up Everything Else” Parameter: “…”” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)), with examples in Racket and R. It has no notes yet.
+> This page will follow section “The”Gobble Up Everything Else” Parameter: “…”” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)), with examples in Racket and R. So far it has only a definition and one example.
 
 A function can take any number of arguments and collect the extra ones. Racket collects them in a list held by a [rest parameter](#def-rest-parameter); R passes them on with [`...`](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Dot_002ddot_002ddot).
 
 > **NOTE:**
 >
-> **Definition 1 (Rest parameter)** A **[rest](https://en.wiktionary.org/wiki/rest) parameter** of a function is a parameter that holds the rest of the arguments of a call: the arguments left over after the function’s other parameters have each taken one, collected in a list. In Racket it is written after a dot in the function’s header, as `rest` is in `(define (f x . rest) ...)`; the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
+> **Definition 1 (Rest parameter)** A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a function is a parameter that holds the rest of the arguments of a call: the arguments left over after the function’s other parameters have each taken one, collected in a list. In Racket it is written after a dot in the function’s header, as `rest` is in `(define (f x . rest) ...)`; the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
 
 > **NOTE:**
 >
-> **Example 1 (A rest parameter)** `describe` takes one name and then any number of scores. Its rest parameter `scores` holds the scores as a list, which `length` and `apply` then use like any other list.
+> **Example 1 (A rest parameter)** `describe` takes one name and then any number of scores, and returns the name, how many scores it got, and their sum.
+>
+> ## Racket
+>
+> The rest parameter `scores` holds the scores as a list, which `length` and `apply` then use like any other list.
 >
 > ``` racket
 > (define (describe name . scores)
@@ -30,6 +34,26 @@ A function can take any number of arguments and collect the extra ones. Racket c
 > ```
 >
 > The first call gives `scores` the list `'(90 85 77)`; the second gives it the empty list, so the count and the sum are both 0.
+>
+> ## R
+>
+> R collects the extra arguments in [`...`](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Dot_002ddot_002ddot), which is not a list but can be passed on to another function, as `sum(...)` does here. [`...length()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/dots.html) counts its elements.
+>
+> ``` downlit
+> describe <- function(name, ...) {
+>   list(name, ...length(), sum(...))
+> }
+> str(describe("Ada", 90, 85, 77))
+> #> List of 3
+> #>  $ : chr "Ada"
+> #>  $ : int 3
+> #>  $ : num 252
+> str(describe("Alan"))
+> #> List of 3
+> #>  $ : chr "Alan"
+> #>  $ : int 0
+> #>  $ : int 0
+> ```
 
 # Definitions on this page
 
