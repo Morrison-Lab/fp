@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-09 17:44:28 (PST)
+Last modified: 2026-12-09 18:03:17 (PST)
 
 > **NOTE:**
 >
@@ -49,7 +49,7 @@ Last modified: 2026-12-09 17:44:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Racket expression, prefix notation)** A **Racket expression** ([Definition: Expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression)) is one of:
+> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition: Expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression)) is one of:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or `+`;
@@ -104,7 +104,7 @@ Last modified: 2026-12-09 17:44:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Function in a program, procedure)** A **function** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **procedure** or a **subroutine**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> **Definition 2 (Function in a program, procedure)** A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >

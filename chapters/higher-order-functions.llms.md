@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 17:44:28 (PST)
+Last modified: 2026-12-09 18:03:17 (PST)
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ Last modified: 2026-12-09 17:44:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Higher-order function)** A **higher-order function** ([Wikipedia contributors 2026](#ref-wikipedia_higher_order_function)) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
+> **Definition 1 (Higher-order function)** A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** ([Wikipedia contributors 2026](#ref-wikipedia_higher_order_function)) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
 
 In mathematics, a higher-order function that takes functions to functions, such as the [derivative](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-operator), is an [operator](https://morrison-lab.github.io/mcs/chapters/functions.html#def-operator), and one that takes functions to numbers, such as [evaluation and integration](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-functional), is a [functional](https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional).
 

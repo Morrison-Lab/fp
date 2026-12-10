@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 17:44:28 (PST)
+Last modified: 2026-12-09 18:03:17 (PST)
 
 > **NOTE:**
 >
@@ -41,7 +41,7 @@ Last modified: 2026-12-09 17:44:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Side effect)** A **side effect** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
+> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >
@@ -54,7 +54,7 @@ Last modified: 2026-12-09 17:44:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **Functional programming** ([Wikipedia contributors 2026a](#ref-wikipedia_functional_programming)) is a style of programming in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
+> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** ([Wikipedia contributors 2026a](#ref-wikipedia_functional_programming)) is a style of programming in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
 
 > **NOTE:**
 >
