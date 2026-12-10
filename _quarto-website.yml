@@ -67,7 +67,7 @@ website:
       - text: "Modules"
         menu:
           - text: "1. Introduction"
-          - href: chapters/functional-programming.qmd
+            href: chapters/functional-programming.qmd
           - text: "---"
           - text: "2. Functions"
           - href: chapters/writing-functions.qmd
@@ -116,7 +116,7 @@ website:
           - href: chapters/pipelines.qmd
           - text: "---"
           - text: "8. Conclusions"
-          - href: chapters/conclusions.qmd
+            href: chapters/conclusions.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ifp
@@ -138,9 +138,8 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
-      - section: "1. Introduction"
-        contents:
-          - chapters/functional-programming.qmd
+      - text: "1. Introduction"
+        href: chapters/functional-programming.qmd
       - section: "2. Functions"
         contents:
           - chapters/writing-functions.qmd
@@ -187,9 +186,8 @@ website:
         contents:
           - chapters/function-composition.qmd
           - chapters/pipelines.qmd
-      - section: "8. Conclusions"
-        contents:
-          - chapters/conclusions.qmd
+      - text: "8. Conclusions"
+        href: chapters/conclusions.qmd
 
 callouty-theorem:
   thm:

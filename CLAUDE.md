@@ -32,6 +32,8 @@ Authoritative style guides:
   excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
+  A module with one page is a direct link in the sidebar and the menu, not a section holding one page
+  ([psw's rule on groupings with one member](https://morrison-lab.github.io/psw/chapters/paper-organization.html)).
   The pages stay flat in `chapters/`, because `cross-page-refs.lua` indexes only the site root and `chapters/`,
   and the racket engine's paths are relative to `chapters/`.
   A page is a spine of headings, slide breaks and includes;
