@@ -1,7 +1,7 @@
 ::: {#def-higher-order}
 #### Higher-order function
 
-A **higher-order function** [@wikipedia_higher_order_function]
+A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** [@wikipedia_higher_order_function]
 is a [function](#def-function) that takes a function as an [argument](#def-argument), or returns a function as its [value](#def-value).
 `twice` in @exr-twice is a higher-order function.
 
