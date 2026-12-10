@@ -34,7 +34,7 @@ and each term links ahead to its definition.
 
 {{< include _subfiles/functional-programming/_fp-ideas_rem.qmd >}}
 
-What the style does well and what it costs are weighed in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
+What the style does well and what it does less well are compared in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
 once the notes have taught the ideas that the comparison uses.
 
 {{< slidebreak >}}
