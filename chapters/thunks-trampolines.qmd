@@ -7,7 +7,8 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "Thunks and Trampolines" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
+This page will follow section 3.5.1, "Streams Are Delayed Lists", of @abelson1996structure,
+and section "Thunks and Trampolines" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::

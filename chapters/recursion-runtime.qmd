@@ -7,7 +7,8 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "Runtime Considerations" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+This page will follow section 1.2.3, "Orders of Growth", of @abelson1996structure,
+and section "Runtime Considerations" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::

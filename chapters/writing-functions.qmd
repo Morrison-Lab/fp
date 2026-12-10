@@ -18,10 +18,11 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows section "Writing Functions in R" of chapter 2, "Functions in R", of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from the book.
-The book has no section on cases;
-`if` and `cond` are here because a function definition needs them early.
+This page follows sections 1.1.1 to 1.1.6 of @abelson1996structure,
+and section "Writing Functions in R" of chapter 2, "Functions in R", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
+@abelson1996structure covers cases in section 1.1.6, "Conditional Expressions and Predicates";
+@mailund2023functional has no section on them.
 :::
 
 # Expressions {#sec-racket-expressions}
