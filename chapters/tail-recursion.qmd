@@ -7,7 +7,8 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "Tail-Recursion" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+This page will follow section 1.2.1, "Linear Recursion and Iteration", of @abelson1996structure,
+and section "Tail-Recursion" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::

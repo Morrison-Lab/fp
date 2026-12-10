@@ -17,8 +17,9 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows section "Mapping over Sequences" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from the book.
+This page follows section 2.2.1, "Representing Sequences", of @abelson1996structure,
+and section "Mapping over Sequences" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
 :::
 
 <!-- The racket engine replays only this page's earlier chunks,

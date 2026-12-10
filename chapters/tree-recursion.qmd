@@ -1,0 +1,23 @@
+---
+title: "Tree recursion"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section 1.2.2, "Tree Recursion", of @abelson1996structure,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A function that calls itself more than once on each input, as the usual definition of the Fibonacci numbers does,
+builds a tree of calls rather than a chain,
+and the size of that tree sets how long the function takes.
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

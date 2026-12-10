@@ -18,25 +18,37 @@ format:
 
 Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming;
 these notes, their examples and their exercises are new.
-The modules and their pages follow the chapters and sections of @mailund2023functional,
-which teaches functional programming in R;
-these notes teach it in Racket first, and add R beside it.
+Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,
+which teaches functional programming in Scheme, the language Racket grew from.
+Module 9 follows the sections of @mailund2023functional,
+which teaches functional programming in R, that have no counterpart in @abelson1996structure.
+The notes teach each idea in Racket first, and add R beside it.
 :::
 
 # How these notes are organized
 
-Each module of these notes is one chapter of @mailund2023functional,
-and each page of a module is one section of that chapter.
+Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of
+[*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [@abelson1996structure],
+free online.
+Each module is one section of that book, and each page is one of its subsections or part of one;
+a page's **Source** note names the subsection.
+The Racket labs use these ideas in nearly the same order:
+expressions, functions and recursion on numbers first,
+then lists, sets and trees.
+Module 9 holds the sections of @mailund2023functional, which teaches functional programming in R,
+that have no counterpart in the Scheme book.
 A page marked "Planned page" has no notes yet.
 
 1. Introduction (this page)
-2. Functions: [writing functions](writing-functions.qmd), [named and default parameters](named-default-parameters.qmd), [any number of arguments](rest-parameters.qmd), [lazy evaluation](lazy-evaluation.qmd), [functions without names](anonymous-functions.qmd), [vectorized functions](vectorized-functions.qmd), [infix operators](infix-operators.qmd), [replacement functions](replacement-functions.qmd)
-3. Pure functional programming: [writing pure functions](pure-functions.qmd), [recursion as loops](recursion-as-loops.qmd), [the structure of a recursive function](recursive-functions.qmd), [tail recursion](tail-recursion.qmd), [runtime of recursion](recursion-runtime.qmd)
-4. Scope and closures: [environments and functions](environments.qmd), [environment chains](environment-chains.qmd), [scope, lazy evaluation and defaults](scope-lazy-defaults.qmd), [nested functions](nested-functions.qmd), [closures](closures.qmd), [reaching outside the innermost scope](outer-scope.qmd), [lexical and dynamic scope](lexical-dynamic-scope.qmd)
-5. Higher-order functions: [functions as values](higher-order-functions.qmd), [currying](currying.qmd), [binding parameters](parameter-binding.qmd), [continuation-passing style](continuation-passing-style.qmd), [thunks and trampolines](thunks-trampolines.qmd)
-6. Filter, map and reduce: [lists](lists.qmd), [filtering](filtering.qmd), [mapping](mapping.qmd), [reducing](reducing.qmd), [all three together](filter-map-reduce.qmd), [the apply family](apply-family.qmd), [purrr](purrr.qmd)
-7. Point-free programming: [function composition](function-composition.qmd), [pipelines](pipelines.qmd)
-8. [Conclusions](conclusions.qmd)
+2. The elements of programming (section 1.1): [writing functions](writing-functions.qmd), [writing pure functions](pure-functions.qmd), [nested functions](nested-functions.qmd)
+3. Procedures and the processes they generate (section 1.2): [the structure of a recursive function](recursive-functions.qmd), [tail recursion](tail-recursion.qmd), [tree recursion](tree-recursion.qmd), [runtime of recursion](recursion-runtime.qmd)
+4. Higher-order functions (section 1.3): [functions as values](higher-order-functions.qmd), [functions without names](anonymous-functions.qmd), [environments and functions](environments.qmd), [closures](closures.qmd), [currying](currying.qmd), [binding parameters](parameter-binding.qmd), [function composition](function-composition.qmd)
+5. Lists and sequences (section 2.2): [lists](lists.qmd), [mapping](mapping.qmd), [lists of lists](hierarchical-data.qmd), [filtering](filtering.qmd), [reducing](reducing.qmd), [all three together](filter-map-reduce.qmd)
+6. Symbolic data (section 2.3): [quotation and symbols](quotation.qmd), [sets as lists and trees](representing-sets.qmd)
+7. Local state and the environment model (sections 3.1 and 3.2): [local state](local-state.qmd), [environment chains](environment-chains.qmd), [lexical and dynamic scope](lexical-dynamic-scope.qmd)
+8. Streams and delayed evaluation (section 3.5): [lazy evaluation](lazy-evaluation.qmd), [thunks and trampolines](thunks-trampolines.qmd)
+9. More from functional programming in R: [named and default parameters](named-default-parameters.qmd), [any number of arguments](rest-parameters.qmd), [vectorized functions](vectorized-functions.qmd), [infix operators](infix-operators.qmd), [replacement functions](replacement-functions.qmd), [recursion as loops](recursion-as-loops.qmd), [scope, lazy evaluation and defaults](scope-lazy-defaults.qmd), [reaching outside the innermost scope](outer-scope.qmd), [continuation-passing style](continuation-passing-style.qmd), [the apply family](apply-family.qmd), [purrr](purrr.qmd), [pipelines](pipelines.qmd)
+10. [Conclusions](conclusions.qmd)
 
 # Racket
 
