@@ -1,0 +1,353 @@
+# Writing functions
+
+Code
+
+Expressions, definitions and cases in Racket
+
+Published
+
+Last modified: 2026-12-10 02:00:12 (PST)
+
+> **NOTE:**
+>
+> This page follows section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. The book has no section on cases; `if` and `cond` are here because a function definition needs them early.
+
+# 1 Expressions
+
+> **NOTE:**
+>
+> **Exercise 1 (Operation first)** Racket writes $7 - 2$ as `(- 7 2)`, with the operation first and the parentheses around the whole expression. Predict what each Racket expression returns:
+>
+> 1.  `(* (+ 1 2) (- 10 4))`
+> 2.  `(- 20 (* 3 (+ 1 1)))`
+> 3.  `(+ 1 2 3 4)`
+>
+> Then write $(2 + 3) \cdot 4 - 1$ in Racket.
+
+> **NOTE:**
+>
+> *Solution 1*. Work from the innermost parentheses outward.
+>
+> 1.  `(+ 1 2)` is 3 and `(- 10 4)` is 6, so the expression is `(* 3 6)`, which returns 18.
+> 2.  `(+ 1 1)` is 2, so `(* 3 (+ 1 1))` is 6, and `(- 20 6)` returns 14.
+> 3.  `+` can take any number of operands, and adds them all, so the expression returns 10.
+>
+> The expression $(2 + 3) \cdot 4 - 1$ subtracts 1 from the product of $2 + 3$ and 4, so in Racket it is `(- (* (+ 2 3) 4) 1)`, which returns 19.
+>
+> Racket returns the same values:
+>
+> ``` racket
+> (* (+ 1 2) (- 10 4))
+> ; 18
+> (- 20 (* 3 (+ 1 1)))
+> ; 14
+> (+ 1 2 3 4)
+> ; 10
+> (- (* (+ 2 3) 4) 1)
+> ; 19
+> ```
+
+> **NOTE:**
+>
+> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition: Expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression)) is one of:
+>
+> - a constant, such as the number `7`;
+> - a name, such as `x` or `+`;
+> - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
+>
+> Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: `(* (+ 2 3) 4)` adds first, and `(+ 2 (* 3 4))` multiplies first.
+
+> **NOTE:**
+>
+> *Remark 1* (How Racket evaluates an application). To **evaluate** an application `(f e1 ... en)` ([Definition 1](#def-racket-expression)), Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
+>
+> ``` text
+> (* (+ 1 2) (- 10 4))
+> = (* 3 (- 10 4))
+> = (* 3 6)
+> = 18
+> ```
+>
+> Each `=` replaces one application by its value, and the evaluation ends with a value, which cannot be simplified further.
+
+# 2 Functions
+
+> **NOTE:**
+>
+> **Exercise 2 (Reading a definition)** This Racket code defines a function named `h`:
+>
+> ``` racket
+> (define (h x)
+>   (- (* x x) (* 2 x)))
+> ```
+>
+> 1.  Write $h(x)$ as a formula in ordinary mathematical notation.
+> 2.  What does `(h 5)` return?
+> 3.  What does `(h (h 3))` return?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> 1.  $h(x) = x^2 - 2x$, since `(* x x)` is $x^2$ and `(* 2 x)` is $2x$.
+> 2.  $h(5) = 25 - 10 = 15$, so `(h 5)` returns 15.
+> 3.  Racket first evaluates the argument `(h 3)`, which is $9 - 6 = 3$, and then applies `h` to it, so `(h (h 3))` is `(h 3)` again and returns 3.
+>
+> Racket returns the same values:
+>
+> ``` racket
+> (h 5)
+> ; 15
+> (h (h 3))
+> ; 3
+> ```
+
+> **NOTE:**
+>
+> **Definition 2 (Function in a program, procedure)** A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+>
+> A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
+>
+> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a variable;
+> - its value can depend on more than its arguments, such as the time of day or a variable outside it;
+> - it can run forever, or stop with an error, and return no value.
+>
+> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.
+
+> **NOTE:**
+>
+> **Example 1 (Two functions in a program that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
+>
+> ``` racket
+> (define (greet name)
+>   (displayln "Welcome!")
+>   (string-append "Hi, " name))
+>
+> (greet "Ada")
+> ; Welcome!
+> ; "Hi, Ada"
+> ```
+>
+> `next-ticket` changes the variable `count` outside it, so applying it twice to the same argument returns two different values:
+>
+> ``` racket
+> (define count 0)
+>
+> (define (next-ticket prefix)
+>   (set! count (+ count 1))
+>   (list prefix count))
+>
+> (next-ticket "A")
+> ; '("A" 1)
+> (next-ticket "A")
+> ; '("A" 2)
+> ```
+>
+> No mathematical function gives two values at the same argument, so `next-ticket` does not compute one.
+
+> **NOTE:**
+>
+> **Definition 3 (Defining a function in Racket)** The Racket definition
+>
+> ``` racket
+> (define (f x1 ... xn)
+>   body)
+> ```
+>
+> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition: Argument, input](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition: Value, output](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
+
+> **NOTE:**
+>
+> **Example 2 (Replacing a parameter by its argument)** With `h` from [Exercise 2](#exr-formula-from-code), [Definition 3](#def-racket-define) evaluates `(h 5)` in four steps:
+>
+> ``` text
+> (h 5)
+> = (- (* 5 5) (* 2 5))
+> = (- 25 (* 2 5))
+> = (- 25 10)
+> = 15
+> ```
+>
+> The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+
+> **NOTE:**
+>
+> *Remark 2* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as `print` or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+>
+> ``` downlit
+> summary(c(2, 4, 4, 5, 10))
+> #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+> #>       2       4       4       5       5      10
+> summary(factor(c("cat", "dog", "cat")))
+> #> cat dog 
+> #>   2   1
+> ```
+>
+> So which code runs depends on the class of the argument, not only on the function’s name.
+
+> **NOTE:**
+>
+> **Exercise 3 (Is an expression an algorithm?)** How do a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) and an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) differ?
+
+> **NOTE:**
+>
+> *Solution 3*. A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is the input-output relationship. An [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) is a string of symbols that [denotes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes) a function, and many [expressions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) denote the same one. An [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) is a [finite](https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence) list of steps that [computes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-computes) a function, and many [algorithms](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) compute the same one.
+
+> **NOTE:**
+>
+> **Exercise 4 (Is an expression an algorithm? (part 2))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Which of the three does $a x^2 + b x + c$ name: a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) or an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm)?
+
+> **NOTE:**
+>
+> *Solution 4*. It is an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression): it names a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and it is not an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
+
+> **NOTE:**
+>
+> **Exercise 5 (Is an expression an algorithm? (part 3))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Does the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) $a x^2 + b x + c$ tell you which arithmetic steps to carry out?
+
+> **NOTE:**
+>
+> *Solution 5*. Not by itself. The [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) says *what* to compute, not *how* to compute it. Once $a$, $b$, $c$ and $x$ are known, evaluating its [parse tree](https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree) from the leaves up is an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
+
+> **NOTE:**
+>
+> **Exercise 6 (Is an expression an algorithm? (part 4))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> What do the rules of precedence (PEMDAS) contribute to the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) $a x^2 + b x + c$?
+
+> **NOTE:**
+>
+> *Solution 6*. Precedence resolves how the symbols group: $a x^2 + b x + c$ groups into three parts added together, with $x^2$ evaluated before the multiplication by $a$, and that grouping is a [tree](https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree). Precedence is a rule for reading the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression), not a step in an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) that evaluates it.
+
+> **NOTE:**
+>
+> **Exercise 7 (Is an expression an algorithm? (part 5))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
+>
+> Write a second [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) that [denotes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes) the same [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) as $a x^2 + b x + c$ and needs fewer multiplications.
+
+> **NOTE:**
+>
+> *Solution 7*. $(a x + b)\,x + c$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) denote the same [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and describe different [algorithms](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
+
+# 3 Cases
+
+> **NOTE:**
+>
+> **Exercise 8 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
+>
+> ``` racket
+> (define (ticket-price age)
+>   (cond [(< age 5) 0]
+>         [(< age 18) 8]
+>         [else 12]))
+> ```
+>
+> Each line in square brackets pairs a test with a value. Evaluate `(ticket-price 4)`, `(ticket-price 5)`, `(ticket-price 17)`, and `(ticket-price 70)` by hand.
+
+> **NOTE:**
+>
+> *Solution 8*. Racket tries the tests in order and returns the value beside the first true one:
+>
+> - `(ticket-price 4)` returns 0, since $4 < 5$.
+> - `(ticket-price 5)` returns 8, since $5 < 5$ is false but $5 < 18$ is true.
+> - `(ticket-price 17)` returns 8, since $17 < 18$.
+> - `(ticket-price 70)` returns 12, since neither test is true, so the `else` line applies.
+>
+> Racket returns the same values:
+>
+> ``` racket
+> (ticket-price 4)
+> ; 0
+> (ticket-price 5)
+> ; 8
+> (ticket-price 17)
+> ; 8
+> (ticket-price 70)
+> ; 12
+> ```
+
+> **NOTE:**
+>
+> **Exercise 9 (The ticket price by cases)** Continuing from [Exercise 8](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
+
+> **NOTE:**
+>
+> *Solution 9*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
+>
+> $$p(a) =
+> \begin{cases}
+> 0 & \text{if } a < 5, \\
+> 8 & \text{if } 5 \le a < 18, \\
+> 12 & \text{if } a \ge 18.
+> \end{cases}$$
+>
+> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ gives the values that Racket returns in [Solution 8](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
+
+> **NOTE:**
+>
+> **Definition 4 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them, and `and`, `or` and `not` combine them: `(and (< 1 2) (< 3 2))` returns `#f`.
+
+> **NOTE:**
+>
+> **Definition 5 (`if` and `cond`)** The expression `(if test a b)` evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
+>
+> The expression
+>
+> ``` racket
+> (cond [test1 a1]
+>       [test2 a2]
+>       ...
+>       [else an])
+> ```
+>
+> evaluates the tests in order and returns the value of the expression beside the first true one, or the value of `an` if none is true. Like a function defined by cases in mathematics, each case of a `cond` applies only when every case before it fails.
+>
+> `if` and `cond` look like applications ([Definition 1](#def-racket-expression)), but they are not: an application evaluates all of its operands ([Remark 1](#rem-evaluation)), while `if` and `cond` evaluate only the tests they need and the one branch they return. `and`, `or` and `define` are not applications either.
+
+> **NOTE:**
+>
+> **Example 3 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> \begin{cases}
+> -x & \text{if } x < 0, \\
+> x & \text{otherwise}
+> \end{cases}$$ has two cases, so one `if` ([Definition 5](#def-if-cond)) is enough:
+>
+> ``` racket
+> (define (absolute x)
+>   (if (< x 0)
+>       (- x)
+>       x))
+> ```
+>
+> Applied to $-7$ and to $2$, it returns their absolute values:
+>
+> ``` racket
+> (absolute -7)
+> ; 7
+> (absolute 2)
+> ; 2
+> ```
+>
+> Racket already has this function, under the name `abs`.
+
+# Definitions on this page
+
+- [Definition 1 (Racket expression, prefix notation)](#def-racket-expression)
+- [Definition 2 (Function in a program, procedure)](#def-program-function)
+- [Definition 3 (Defining a function in Racket)](#def-racket-define)
+- [Definition 4 (True and false in Racket)](#def-booleans)
+- [Definition 5 (`if` and `cond`)](#def-if-cond)
+
+# References
+
+Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+
+Wikipedia contributors. 2026a. *Function (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Function_(computer_programming)>.
+
+Wikipedia contributors. 2026b. *Method (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Method_(computer_programming)>.
+
+Back to top
