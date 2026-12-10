@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-10 03:31:29 (PST)
+Last modified: 2026-12-10 15:24:59 (PST)
 
 > **NOTE:**
 >
-> This page follows chapter 8, “Conclusions”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. The section on the strengths and costs of functional programming draws on these papers:
+> This page follows chapter 8, “Conclusions”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. The section on the strengths and weaknesses of functional programming draws on these papers:
 >
 > - Hughes ([1989](#ref-hughes1989why));
 > - Hudak ([1989](#ref-hudak1989conception));
@@ -16,7 +16,7 @@ Last modified: 2026-12-10 03:31:29 (PST)
 
 # 1 Why functional programming?
 
-The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas behind functional programming](../chapters/functional-programming.llms.md#rem-fp-ideas). This section weighs what they buy and what they cost.
+The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas behind functional programming](../chapters/functional-programming.llms.md#rem-fp-ideas). This section compares what they do well with what they do less well.
 
 > **NOTE:**
 >
@@ -71,9 +71,9 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 
 > **NOTE:**
 >
-> *Remark 2* (What functional programming costs).
+> *Remark 2* (What functional programming does less well).
 >
-> - Time. Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") does in [Example 1](#exm-list-update). Pippenger ([1997](#ref-pippenger1997pure)) proved that some of this cost cannot be avoided. He gave a task that a Lisp program with changeable pairs does in $n$ steps, and showed that a pure Lisp program that evaluates eagerly needs $\Theta(n \log n)$ steps for it, when the program must answer each input before reading the next. Bird et al. ([1997](#ref-bird1997haste)) then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](../chapters/lazy-evaluation.llms.md), and Okasaki ([1998](#ref-okasaki1998purely)) designs pure data structures that come close to their changeable counterparts.
+> - Time. Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") does in [Example 1](#exm-list-update). Pippenger ([1997](#ref-pippenger1997pure)) proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in $n$ steps, and showed that a pure Lisp program that evaluates eagerly needs $\Theta(n \log n)$ steps for it, when the program must answer each input before reading the next. Bird et al. ([1997](#ref-bird1997haste)) then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](../chapters/lazy-evaluation.llms.md), and Okasaki ([1998](#ref-okasaki1998purely)) designs pure data structures that come close to their changeable counterparts.
 >
 > - Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.
 >

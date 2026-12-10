@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-10 03:31:29 (PST)
+Last modified: 2026-12-10 15:24:59 (PST)
 
 > **NOTE:**
 >
@@ -33,7 +33,7 @@ This section previews the whole style. Its terms, such as pure and higher-order 
 > >
 > > The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
-What the style does well and what it costs are weighed in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
+What the style does well and what it does less well are compared in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
 # 2 How these notes are organized
 
