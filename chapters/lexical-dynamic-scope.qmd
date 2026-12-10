@@ -16,6 +16,11 @@ It has no notes yet.
 Under lexical scope a free name means what it meant where the function was written;
 under dynamic scope it means what it means where the function is called.
 
+::: {.videos}
+The Functional Craft of Programming describes the dynamic scope of early Lisp
+in [A Brief History of the LISP Programming Language (Part One), from 15:12](https://www.youtube.com/watch?v=dxBIB17mz-M&t=912s) [@functionalcraft2025racket].
+:::
+
 
 # References {.unnumbered}
 

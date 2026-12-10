@@ -16,6 +16,12 @@ It has no notes yet.
 Currying turns a function of two arguments into a function of the first argument that returns a function of the second;
 `adder` (@exm-adder) is a curried addition.
 
+::: {.videos}
+Graham Hutton explains curried functions,
+which take their arguments one at a time,
+in [Curried Functions](https://www.youtube.com/watch?v=psmu_VAuiag) (10 min) [@hutton2020curried].
+:::
+
 
 # References {.unnumbered}
 
