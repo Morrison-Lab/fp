@@ -28,7 +28,8 @@ Authoritative style guides:
   vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
   and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
   names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
-  a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
+  a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros).
+  Since v0.2.0 it links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
