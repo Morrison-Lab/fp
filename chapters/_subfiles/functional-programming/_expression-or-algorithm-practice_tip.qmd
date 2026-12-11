@@ -3,6 +3,8 @@
 
 [Is an expression an algorithm?](@mcs:exr-expression-or-algorithm),
 in *Math for Computer Science*,
-asks how a function, an expression and an algorithm differ,
+asks how a [function](@mcs:def-function),
+an [expression](@mcs:def-expression)
+and an [algorithm](@mcs:def-algorithm) differ,
 and its follow-up parts work through examples.
 :::
