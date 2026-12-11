@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Mapping over sequences</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","filter":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -332,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 00:18:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 02:19:18 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -344,7 +346,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section “Mapping over Sequences” of chapter 6, “Filter, Map, and Reduce”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book.</p>
+<p>This page follows section 2.2.1, “Representing Sequences”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Mapping over Sequences” of chapter 6, “Filter, Map, and Reduce”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book.</p>
 </div>
 </div>
 </div>
@@ -352,7 +354,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 so this hidden chunk repeats the definitions that the examples below
 take from earlier pages. -->
 <div id="exm-map-filter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (<code>map</code> and <code>filter</code>)</strong></span> Racket’s <code>(list 5 7 9)</code> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
+<p><span class="theorem-title"><strong>Example 1 (<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>)</strong></span> Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 5 7 9)</code></a> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co">; '(5 7 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -360,11 +362,11 @@ take from earlier pages. -->
 <p>Two built-in higher-order functions (<a href="../chapters/higher-order-functions.html#def-higher-order">Definition: Higher-order function</a>) work on lists:</p>
 <ul>
 <li>
-<code>(map f L)</code> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results.</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map f L)</code></a> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results.</li>
 <li>
-<code>(filter p L)</code> returns the list of the elements <code>x</code> of <code>L</code> for which <code>(p x)</code> is true.</li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>(filter p L)</code></a> returns the list of the elements <code>x</code> of <code>L</code> for which <code>(p x)</code> is true.</li>
 </ul>
-<p>Applied to <code>add-three</code> from <a href="../chapters/higher-order-functions.html#exr-twice">Exercise: A function as an argument</a> and to Racket’s test <code>even?</code>, they return:</p>
+<p>Applied to <code>add-three</code> from <a href="../chapters/higher-order-functions.html#exr-twice">Exercise: A function as an argument</a> and to Racket’s test <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>even?</code></a>, they return:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> add-three <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
 <span id="cb2-2"><a aria-label="2"></a><span class="co">; '(8 10 12)</span></span>
@@ -372,10 +374,19 @@ take from earlier pages. -->
 <span id="cb2-4"><a aria-label="4"></a><span class="co">; '(6 8)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Neither one changes <code>L</code>; each returns a new list.</p>
+<div class="videos">
+<p>Harold Abelson writes a function that scales every element of a list, then names the general pattern <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a>, in <a href="https://www.youtube.com/watch?v=PEwZL3H2oKg&amp;t=1051s">Lecture 3A, from 17:31</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
 </div>
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
+</div>
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
 </div>
@@ -1044,4 +1055,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>

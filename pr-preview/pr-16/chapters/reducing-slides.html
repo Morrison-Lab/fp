@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Reducing sequences</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","apply":"https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","max":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._max%29%29","min":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._min%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -332,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 00:18:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 02:19:18 (PST)</p>
 </section><section class="slide level2 scrollable"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -344,12 +346,12 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section “Reducing Sequences” of chapter 6, “Filter, Map, and Reduce”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. The exercise uses <code>apply</code>, which hands a whole list to a function at once; a fold, such as Racket’s <code>foldl</code>, is still to come.</p>
+<p>This page follows section 2.2.3, “Sequences as Conventional Interfaces”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Reducing Sequences” of chapter 6, “Filter, Map, and Reduce”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book. The exercise uses <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>apply</code></a>, which hands a whole list to a function at once; a fold, such as Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._foldl%29%29" class="racket-doc-link" title="foldl in the Racket documentation"><code>foldl</code></a>, is still to come.</p>
 </div>
 </div>
 </div>
 <div id="exr-spread" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Applying a function to a list)</strong></span> <code>(apply f L)</code> applies the function <code>f</code> to the elements of the list <code>L</code> as its arguments, so <code>(apply + (list 2 7 6))</code> is the same as <code>(+ 2 7 6)</code>:</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Applying a function to a list)</strong></span> <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>(apply f L)</code></a> applies the function <code>f</code> to the elements of the list <code>L</code> as its arguments, so <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>(apply + (list 2 7 6))</code></a> is the same as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 2 7 6)</code></a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="op">+</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">2</span> <span class="dv">7</span> <span class="dv">6</span><span class="op">))</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co">; 15</span></span>
@@ -357,15 +359,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-4"><a aria-label="4"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="1">
-<li>Evaluate <code>(apply max (list 3 9 2))</code> by hand.</li>
-<li>Use <code>apply</code>, <code>max</code> and <code>min</code> to define <code>(spread L)</code>, which returns the largest element of a nonempty list of numbers minus its smallest element.</li>
+<li>Evaluate <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>(apply max (list 3 9 2))</code></a> by hand.</li>
+<li>Use <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>apply</code></a>, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._max%29%29" class="racket-doc-link" title="max in the Racket documentation"><code>max</code></a> and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._min%29%29" class="racket-doc-link" title="min in the Racket documentation"><code>min</code></a> to define <code>(spread L)</code>, which returns the largest element of a nonempty list of numbers minus its smallest element.</li>
 <li>Evaluate <code>(spread (list 4 -1 7 2))</code> by hand.</li>
 </ol>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-spread" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <ol type="1">
-<li><p><code>(apply max (list 3 9 2))</code> is <code>(max 3 9 2)</code>, which returns 9.</p></li>
+<li><p><a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>(apply max (list 3 9 2))</code></a> is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._max%29%29" class="racket-doc-link" title="max in the Racket documentation"><code>(max 3 9 2)</code></a>, which returns 9.</p></li>
 <li>
 <p>One answer:</p>
 <div class="cell">
@@ -375,7 +377,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </li>
 <li><p>The largest element is 7 and the smallest is <span class="math inline">\(-1\)</span>, so <code>(spread (list 4 -1 7 2))</code> returns <span class="math inline">\(7 - (-1) = 8\)</span>.</p></li>
 </ol>
-<p><code>spread</code> needs no recursion: <code>max</code> and <code>min</code> already take any number of arguments, and <code>apply</code> hands each of them the whole list.</p>
+<p><code>spread</code> needs no recursion: <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._max%29%29" class="racket-doc-link" title="max in the Racket documentation"><code>max</code></a> and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._min%29%29" class="racket-doc-link" title="min in the Racket documentation"><code>min</code></a> already take any number of arguments, and <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29" class="racket-doc-link" title="apply in the Racket documentation"><code>apply</code></a> hands each of them the whole list.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">apply</span> <span class="kw">max</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">9</span> <span class="dv">2</span><span class="op">))</span></span>
@@ -387,6 +389,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
 </div>
@@ -1055,4 +1060,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>
