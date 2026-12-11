@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 18:26:57 (PST)
+Last modified: 2026-12-10 19:04:04 (PST)
 
 > **NOTE:**
 >
@@ -50,7 +50,7 @@ Last modified: 2026-12-10 18:26:57 (PST)
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no side effects ([Definition 1](#def-side-effect)).
 >
-> A pure function computes a mathematical function ([Definition: Function, map, mapping, transformation](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
+> A pure function computes a mathematical function ([Definition 1 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
 
 > **NOTE:**
 >
