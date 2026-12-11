@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 19:04:04 (PST)
+Last modified: 2026-12-10 19:24:17 (PST)
 
 > **NOTE:**
 >
@@ -257,7 +257,7 @@ Last modified: 2026-12-10 19:04:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 ([`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation"))** The expression [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
+> **Definition 5 ([`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation"))** The expression [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates [`test`](https://docs.python.org/3.14/library/test.html#module-test "test in the Python documentation"), and returns the value of `a` if [`test`](https://docs.python.org/3.14/library/test.html#module-test "test in the Python documentation") is true and the value of `b` if it is false.
 >
 > The expression
 >
