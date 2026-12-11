@@ -30,6 +30,11 @@ exclude = [
   # These pages load in a browser but answer CI's link checker with
   # 403 Forbidden (checked by hand 2026-10-23, in mcs).
   "https://www.acm.org/code-of-ethics",
+  # The publishers behind these DOIs (ACM, Oxford Academic) answer CI's
+  # link checker with 403 Forbidden; Crossref resolves both DOIs
+  # (checked 2026-12-10, ifp#19).
+  "https://doi.org/10.1145/72551.72554",
+  "https://doi.org/10.1093/comjnl/32.2.98",
   "https://www.wwu.edu/dean-students",
   # catalog.wwu.edu serves an expired TLS certificate (2026-11-11);
   # remove this entry once WWU renews it (mcs#157).

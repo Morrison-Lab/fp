@@ -18,6 +18,11 @@ execute:
   cache: false
   freeze: auto
 
+# Read by topic-neighborhoods.lua (vendored from qwt): csci201 publishes one
+# diagram per notes page, from its data/course-connections.yml (csci201#129).
+topic-neighborhoods:
+  url: "https://morrison-lab.github.io/csci201/topic-neighborhoods.json"
+
 filters:
   # First, so the filters after it see @site:label references as the links they become.
   - cross-site-xrefs.lua
@@ -25,6 +30,9 @@ filters:
   # includes subfiles from (see `cross-page-refs` below), into a link
   # before Quarto's cross-reference filter marks it unresolved.
   - cross-page-refs.lua
+  # Puts a "how this page connects" diagram, from the CSCI 201 topic map,
+  # at the top of each page that teaches a CSCI 201 topic (HTML only).
+  - topic-neighborhoods.lua
   - div-anchors
   - slidebreak
   - equation-anchors
@@ -32,6 +40,9 @@ filters:
   # Colors matching brackets by nesting depth in HTML math and code;
   # PDF output is unchanged.
   - Morrison-Lab/rainbow-parens
+  # Links each Racket name in code to its definition in the Racket
+  # documentation, as code-link does for R.
+  - Morrison-Lab/racket-doc-links
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
 
@@ -76,4 +87,4 @@ knitr:
 # The submodules whose pages cross-page-refs.lua links to when a cited or
 # linked id is on none of this site's pages, in the order they are tried.
 cross-page-refs:
-  fallbacks: [mcs, mds]
+  fallbacks: [mds]

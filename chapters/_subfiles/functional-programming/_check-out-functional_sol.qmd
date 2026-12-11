@@ -1,0 +1,9 @@
+::: {#sol-check-out-functional}
+
+It takes the member's current list of borrowed books and the new book,
+and returns a new list with the book added,
+leaving the old list unchanged, as `list-set` does in @exm-list-update.
+The [outer layer of the program](#rem-fp-mixed) keeps the newest list
+and saves it to the library's records.
+
+:::

@@ -18,10 +18,11 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows section "Writing Functions in R" of chapter 2, "Functions in R", of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from the book.
-The book has no section on cases;
-`if` and `cond` are here because a function definition needs them early.
+This page follows sections 1.1.1 to 1.1.6 of @abelson1996structure,
+and section "Writing Functions in R" of chapter 2, "Functions in R", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
+@abelson1996structure covers cases in section 1.1.6, "Conditional Expressions and Predicates";
+@mailund2023functional has no section on them.
 :::
 
 # Expressions {#sec-racket-expressions}
@@ -70,43 +71,7 @@ The book has no section on cases;
 
 {{< slidebreak >}}
 
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part2_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part2_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part3_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part3_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part4_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part4_sol.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part5_exr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ../mcs/_subfiles/expressions-algorithms/_expression-or-algorithm-part5_sol.qmd >}}
+{{< include _subfiles/functional-programming/_expression-or-algorithm-practice_tip.qmd >}}
 
 # Cases {#sec-racket-cases}
 

@@ -17,8 +17,16 @@
 - Racket's tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/)
   is a short first tour of the language, built on drawing pictures.
 - Harold Abelson and Gerald Jay Sussman's
-  [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html),
-  free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters.
+  [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [@abelson1996structure],
+  free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters;
+  the modules of these notes follow its chapters 1 to 3.
+- The Racket website's [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket,
+  among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
+- Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
+  free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from.
+  Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion,
+  including mapping a procedure across a list;
+  its later chapters go on to macros, continuations and other features this course does not use.
 - [*A Data-Centric Introduction to Computing*](https://dcic-world.org/),
   by Fisler, Krishnamurthi, Lerner and Politz,
   applies recursion and higher-order functions to tables of data,
@@ -34,7 +42,32 @@
 - The R Core Team's manual *R Language Definition* describes
   [argument evaluation](https://rstudio.github.io/r-manuals/r-lang/Functions.html),
   the lazy evaluation of the arguments of an R function, in its section on functions.
+- John Hughes's paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) [@hughes1989why]
+  builds numerical methods and a game-playing program from small functions,
+  to show how higher-order functions and lazy evaluation make programs modular.
+- Paul Hudak's survey [*Conception, Evolution, and Application of Functional Programming Languages*](https://doi.org/10.1145/72551.72554) [@hudak1989conception]
+  traces functional languages from the lambda calculus through Lisp and ML to Haskell,
+  and weighs the arguments for the style.
 - Thomas Mailund's [*Functional Programming in R 4*](https://link.springer.com/book/10.1007/978-1-4842-9487-1) (Apress)
   applies functional programming to statistical programming in R.
+
+Textbooks that teach discrete mathematics through a functional language:
+
+- Thomas VanDrunen's [*Discrete Mathematics and Functional Programming*](https://cs.wheaton.edu/~tvandrun/dmfp/)
+  (Franklin, Beedle and Associates, 2012)
+  teaches sets, logic, proof, relations and functions together with programming in the language Standard ML.
+  His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011)
+  argues for pairing the two subjects,
+  as CSCI 201 does.
+- John O'Donnell, Cordelia Hall and Rex Page's *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006)
+  implements each topic as a program in the language [Haskell](https://www.haskell.org/),
+  and assumes no experience with functional programming.
+  Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor's guide.
+- Kees Doets and Jan van Eijck's [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012)
+  teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
+- Prabhakar Ragde's [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/),
+  free online,
+  has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
+  It goes beyond this course.
 
 :::

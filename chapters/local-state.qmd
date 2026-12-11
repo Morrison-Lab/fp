@@ -1,0 +1,30 @@
+---
+title: "Local state"
+format:
+  html: default
+---
+
+::: {.callout-note}
+## Planned page
+
+This page will follow section 3.1.1, "Local State Variables", of @abelson1996structure,
+with examples in Racket and R.
+It has no notes yet.
+:::
+
+A [closure](closures.qmd) that changes a variable it captured, with Racket's `set!` or R's `<<-`,
+remembers values between calls, as an object does;
+the function is then no longer [pure](pure-functions.qmd).
+
+::: {.videos}
+Gerald Jay Sussman writes `make-counter`,
+a function that returns a function that changes a variable it captured,
+and draws its environments,
+in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [@abelson1986sicpvideos].
+:::
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

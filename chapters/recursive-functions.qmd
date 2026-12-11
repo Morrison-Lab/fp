@@ -7,7 +7,8 @@ format:
 ::: {.callout-note}
 ## Planned page
 
-This page will follow section "The Structure of a Recursive Function" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
+This page will follow section 1.2.1, "Linear Recursion and Iteration", of @abelson1996structure,
+and section "The Structure of a Recursive Function" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
 with examples in Racket and R.
 It has no notes yet.
 :::
@@ -15,6 +16,15 @@ It has no notes yet.
 A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
 
 The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
+
+::: {.videos}
+Matthew Flatt writes functions that process lists
+in [Processing lists](https://www.youtube.com/watch?v=9eH4mX_GfOM) (5 min) [@flatt2014htdplight].
+
+David Brailsford explains recursion with factorial
+and shows the stack that keeps track of the calls,
+in [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc) (10 min) [@brailsford2014recursion].
+:::
 
 
 # References {.unnumbered}

@@ -12,7 +12,7 @@ p(a) =
 \end{cases}
 $$
 
-The [function](#def-function) $p$ gives the values that Racket returns in @sol-ticket-price:
+The [function](@mcs:def-function) $p$ gives the values that Racket returns in @sol-ticket-price:
 $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
 
 :::
