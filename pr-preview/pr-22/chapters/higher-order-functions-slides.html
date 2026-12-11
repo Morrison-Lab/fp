@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Higher-order functions</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -332,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:13:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 21:15:21 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -344,7 +346,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows chapter 5, “Higher-Order Functions”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. It takes the place of the chapter’s opening, before its first section.</p>
+<p>This page follows section 1.3.1, “Procedures as Arguments”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and chapter 5, “Higher-Order Functions”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book. It takes the place of the chapter’s opening, before its first section.</p>
 </div>
 </div>
 </div>
@@ -377,7 +379,7 @@ take from earlier pages. -->
 <p><span class="theorem-title"><strong>Exercise 2 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, evaluate <code>(twice h 4)</code> by hand, with <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice-h" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>twice h <span class="dv">4</span><span class="op">)</span></span>
@@ -396,14 +398,27 @@ take from earlier pages. -->
 </div>
 </div>
 </section><section class="slide level2"><div id="def-higher-order" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Higher-order function)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/higher-order_function">higher-order function</a></strong> <span class="citation" data-cites="wikipedia_higher_order_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that takes a function as an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument">argument</a>, or returns a function as its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value">value</a>. <code>twice</code> in <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a> is a higher-order function.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Higher-order function)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/higher-order_function">higher-order function</a></strong> <span class="citation" data-cites="wikipedia_higher_order_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> that takes a function as an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, or returns a function as its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>. <code>twice</code> in <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a> is a higher-order function.</p>
+<div class="videos">
+<p>Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in <a href="https://www.youtube.com/watch?v=eJeMOEiHv8c&amp;t=538s">Lecture 2A, from 8:58</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+<p>The Functional Craft of Programming passes functions to other functions in Racket in <a href="https://www.youtube.com/watch?v=CLPphLbBP7w&amp;t=677s">Racket Programming Part 1, from 11:17</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
 </div>
-</section><section class="slide level2"><p>In mathematics, a higher-order function that takes functions to functions, such as the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#exm-operator">derivative</a>, is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operator">operator</a>, and one that takes functions to numbers, such as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#exm-functional">evaluation and integration</a>, is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional">functional</a>.</p>
+</div>
+</section><section class="slide level2"><p>In mathematics, a higher-order function that takes functions to functions, such as the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#exm-operator" class="cross-site-xref">derivative</a>, is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-operator" class="cross-site-xref">operator</a>, and one that takes functions to numbers, such as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#exm-functional" class="cross-site-xref">evaluation and integration</a>, is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional" class="cross-site-xref">functional</a>.</p>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
+</div>
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
 </div>
 <div id="ref-wikipedia_higher_order_function" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026. <em>Higher-Order Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Higher-order_function">https://en.wikipedia.org/wiki/Higher-order_function</a>.
@@ -1073,4 +1088,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>

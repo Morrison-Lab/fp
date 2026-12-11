@@ -9,7 +9,8 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Writing functions</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +323,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
+<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","<":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29","cond":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","displayln":"https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28lib._racket%2Fprivate%2Fmisc..rkt%29._displayln%29%29","else":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","set!":"https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29","string-append":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -333,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 02:13:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 21:15:21 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -345,7 +347,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section “Writing Functions in R” of chapter 2, “Functions in R”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. The book has no section on cases; <code>if</code> and <code>cond</code> are here because a function definition needs them early.</p>
+<p>This page follows sections 1.1.1 to 1.1.6 of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Writing Functions in R” of chapter 2, “Functions in R”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book. <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span> covers cases in section 1.1.6, “Conditional Expressions and Predicates”; <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span> has no section on them.</p>
 </div>
 </div>
 </div>
@@ -353,11 +355,11 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Expressions</h1>
 
 </section><section class="slide level2 scrollable"><div id="exr-evaluate-nested" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Operation first)</strong></span> Racket writes <span class="math inline">\(7 - 2\)</span> as <code>(- 7 2)</code>, with the operation first and the parentheses around the whole expression. Predict what each Racket expression returns:</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Operation first)</strong></span> Racket writes <span class="math inline">\(7 - 2\)</span> as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 7 2)</code></a>, with the operation first and the parentheses around the whole expression. Predict what each Racket expression returns:</p>
 <ol type="1">
-<li><code>(* (+ 1 2) (- 10 4))</code></li>
-<li><code>(- 20 (* 3 (+ 1 1)))</code></li>
-<li><code>(+ 1 2 3 4)</code></li>
+<li><a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* (+ 1 2) (- 10 4))</code></a></li>
+<li><a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 20 (* 3 (+ 1 1)))</code></a></li>
+<li><a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2 3 4)</code></a></li>
 </ol>
 <p>Then write <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> in Racket.</p>
 </div>
@@ -365,13 +367,13 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="proof-title"><em>Solution 1</em>. </span>Work from the innermost parentheses outward.</p>
 <ol type="1">
 <li>
-<code>(+ 1 2)</code> is 3 and <code>(- 10 4)</code> is 6, so the expression is <code>(* 3 6)</code>, which returns 18.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2)</code></a> is 3 and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 10 4)</code></a> is 6, so the expression is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 6)</code></a>, which returns 18.</li>
 <li>
-<code>(+ 1 1)</code> is 2, so <code>(* 3 (+ 1 1))</code> is 6, and <code>(- 20 6)</code> returns 14.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 1)</code></a> is 2, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 (+ 1 1))</code></a> is 6, and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 20 6)</code></a> returns 14.</li>
 <li>
-<code>+</code> can take any number of operands, and adds them all, so the expression returns 10.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> can take any number of operands, and adds them all, so the expression returns 10.</li>
 </ol>
-<p>The expression <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> subtracts 1 from the product of <span class="math inline">\(2 + 3\)</span> and 4, so in Racket it is <code>(- (* (+ 2 3) 4) 1)</code>, which returns 19.</p>
+<p>The expression <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> subtracts 1 from the product of <span class="math inline">\(2 + 3\)</span> and 4, so in Racket it is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- (* (+ 2 3) 4) 1)</code></a>, which returns 19.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(*</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(-</span> <span class="dv">10</span> <span class="dv">4</span><span class="op">))</span></span>
@@ -385,13 +387,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-racket-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/Racket">Racket</a> <a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">Definition: Expression</a>) is one of:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/Racket">Racket</a> <a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> (<a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">Definition&nbsp;1 in Expressions and Algorithms (Math for Computer Science)</a>) is one of:</p>
 <ul>
 <li>a constant, such as the number <code>7</code>;</li>
-<li>a name, such as <code>x</code> or <code>+</code>;</li>
+<li>a name, such as <code>x</code> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a>;</li>
 <li>an application <code>(f e1 ... en)</code>: an expression <code>f</code> for an operation or function, followed by its operands <code>e1</code>, …, <code>en</code>, which are expressions too, all inside one pair of parentheses.</li>
 </ul>
-<p>Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: <code>(* (+ 2 3) 4)</code> adds first, and <code>(+ 2 (* 3 4))</code> multiplies first.</p>
+<p>Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* (+ 2 3) 4)</code></a> adds first, and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 2 (* 3 4))</code></a> multiplies first.</p>
+<div class="videos">
+<p>Harold Abelson types numbers, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> and nested applications into Lisp and names the parts, in MIT’s 6.001 <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=1840s">Lecture 1A, from 30:40</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-evaluation" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (How Racket evaluates an application). </span>To <strong>evaluate</strong> an application <code>(f e1 ... en)</code> (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
@@ -399,7 +404,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb2-2"><a aria-label="2"></a>= (* 3 (- 10 4))</span>
 <span id="cb2-3"><a aria-label="3"></a>= (* 3 6)</span>
 <span id="cb2-4"><a aria-label="4"></a>= 18</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Each <code>=</code> replaces one application by its value, and the evaluation ends with a value, which cannot be simplified further.</p>
+<p>Each <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>=</code></a> replaces one application by its value, and the evaluation ends with a value, which cannot be simplified further.</p>
 </div>
 </section></section><section><section id="sec-racket-functions" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Functions</h1>
@@ -420,7 +425,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <ol type="1">
 <li>
-<span class="math inline">\(h(x) = x^2 - 2x\)</span>, since <code>(* x x)</code> is <span class="math inline">\(x^2\)</span> and <code>(* 2 x)</code> is <span class="math inline">\(2x\)</span>.</li>
+<span class="math inline">\(h(x) = x^2 - 2x\)</span>, since <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* x x)</code></a> is <span class="math inline">\(x^2\)</span> and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 2 x)</code></a> is <span class="math inline">\(2x\)</span>.</li>
 <li>
 <span class="math inline">\(h(5) = 25 - 10 = 15\)</span>, so <code>(h 5)</code> returns 15.</li>
 <li>Racket first evaluates the argument <code>(h 3)</code>, which is <span class="math inline">\(9 - 6 = 3\)</span>, and then applies <code>h</code> to it, so <code>(h (h 3))</code> is <code>(h 3)</code> again and returns 3.</li>
@@ -434,8 +439,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-program-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Function in a program, procedure)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/function">function</a></strong> in a program <span class="citation" data-cites="wikipedia_function_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, also called a <strong><a href="https://en.wiktionary.org/wiki/procedure">procedure</a></strong> or a <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value">value</a>.</p>
-<p>A function in a program is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> in the mathematical sense:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Function in a program, procedure)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/function">function</a></strong> in a program <span class="citation" data-cites="wikipedia_function_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, also called a <strong><a href="https://en.wiktionary.org/wiki/procedure">procedure</a></strong> or a <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
+<p>A function in a program is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
 <li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
 <li>its value can depend on more than its arguments, such as the time of day or a variable outside it;</li>
@@ -473,7 +478,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument">Definition: Argument, input</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value">Definition: Value, output</a>) of <code>f</code> at those arguments.</p>
+<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">Definition&nbsp;2 in Functions (Math for Computer Science)</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">Definition&nbsp;3 in Functions (Math for Computer Science)</a>) of <code>f</code> at those arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-racket-substitution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Replacing a parameter by its argument)</strong></span> With <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>, <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;3</a> evaluates <code>(h 5)</code> in four steps:</p>
@@ -484,9 +489,12 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb8-5"><a aria-label="5"></a>= 15</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first step replaces <code>x</code> by 5 in the body of <code>h</code>, just as computing <span class="math inline">\(h(5)\)</span> replaces <span class="math inline">\(x\)</span> by 5 in <span class="math inline">\(x^2 - 2x\)</span>. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>).</p>
 <!-- no-figure: the evaluation steps are the display -->
+<div class="videos">
+<p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Methods). </span>In object-oriented programming, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <code>print</code> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
+<p><span class="proof-title"><em>Remark 2</em> (Methods). </span>In object-oriented programming, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
@@ -497,45 +505,24 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <p>So which code runs depends on the class of the argument, not only on the function’s name.</p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm?)</strong></span> How do a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> and an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> differ?</p>
+</section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> is the input-output relationship. An <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> is a string of symbols that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes">denotes</a> a function, and many <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expressions</a> denote the same one. An <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence">finite</a> list of steps that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-computes">computes</a> a function, and many <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithms</a> compute the same one.</p>
+<p><strong>Practice: functions, expressions and algorithms</strong></p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Which of the three does <span class="math inline">\(a x^2 + b x + c\)</span> name: a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> or an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>?</p>
+<div class="callout-content">
+<p><a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#exr-expression-or-algorithm" class="cross-site-xref">Is an expression an algorithm?</a>, in <em>Math for Computer Science</em>, asks how a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> and an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> differ, and its follow-up parts work through examples.</p>
 </div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part2" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>It is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a>: it names a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, and it is not an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part3" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Does the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> tell you which arithmetic steps to carry out?</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part3" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Not by itself. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span> are known, evaluating its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree">parse tree</a> from the leaves up is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>What do the rules of precedence (PEMDAS) contribute to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span>?</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part4" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(a x^2 + b x + c\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(a\)</span>, and that grouping is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a>, not a step in an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> that evaluates it.</p>
-</div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part5" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Is an expression an algorithm? (part 5))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Write a second <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes">denotes</a> the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> as <span class="math inline">\(a x^2 + b x + c\)</span> and needs fewer multiplications.</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part5" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span><span class="math inline">\((a x + b)\,x + c\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expressions</a> denote the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> and describe different <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithms</a>.</p>
 </div>
 </section></section><section><section id="sec-racket-cases" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Cases</h1>
 
 </section><section class="slide level2"><div id="exr-ticket-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
 <span id="cb10-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
@@ -545,7 +532,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Each line in square brackets pairs a test with a value. Evaluate <code>(ticket-price 4)</code>, <code>(ticket-price 5)</code>, <code>(ticket-price 17)</code>, and <code>(ticket-price 70)</code> by hand.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
 <ul>
 <li>
 <code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
@@ -554,7 +541,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>
 <code>(ticket-price 17)</code> returns 8, since <span class="math inline">\(17 &lt; 18\)</span>.</li>
 <li>
-<code>(ticket-price 70)</code> returns 12, since neither test is true, so the <code>else</code> line applies.</li>
+<code>(ticket-price 70)</code> returns 12, since neither test is true, so the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line applies.</li>
 </ul>
 <p>Racket returns the same values:</p>
 <div class="cell">
@@ -569,10 +556,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-ticket-price-cases" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;8</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;3</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price-cases" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
 <p><span class="math display">\[
 p(a) =
 \begin{cases}
@@ -581,29 +568,29 @@ p(a) =
 12 &amp; \text{if } a \ge 18.
 \end{cases}
 \]</span></p>
-<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;8</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-booleans" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <code>(&lt; 4 5)</code> or <code>(= 3 7)</code> returns one of them, and <code>and</code>, <code>or</code> and <code>not</code> combine them: <code>(and (&lt; 1 2) (&lt; 3 2))</code> returns <code>#f</code>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (<code>if</code> and <code>cond</code>)</strong></span> The expression <code>(if test a b)</code> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
+<p><span class="theorem-title"><strong>Definition 5 (<a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a>)</strong></span> The expression <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <a href="https://docs.python.org/3.14/library/test.html#module-test" class="racket-doc-link python-doc-link" title="test in the Python documentation"><code>test</code></a>, and returns the value of <code>a</code> if <a href="https://docs.python.org/3.14/library/test.html#module-test" class="racket-doc-link python-doc-link" title="test in the Python documentation"><code>test</code></a> is true and the value of <code>b</code> if it is false.</p>
 <p>The expression</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
 <span id="cb12-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
 <span id="cb12-3"><a aria-label="3"></a>      ...</span>
 <span id="cb12-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <code>cond</code> applies only when every case before it fails.</p>
-<p><code>if</code> and <code>cond</code> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>), while <code>if</code> and <code>cond</code> evaluate only the tests they need and the one branch they return. <code>and</code>, <code>or</code> and <code>define</code> are not applications either.</p>
+<p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> applies only when every case before it fails.</p>
+<p><a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>), while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
 </div>
 </section><section class="slide level2"><div id="exm-absolute-value" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Absolute value with <code>if</code>)</strong></span> The absolute value <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 3 (Absolute value with <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>)</strong></span> The absolute value <span class="math display">\[
 \mathopen{}\left|x\right|\mathclose{} =
 \begin{cases}
 -x &amp; \text{if } x &lt; 0, \\
 x &amp; \text{otherwise}
 \end{cases}
-\]</span> has two cases, so one <code>if</code> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;5</a>) is enough:</p>
+\]</span> has two cases, so one <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;5</a>) is enough:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
 <span id="cb13-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
@@ -617,11 +604,17 @@ x &amp; \text{otherwise}
 <span id="cb14-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
 <span id="cb14-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Racket already has this function, under the name <code>abs</code>.</p>
+<p>Racket already has this function, under the name <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29" class="racket-doc-link" title="abs in the Racket documentation"><code>abs</code></a>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
+</div>
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
 </div>
@@ -1296,4 +1289,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
 </body></html>
