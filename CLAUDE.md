@@ -32,10 +32,12 @@ Authoritative style guides:
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- `mcs/` --- git submodule of [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs), whose shared subfiles (`mcs/_subfiles/...`) the chapters include rather than copy;
-  excluded from the render (`!mcs/`)
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for the definitions that mcs's included subfiles cite but mcs does not hold;
-  excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
+- `mcs/` --- git submodule of [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs), kept only so `cross-page-refs.lua` can resolve a link to an id defined in mcs (it is first under `cross-page-refs: fallbacks:`);
+  excluded from the render (`!mcs/`).
+  The pages include no file from it: they link to mcs content with `@mcs:` references,
+  and gha's `check-submodule-includes` fails a PR that includes another site's `_subfiles/`
+- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for `mds/references.bib` in the bibliography and as the second `cross-page-refs: fallbacks:` site;
+  excluded from the render (`!mds/`)
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
   A module with one page is a direct link in the sidebar and the menu, not a section holding one page
