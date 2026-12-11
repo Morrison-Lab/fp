@@ -1,3 +1,8 @@
 [default.extend-words]
 # Quarto theorem crossref prefix (#thm-, @thm-), as in Morrison-Lab/lds's _typos.toml.
 thm = "thm"
+
+[files]
+# The racket-doc-links extension's Python name table holds real API names
+# (helo, BUTTO, spawnve) that typos reads as misspellings.
+extend-exclude = ["_extensions/Morrison-Lab/racket-doc-links/python-doc-links.json"]
