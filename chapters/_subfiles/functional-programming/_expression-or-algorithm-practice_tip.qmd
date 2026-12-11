@@ -1,0 +1,8 @@
+::: {.callout-tip}
+#### Practice: functions, expressions and algorithms
+
+[Is an expression an algorithm?](@mcs:exr-expression-or-algorithm),
+in *Math for Computer Science*,
+asks how a function, an expression and an algorithm differ,
+and its follow-up parts work through examples.
+:::
