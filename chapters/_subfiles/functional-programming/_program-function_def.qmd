@@ -4,11 +4,11 @@
 A **[function](https://en.wiktionary.org/wiki/function)** in a program [@wikipedia_function_programming],
 also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**,
 is a named piece of code with parameters.
-Applying it to [arguments](#def-argument) runs the code,
+Applying it to [arguments](@mcs:def-argument) runs the code,
 with each parameter standing for its argument,
-and the run may return a [value](#def-value).
+and the run may return a [value](@mcs:def-value).
 
-A function in a program is not always a [function](#def-function) in the mathematical sense:
+A function in a program is not always a [function](@mcs:def-function) in the mathematical sense:
 
 - it can have [side effects](#def-side-effect) (defined on a later page), such as printing or changing a variable;
 - its value can depend on more than its arguments, such as the time of day or a variable outside it;

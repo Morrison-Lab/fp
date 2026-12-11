@@ -65,9 +65,9 @@ take from earlier pages. -->
 {{< slidebreak >}}
 
 In mathematics, a higher-order function that takes functions to functions,
-such as the [derivative](#exm-operator), is an [operator](#def-operator),
+such as the [derivative](@mcs:exm-operator), is an [operator](@mcs:def-operator),
 and one that takes functions to numbers,
-such as [evaluation and integration](#exm-functional), is a [functional](#def-functional).
+such as [evaluation and integration](@mcs:exm-functional), is a [functional](@mcs:def-functional).
 
 
 # References {.unnumbered}

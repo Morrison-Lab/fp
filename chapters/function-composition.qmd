@@ -21,7 +21,7 @@ Its examples and exercises were written for this course, not taken from either b
 Examples in Racket and R are still to come.
 :::
 
-Racket writes the [composition](#def-composition) of `f` and `g` as `(compose f g)`.
+Racket writes the [composition](@mcs:def-composition) of `f` and `g` as `(compose f g)`.
 
 
 # References {.unnumbered}

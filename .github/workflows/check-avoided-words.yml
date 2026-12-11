@@ -20,5 +20,5 @@ jobs:
     with:
       fail: false
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
-      # mcs/ and mds/ are submodules: their text is checked in their own repositories.
-      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,mcs/**,mds/**'
+      # mds/ is a submodule: its text is checked in their own repositories.
+      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,mds/**'
