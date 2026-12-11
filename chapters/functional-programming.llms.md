@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-11 00:57:16 (PST)
+Last modified: 2026-12-11 10:36:28 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -102,6 +102,13 @@ flowchart TB
   style t_trees fill:#FCE6CF,stroke:#E65100,stroke-width:2px
   click t_trees "https://morrison-lab.github.io/dsc/chapters/trees.html" "Open the notes" _blank
 ```
+
+> **NOTE:**
+>
+> - **Before this:** [CSCI 145](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=145)
+> - **After this:** [CSCI 410](https://web4u.banner.wwu.edu/pls/wwis/bwckctlg.p_disp_course_detail?cat_term_in=202710&subj_code_in=CSCI&crse_numb_in=410)
+>
+> Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
 # References
 
