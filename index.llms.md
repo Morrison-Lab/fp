@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 10:36:28 (PST)
+Last modified: 2026-12-11 10:41:30 (PST)
 
 # Welcome
 
@@ -23,11 +23,11 @@ The notes are available in multiple formats:
 - **PDF Handouts**: Each chapter can generate a PDF handout with `-handout.pdf` suffix
 - **DOCX Documents**: Each chapter can generate a Microsoft Word document with `.docx` extension
 
-## 0.1 License
+# License
 
 The notes are released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0), and their code under the MIT License; the `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/ifp) says which covers what.
 
-## References
+# References
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
 

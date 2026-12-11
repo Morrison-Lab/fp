@@ -4,37 +4,10 @@
     "href": "index.html",
     "title": "Introduction to Functional Programming",
     "section": "",
-    "text": "This website collects the functional programming lecture notes for CSCI 201, “Discrete Math and Functional Programming for Computer Scientists”, as taught in Winter Quarter 2027 at Western Washington University by Douglas Ezra Morrison.\nThese notes, Introduction to Functional Programming (IFP), teach functional programming: expressions and their evaluation, pure functions and side effects, lambda, let, and higher-order functions. The examples are in Racket, the language of the course labs. The notes are organized in modules that follow chapters 1 to 3 of Structure and Interpretation of Computer Programs (Abelson et al. 1996), which teaches functional programming in Scheme, the language Racket grew from; a last module adds topics from Mailund (2023), which teaches functional programming in R. The Introduction lists the modules and their pages.\nThe course’s other notes, on logic, proofs, sets, induction and recursion, are on the Math for Computer Science site, which also holds the general definitions, such as those of a set and a function, that these pages cite and link to. The syllabus and calendar are on the CSCI 201 site.\nThe notes adapt Kameron Decker Harris’s Fall 2026 lecture notes for the course. Each chapter’s collapsed Source note records what it draws on.\nThe notes are available in multiple formats:\n\nHTML Website: Navigate using the navbar for easy access to all pages\nRevealJS Slides: Each chapter can generate a presentation format with -slides.html suffix\nPDF Handouts: Each chapter can generate a PDF handout with -handout.pdf suffix\nDOCX Documents: Each chapter can generate a Microsoft Word document with .docx extension\n\n\n\nThe notes are released under the Creative Commons Attribution 4.0 International license (CC BY 4.0), and their code under the MIT License; the LICENSE.md file in the repository says which covers what.\n\n\n\n\n\nAbelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. Structure and Interpretation of Computer Programs. 2nd ed. MIT Press. https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html.\n\n\nMailund, Thomas. 2023. Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance. 2nd ed. Apress. https://doi.org/10.1007/978-1-4842-9487-1.",
+    "text": "Welcome\nThis website collects the functional programming lecture notes for CSCI 201, “Discrete Math and Functional Programming for Computer Scientists”, as taught in Winter Quarter 2027 at Western Washington University by Douglas Ezra Morrison.\nThese notes, Introduction to Functional Programming (IFP), teach functional programming: expressions and their evaluation, pure functions and side effects, lambda, let, and higher-order functions. The examples are in Racket, the language of the course labs. The notes are organized in modules that follow chapters 1 to 3 of Structure and Interpretation of Computer Programs (Abelson et al. 1996), which teaches functional programming in Scheme, the language Racket grew from; a last module adds topics from Mailund (2023), which teaches functional programming in R. The Introduction lists the modules and their pages.\nThe course’s other notes, on logic, proofs, sets, induction and recursion, are on the Math for Computer Science site, which also holds the general definitions, such as those of a set and a function, that these pages cite and link to. The syllabus and calendar are on the CSCI 201 site.\nThe notes adapt Kameron Decker Harris’s Fall 2026 lecture notes for the course. Each chapter’s collapsed Source note records what it draws on.\nThe notes are available in multiple formats:\n\nHTML Website: Navigate using the navbar for easy access to all pages\nRevealJS Slides: Each chapter can generate a presentation format with -slides.html suffix\nPDF Handouts: Each chapter can generate a PDF handout with -handout.pdf suffix\nDOCX Documents: Each chapter can generate a Microsoft Word document with .docx extension\n\n\n\nLicense\nThe notes are released under the Creative Commons Attribution 4.0 International license (CC BY 4.0), and their code under the MIT License; the LICENSE.md file in the repository says which covers what.\n\n\nReferences\n\n\nAbelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. Structure and Interpretation of Computer Programs. 2nd ed. MIT Press. https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html.\n\n\nMailund, Thomas. 2023. Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance. 2nd ed. Apress. https://doi.org/10.1007/978-1-4842-9487-1.\n\n\n\n\n\n\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Home"
     ]
-  },
-  {
-    "objectID": "index.html#license",
-    "href": "index.html#license",
-    "title": "Introduction to Functional Programming",
-    "section": "",
-    "text": "The notes are released under the Creative Commons Attribution 4.0 International license (CC BY 4.0), and their code under the MIT License; the LICENSE.md file in the repository says which covers what.",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#references",
-    "href": "index.html#references",
-    "title": "Introduction to Functional Programming",
-    "section": "",
-    "text": "Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. Structure and Interpretation of Computer Programs. 2nd ed. MIT Press. https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html.\n\n\nMailund, Thomas. 2023. Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance. 2nd ed. Apress. https://doi.org/10.1007/978-1-4842-9487-1.",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index-slides.html#license",
-    "href": "index-slides.html#license",
-    "title": "Introduction to Functional Programming",
-    "section": "0.1 License",
-    "text": "0.1 License"
   },
   {
     "objectID": "index-slides.html#references",
