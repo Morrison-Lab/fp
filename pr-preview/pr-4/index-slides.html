@@ -12,7 +12,7 @@
 <link href="site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Multilingual Functional Programming</title>
+  <title>Introduction to Functional Programming</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -264,12 +264,12 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Multilingual Functional Programming</h1>
+  <h1 class="title">Introduction to Functional Programming</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 15:14:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 19:06:11 (PST)</p>
 </section>
 <section>
 <section id="welcome" class="title-slide slide level1 unnumbered center">
@@ -279,7 +279,7 @@
 <section class="slide level2">
 
 <p>This website collects the functional programming lecture notes for <a href="https://catalog.wwu.edu/search_advanced.php?cur_cat_oid=23&amp;search_database=Search&amp;search_db=Search&amp;cpage=1&amp;ecpage=1&amp;ppage=1&amp;spage=1&amp;tpage=1&amp;location=3&amp;filter%5Bkeyword%5D=CSCI%20201">CSCI 201</a>, “Discrete Math and Functional Programming for Computer Scientists”, as taught in Winter Quarter 2027 at <a href="https://www.wwu.edu/">Western Washington University</a> by <a href="https://d-morrison.github.io/">Douglas Ezra Morrison</a>.</p>
-<p>These notes teach functional programming: expressions and their evaluation, pure functions and side effects, <code>lambda</code>, <code>let</code>, and higher-order functions. The examples are in <a href="https://racket-lang.org/">Racket</a>, the language of the course labs. The notes are organized in modules that follow the chapters of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>, one page per section; the <a href="./chapters/functional-programming.html">Introduction</a> lists them.</p>
+<p>These notes, <em>Introduction to Functional Programming</em> (IFP), teach functional programming: expressions and their evaluation, pure functions and side effects, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a>, and higher-order functions. The examples are in <a href="https://racket-lang.org/">Racket</a>, the language of the course labs. The notes are organized in modules that follow chapters 1 to 3 of <em>Structure and Interpretation of Computer Programs</em> <span class="citation" data-cites="abelson1996structure">(<a href="#/references" role="doc-biblioref" onclick="">Abelson et al. 1996</a>)</span>, which teaches functional programming in Scheme, the language Racket grew from; a last module adds topics from <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>, which teaches functional programming in R. The <a href="./chapters/functional-programming.html">Introduction</a> lists the modules and their pages.</p>
 <p>The course’s other notes, on logic, proofs, sets, induction and recursion, are on the <a href="https://morrison-lab.github.io/mcs/">Math for Computer Science</a> site, which also holds the general definitions, such as those of a set and a function, that these pages cite and link to. The syllabus and calendar are on the <a href="https://morrison-lab.github.io/csci201/">CSCI 201</a> site.</p>
 <p>The notes adapt <a href="https://cs.wwu.edu/harri267">Kameron Decker Harris</a>’s Fall 2026 lecture notes for the course. Each chapter’s collapsed <strong>Source</strong> note records what it draws on.</p>
 <p>The notes are available in multiple formats:</p>
@@ -295,7 +295,7 @@
 </section>
 <section class="slide level2">
 
-<p>The notes are released under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license (CC BY 4.0), and their code under the MIT License; the <code>LICENSE.md</code> file in the <a href="https://github.com/Morrison-Lab/fp">repository</a> says which covers what.</p>
+<p>The notes are released under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license (CC BY 4.0), and their code under the MIT License; the <code>LICENSE.md</code> file in the <a href="https://github.com/Morrison-Lab/ifp">repository</a> says which covers what.</p>
 </section>
 <section id="references" class="slide level2 unnumbered">
 <h2>References</h2>
@@ -303,6 +303,9 @@
 <section class="slide level2 smaller scrollable" id="references">
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
 </div>
@@ -830,7 +833,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/fp\/");
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/ifp\/");
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }

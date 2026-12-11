@@ -1,1 +1,1 @@
-Sitemap: https://morrison-lab.github.io/fp/sitemap.xml
+Sitemap: https://morrison-lab.github.io/ifp/sitemap.xml

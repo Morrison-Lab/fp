@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-08 15:14:42 (PST)
+Last modified: 2026-12-10 19:06:11 (PST)
 
 > **NOTE:**
 >
-> This page follows chapter 5, “Higher-Order Functions”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from the book. It takes the place of the chapter’s opening, before its first section.
+> This page follows section 1.3.1, “Procedures as Arguments”, of Abelson et al. ([1996](#ref-abelson1996structure)), and chapter 5, “Higher-Order Functions”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. It takes the place of the chapter’s opening, before its first section.
 
 # 1 Functions as values
 
@@ -24,7 +24,7 @@ Last modified: 2026-12-08 15:14:42 (PST)
 >   (+ x 3))
 > ```
 >
-> Guess what `(twice add-three 10)` returns.
+> Evaluate `(twice add-three 10)` by hand.
 
 > **NOTE:**
 >
@@ -39,11 +39,11 @@ Last modified: 2026-12-08 15:14:42 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Applying a function twice)** Continuing from [Exercise 1](#exr-twice), guess what `(twice h 4)` returns, with `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code).
+> **Exercise 2 (Applying a function twice)** Continuing from [Exercise 1](#exr-twice), evaluate `(twice h 4)` by hand, with `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code).
 
 > **NOTE:**
 >
-> *Solution 2*. Replacing `f` with `h` and `x` with 4 in the body `(f (f x))` gives `(h (h 4))`. The [function](../chapters/writing-functions.llms.md#def-function) `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
+> *Solution 2*. Replacing `f` with `h` and `x` with 4 in the body `(f (f x))` gives `(h (h 4))`. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
 >
 > Racket returns the same value:
 >
@@ -54,7 +54,7 @@ Last modified: 2026-12-08 15:14:42 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (A call to `twice` as an argument)** Continuing from [Exercise 1](#exr-twice), guess what `(twice add-three (twice add-three 0))` returns.
+> **Exercise 3 (A call to `twice` as an argument)** Continuing from [Exercise 1](#exr-twice), evaluate `(twice add-three (twice add-three 0))` by hand.
 
 > **NOTE:**
 >
@@ -69,49 +69,30 @@ Last modified: 2026-12-08 15:14:42 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Higher-order function)** A **higher-order function** ([Wikipedia contributors 2026b](#ref-wikipedia_higher_order_function)) is a function that takes a function as an argument, or returns a function as its value. `twice` in [Exercise 1](#exr-twice) is a higher-order function.
+> **Definition 1 (Higher-order function)** A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** ([Wikipedia contributors 2026](#ref-wikipedia_higher_order_function)) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
+>
+> > **NOTE:**
+> >
+> > Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> >
+> > The Functional Craft of Programming passes functions to other functions in Racket in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
-> **NOTE:**
->
-> **Definition 2 (Operator)** An **operator** ([Wikipedia contributors 2026c](#ref-wikipedia_operator_mathematics)) is a [function](../chapters/writing-functions.llms.md#def-function) whose [arguments](../chapters/writing-functions.llms.md#def-argument) and [values](../chapters/writing-functions.llms.md#def-value) are both functions or both vectors.
-
-> **NOTE:**
->
-> **Example 1 (The derivative as an operator)** Let $D$ send each differentiable function $f : \mathbb{R}\to \mathbb{R}$ to its derivative function $D f = f'$. Then $D$ is an operator, because its arguments and its values are functions. For example, $D$ sends $f(x) = x^2$ to the function $(D f)(x) = 2x$.
-
-> **NOTE:**
->
-> *Remark 1* (Other uses of “operator”). Some authors call every function an operator, and others reserve the word for functions whose domain and codomain are the same set, as in the [linear operator](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-operator).
-
-> **NOTE:**
->
-> **Definition 3 (Functional)** A **functional** ([Wikipedia contributors 2026a](#ref-wikipedia_functional_mathematics)) is a [function](../chapters/writing-functions.llms.md#def-function) whose [arguments](../chapters/writing-functions.llms.md#def-argument) are functions or vectors and whose [values](../chapters/writing-functions.llms.md#def-value) are real numbers.
-
-> **NOTE:**
->
-> **Example 2 (Evaluation, integration and expectation as functionals)**  
->
-> - Evaluation at $0$ sends each function $f : \mathbb{R}\to \mathbb{R}$ to the number $f(0)$.
-> - The definite integral sends each continuous function $f : [0, 1] \to \mathbb{R}$ to the number $\int_0^1 f(x)\,dx$. For $f(x) = x^2$, the value is $\frac{1}{3}$.
-> - The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sends each random variable, which is a function, to a real number, its population mean.
-> - Summing the entries sends each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^n$ to the number $\sum_{i=1}^n x_i$.
->
-> Each takes a function or a vector as its argument and returns a number, so each is a functional. The derivative operator in [Example 1](#exm-operator) is not a functional, because its values are functions, not numbers.
+In mathematics, a higher-order function that takes functions to functions, such as the [derivative](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-operator), is an [operator](https://morrison-lab.github.io/mcs/chapters/functions.html#def-operator), and one that takes functions to numbers, such as [evaluation and integration](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-functional), is a [functional](https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional).
 
 # Definitions on this page
 
 - [Definition 1 (Higher-order function)](#def-higher-order)
-- [Definition 2 (Operator)](#def-operator)
-- [Definition 3 (Functional)](#def-functional)
 
 # References
 
+Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+
+Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 
-Wikipedia contributors. 2026a. *Functional (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Functional_(mathematics)>.
+The Functional Craft of Programming. 2025. *Racket and Functional Programming Videos*. YouTube. <https://www.youtube.com/@stumblingtosomething>.
 
-Wikipedia contributors. 2026b. *Higher-Order Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Higher-order_function>.
-
-Wikipedia contributors. 2026c. *Operator (Mathematics) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Operator_(mathematics)>.
+Wikipedia contributors. 2026. *Higher-Order Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Higher-order_function>.
 
 Back to top
