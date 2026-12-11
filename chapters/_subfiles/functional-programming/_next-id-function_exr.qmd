@@ -2,7 +2,7 @@
 #### Is the ID counter a function?
 
 Continuing from @exr-next-id,
-is there a mathematical [function](#def-function) $f$ with no arguments
+is there a mathematical [function](@mcs:def-function) $f$ with no arguments
 whose value is what `next_id()` returns every time it is called?
 
 :::

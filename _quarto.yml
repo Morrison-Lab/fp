@@ -40,6 +40,9 @@ filters:
   # Colors matching brackets by nesting depth in HTML math and code;
   # PDF output is unchanged.
   - Morrison-Lab/rainbow-parens
+  # Links each Racket name in code to its definition in the Racket
+  # documentation, as code-link does for R.
+  - Morrison-Lab/racket-doc-links
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
 
@@ -84,4 +87,4 @@ knitr:
 # The submodules whose pages cross-page-refs.lua links to when a cited or
 # linked id is on none of this site's pages, in the order they are tried.
 cross-page-refs:
-  fallbacks: [mcs, mds]
+  fallbacks: [mds]

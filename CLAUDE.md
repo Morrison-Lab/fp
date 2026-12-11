@@ -24,12 +24,18 @@ Authoritative style guides:
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
-- `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output; vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels))
+- `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output;
+  vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
+  and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
+  names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
+  a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
+  (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
+  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
+  Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- `mcs/` --- git submodule of [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs), whose shared subfiles (`mcs/_subfiles/...`) the chapters include rather than copy;
-  excluded from the render (`!mcs/`)
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for the definitions that mcs's included subfiles cite but mcs does not hold;
-  excluded from the render (`!mds/`), with `mds/references.bib` in the bibliography
+- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for `mds/references.bib` in the bibliography and as the `cross-page-refs: fallbacks:` site;
+  the pages link to mcs content with `@mcs:` references, which `cross-site-xrefs.lua` resolves from mcs's published `anchor-index.json`, so mcs is not a submodule;
+  excluded from the render (`!mds/`)
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
   A module with one page is a direct link in the sidebar and the menu, not a section holding one page
@@ -96,7 +102,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Don't edit generated files**: `_site/` and `_freeze/` are build outputs.
   `README.md` is written by hand (there is no `README.Rmd`).
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
-- **Submodules**: `latex-macros/`, `mcs/`, `mds/` are the git submodules (see `.gitmodules`).
+- **Submodules**: `latex-macros/` and `mds/` are the git submodules (see `.gitmodules`).
   Run `git submodule update --init --recursive` after cloning.
 - **Racket**: rendering a chapter with `{racket}` chunks needs `racket` on `PATH`
   (Debian/Ubuntu: `apt-get install racket`;
