@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-10 16:05:06 (PST)
+Last modified: 2026-12-10 16:51:15 (PST)
 
 > **NOTE:**
 >
@@ -193,59 +193,15 @@ Last modified: 2026-12-10 16:05:06 (PST)
 >
 > So which code runs depends on the class of the argument, not only on the function’s name.
 
-> **NOTE:**
+> **TIP:**
 >
-> **Exercise 3 (Is an expression an algorithm?)** How do a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) and an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) differ?
-
-> **NOTE:**
->
-> *Solution 3*. A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is the input-output relationship. An [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) is a string of symbols that [denotes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes) a function, and many [expressions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) denote the same one. An [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) is a [finite](https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence) list of steps that [computes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-computes) a function, and many [algorithms](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) compute the same one.
-
-> **NOTE:**
->
-> **Exercise 4 (Is an expression an algorithm? (part 2))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
->
-> Which of the three does $a x^2 + b x + c$ name: a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) or an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm)?
-
-> **NOTE:**
->
-> *Solution 4*. It is an [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression): it names a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and it is not an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
-
-> **NOTE:**
->
-> **Exercise 5 (Is an expression an algorithm? (part 3))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
->
-> Does the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) $a x^2 + b x + c$ tell you which arithmetic steps to carry out?
-
-> **NOTE:**
->
-> *Solution 5*. Not by itself. The [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) says *what* to compute, not *how* to compute it. Once $a$, $b$, $c$ and $x$ are known, evaluating its [parse tree](https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree) from the leaves up is an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
-
-> **NOTE:**
->
-> **Exercise 6 (Is an expression an algorithm? (part 4))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
->
-> What do the rules of precedence (PEMDAS) contribute to the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) $a x^2 + b x + c$?
-
-> **NOTE:**
->
-> *Solution 6*. Precedence resolves how the symbols group: $a x^2 + b x + c$ groups into three parts added together, with $x^2$ evaluated before the multiplication by $a$, and that grouping is a [tree](https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree). Precedence is a rule for reading the [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression), not a step in an [algorithm](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm) that evaluates it.
-
-> **NOTE:**
->
-> **Exercise 7 (Is an expression an algorithm? (part 5))** Use the setup of [Exercise 3](#exr-expression-or-algorithm).
->
-> Write a second [expression](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) that [denotes](https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes) the same [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) as $a x^2 + b x + c$ and needs fewer multiplications.
-
-> **NOTE:**
->
-> *Solution 7*. $(a x + b)\,x + c$, Horner’s form. It uses two multiplications and two additions, where the first form, with $x^2$ computed as $x \cdot x$, uses three multiplications and two additions. The two [expressions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression) denote the same [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and describe different [algorithms](https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm).
+> [Is an expression an algorithm?](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#exr-expression-or-algorithm), in *Math for Computer Science*, asks how a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) differ, and its follow-up parts work through examples.
 
 # 3 Cases
 
 > **NOTE:**
 >
-> **Exercise 8 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
+> **Exercise 3 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
 >
 > ``` racket
 > (define (ticket-price age)
@@ -258,7 +214,7 @@ Last modified: 2026-12-10 16:05:06 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*. Racket tries the tests in order and returns the value beside the first true one:
+> *Solution 3*. Racket tries the tests in order and returns the value beside the first true one:
 >
 > - `(ticket-price 4)` returns 0, since $4 < 5$.
 > - `(ticket-price 5)` returns 8, since $5 < 5$ is false but $5 < 18$ is true.
@@ -280,11 +236,11 @@ Last modified: 2026-12-10 16:05:06 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (The ticket price by cases)** Continuing from [Exercise 8](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
+> **Exercise 4 (The ticket price by cases)** Continuing from [Exercise 3](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
 
 > **NOTE:**
 >
-> *Solution 9*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
+> *Solution 4*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
 >
 > $$p(a) =
 > \begin{cases}
@@ -293,7 +249,7 @@ Last modified: 2026-12-10 16:05:06 (PST)
 > 12 & \text{if } a \ge 18.
 > \end{cases}$$
 >
-> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ gives the values that Racket returns in [Solution 8](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
+> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ gives the values that Racket returns in [Solution 3](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
 
 > **NOTE:**
 >

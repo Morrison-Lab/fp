@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 16:05:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 16:51:15 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -505,45 +505,24 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <p>So which code runs depends on the class of the argument, not only on the function’s name.</p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Is an expression an algorithm?)</strong></span> How do a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> and an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> differ?</p>
+</section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> is the input-output relationship. An <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> is a string of symbols that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes">denotes</a> a function, and many <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expressions</a> denote the same one. An <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-finite-sequence">finite</a> list of steps that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-computes">computes</a> a function, and many <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithms</a> compute the same one.</p>
+<p><strong>Practice: functions, expressions and algorithms</strong></p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Is an expression an algorithm? (part 2))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Which of the three does <span class="math inline">\(a x^2 + b x + c\)</span> name: a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> or an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>?</p>
+<div class="callout-content">
+<p><a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#exr-expression-or-algorithm" class="cross-site-xref">Is an expression an algorithm?</a>, in <em>Math for Computer Science</em>, asks how a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a>, an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> and an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithm</a> differ, and its follow-up parts work through examples.</p>
 </div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part2" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>It is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a>: it names a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, and it is not an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part3" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Is an expression an algorithm? (part 3))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Does the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span> tell you which arithmetic steps to carry out?</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part3" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Not by itself. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> says <em>what</em> to compute, not <em>how</em> to compute it. Once <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span> are known, evaluating its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree">parse tree</a> from the leaves up is an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Is an expression an algorithm? (part 4))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>What do the rules of precedence (PEMDAS) contribute to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> <span class="math inline">\(a x^2 + b x + c\)</span>?</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part4" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Precedence resolves how the symbols group: <span class="math inline">\(a x^2 + b x + c\)</span> groups into three parts added together, with <span class="math inline">\(x^2\)</span> evaluated before the multiplication by <span class="math inline">\(a\)</span>, and that grouping is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-parse-tree">tree</a>. Precedence is a rule for reading the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a>, not a step in an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithm</a> that evaluates it.</p>
-</div>
-</section><section class="slide level2"><div id="exr-expression-or-algorithm-part5" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Is an expression an algorithm? (part 5))</strong></span> Use the setup of <a href="#/exr-expression-or-algorithm" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-<p>Write a second <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expression</a> that <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-denotes">denotes</a> the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> as <span class="math inline">\(a x^2 + b x + c\)</span> and needs fewer multiplications.</p>
-</div>
-</section><section class="slide level2"><div id="sol-expression-or-algorithm-part5" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span><span class="math inline">\((a x + b)\,x + c\)</span>, Horner’s form. It uses two multiplications and two additions, where the first form, with <span class="math inline">\(x^2\)</span> computed as <span class="math inline">\(x \cdot x\)</span>, uses three multiplications and two additions. The two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-expression">expressions</a> denote the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> and describe different <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-algorithm">algorithms</a>.</p>
 </div>
 </section></section><section><section id="sec-racket-cases" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Cases</h1>
 
 </section><section class="slide level2"><div id="exr-ticket-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
 <span id="cb10-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
@@ -553,7 +532,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Each line in square brackets pairs a test with a value. Evaluate <code>(ticket-price 4)</code>, <code>(ticket-price 5)</code>, <code>(ticket-price 17)</code>, and <code>(ticket-price 70)</code> by hand.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
 <ul>
 <li>
 <code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
@@ -577,10 +556,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-ticket-price-cases" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;8</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;3</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price-cases" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
 <p><span class="math display">\[
 p(a) =
 \begin{cases}
@@ -589,7 +568,7 @@ p(a) =
 12 &amp; \text{if } a \ge 18.
 \end{cases}
 \]</span></p>
-<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;8</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-booleans" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
