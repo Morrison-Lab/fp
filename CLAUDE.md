@@ -32,11 +32,8 @@ Authoritative style guides:
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand)
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- `mcs/` --- git submodule of [`Morrison-Lab/mcs`](https://github.com/Morrison-Lab/mcs), kept only so `cross-page-refs.lua` can resolve a link to an id defined in mcs (it is first under `cross-page-refs: fallbacks:`);
-  excluded from the render (`!mcs/`).
-  The pages include no file from it: they link to mcs content with `@mcs:` references,
-  and gha's `check-submodule-includes` fails a PR that includes another site's `_subfiles/`
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for `mds/references.bib` in the bibliography and as the second `cross-page-refs: fallbacks:` site;
+- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for `mds/references.bib` in the bibliography and as the `cross-page-refs: fallbacks:` site;
+  the pages link to mcs content with `@mcs:` references, which `cross-site-xrefs.lua` resolves from mcs's published `anchor-index.json`, so mcs is not a submodule;
   excluded from the render (`!mds/`)
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
@@ -99,7 +96,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Don't edit generated files**: `_site/` and `_freeze/` are build outputs.
   `README.md` is written by hand (there is no `README.Rmd`).
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
-- **Submodules**: `latex-macros/`, `mcs/`, `mds/` are the git submodules (see `.gitmodules`).
+- **Submodules**: `latex-macros/` and `mds/` are the git submodules (see `.gitmodules`).
   Run `git submodule update --init --recursive` after cloning.
 - **Racket**: rendering a chapter with `{racket}` chunks needs `racket` on `PATH`
   (Debian/Ubuntu: `apt-get install racket`;

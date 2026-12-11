@@ -20,8 +20,8 @@ Its examples and exercises were written for this course, not taken from the book
 :::
 
 A vectorized function applies a function to each element of a vector,
-which mathematics calls [elementwise application](#def-elementwise-function),
-as when the [exponential and logistic functions are applied to a vector](#exm-elementwise-function).
+which mathematics calls [elementwise application](@mcs:def-elementwise-function),
+as when the [exponential and logistic functions are applied to a vector](@mcs:exm-elementwise-function).
 
 
 # References {.unnumbered}
